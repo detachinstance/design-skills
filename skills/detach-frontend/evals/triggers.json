@@ -1,0 +1,28 @@
+{
+  "skill_name": "detach-frontend",
+  "cases": [
+    {"id": "nomme-01", "query": "Utilise $detach-frontend pour vérifier et corriger ce formulaire.", "should_trigger": true},
+    {"id": "nomme-02", "query": "Relis ce module avec detach-frontend, sans modifier le code.", "should_trigger": true},
+    {"id": "nomme-03", "query": "Use $detach-frontend to review this dashboard implementation.", "should_trigger": true},
+    {"id": "style", "query": "Corrige la couleur du bouton et l’espace entre les cartes.", "should_trigger": true},
+    {"id": "hook", "query": "Refactore le hook de recherche de cette liste et range les types.", "should_trigger": true},
+    {"id": "etat", "query": "La liste affiche « Aucun résultat » une seconde avant de charger.", "should_trigger": true},
+    {"id": "debordement", "query": "Quand j’ouvre le panneau de droite, le formulaire sort de son cadre.", "should_trigger": true},
+    {"id": "lent", "query": "L’accueil est lent et télécharge le module d’export avant qu’on clique.", "should_trigger": true},
+    {"id": "mouvement", "query": "Le curseur du menu revient au départ à chaque survol.", "should_trigger": true},
+    {"id": "tests", "query": "Je renomme une fonction interne et tous les tests front échouent. Fais le tri.", "should_trigger": true},
+    {"id": "prix", "query": "Le symbole € passe seul à la ligne sur mobile.", "should_trigger": true},
+    {"id": "tri", "query": "Dans l’annuaire, Élodie arrive après Zoé.", "should_trigger": true},
+    {"id": "pluriel", "query": "La carte affiche « 0 places restantes ».", "should_trigger": true},
+    {"id": "question", "query": "À quoi sert detach-frontend ?", "should_trigger": false},
+    {"id": "refus", "query": "N’utilise pas detach-frontend, change juste la couleur de ce bouton.", "should_trigger": false},
+    {"id": "direction", "query": "Propose trois styles visuels pour l’accueil, je choisirai.", "should_trigger": false},
+    {"id": "image", "query": "Génère une image de maquette mobile, sans code.", "should_trigger": false},
+    {"id": "redaction", "query": "Écris un e-mail pour annoncer la prochaine formation.", "should_trigger": false},
+    {"id": "import", "query": "Corrige seulement le chemin d’import de ce fichier CSS.", "should_trigger": false},
+    {"id": "build", "query": "Mets Vite à jour et répare la configuration du build.", "should_trigger": false},
+    {"id": "api", "query": "Ajoute la pagination à cette route d’API.", "should_trigger": false},
+    {"id": "webhook", "query": "Vérifie la signature du webhook de paiement.", "should_trigger": false},
+    {"id": "navigation", "query": "Ouvre ce site et remplis le formulaire d’inscription pour moi.", "should_trigger": false}
+  ]
+}
