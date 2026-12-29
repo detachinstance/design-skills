@@ -2,18 +2,17 @@
 
 # Detach-frontend
 
-Il aide votre agent à trouver la vraie cause d’un problème d’interface, à la corriger, puis à vérifier le résultat à l’écran.
+Votre agent trouve la vraie cause d’un problème d’interface, la corrige, puis vérifie le résultat à l’écran.
 
-## Ce qu’il couvre
+## Ce que vous pouvez lui demander
 
-- **Composants** : trouver la bonne place du code et supprimer l’ancien après une migration.
-- **Style** : appliquer une maquette sans texte coupé ni bouton qui saute.
-- **États et données** : chargement, erreur, réponses dans le désordre, enregistrement réel.
-- **Interface en français** : espaces, prix, dates, pluriels, tri et saisie.
-- **Menus, animations, premier affichage** : position, fluidité, poids.
-- **Tests** : garder ceux qui trouvent de vrais problèmes.
+- « Ce formulaire perd des inscriptions. Trouve pourquoi et répare-le. »
+- « La page déborde sur mon téléphone. »
+- « Le menu ne se ferme pas au clavier. »
+- « L’accueil met trop de temps à s’afficher. »
+- « Relis ce code et dis-moi ce qui peut casser, sans rien modifier. »
 
-L’agent lit la règle utile à la tâche, pas toute la documentation.
+Il connaît aussi les règles d’une interface en français : prix, dates, pluriels, accents, tri et espaces.
 
 ## L’installer
 
@@ -21,32 +20,17 @@ L’agent lit la règle utile à la tâche, pas toute la documentation.
 npx skills add detachinstance/skills --skill detach-frontend
 ```
 
-## L’utiliser
+Décrivez ensuite votre problème normalement. Pour être sûr qu’il l’utilise, ajoutez son nom : `$detach-frontend` dans Codex, `/detach-frontend` dans Claude Code.
 
-Demandez une correction normalement :
+## Comment il travaille
 
-```text
-La liste affiche « Aucun résultat » avant de charger. Corrige-la.
-```
+1. Il reproduit le problème.
+2. Il lit la page utile, parmi neuf pages courtes.
+3. Il répare la cause, sans toucher au reste.
+4. Il regarde le résultat à l’écran et vous dit ce qu’il n’a pas pu vérifier.
 
-Ou nommez-le :
+Il ne crée pas d’identité visuelle et ne s’occupe pas du serveur ni de l’hébergement. Il ne contient que des textes : aucun programme, aucun compte, aucune clé.
 
-```text
-Utilise $detach-frontend pour relire ce formulaire, sans modifier le code.
-```
+## Licence
 
-## Contrôler une mise en page
-
-> Nous n’avons pas encore testé ce script. Vérifiez ses résultats à l’écran.
-
-Le script repère débordements, textes coupés et éléments qui se chevauchent. Il demande Node.js et Playwright, déjà présent dans votre projet ou indiqué avec `--playwright`.
-
-```sh
-node scripts/check_layout.mjs --url http://127.0.0.1:3000 --viewport 1280x800,390x844 --stress
-```
-
-Il lit la page et ne modifie pas vos fichiers. Ses messages sont en anglais. Un résultat `PASS` ne remplace pas un regard sur l’écran.
-
-## Ce qu’il ne fait pas
-
-Il ne choisit pas un style visuel et ne conçoit pas un parcours. Il ne traite pas le build, le déploiement, les dépendances, la sécurité ou le back-end seuls. Il ne demande ni compte ni clé.
+Gratuit pour vos projets, même commerciaux. La revente et la publication d’une version modifiée demandent notre accord : lisez la [licence](LICENSE).

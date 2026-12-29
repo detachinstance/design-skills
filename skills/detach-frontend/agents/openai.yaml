@@ -1,4 +1,4 @@
 interface:
   display_name: "Detach-frontend"
-  short_description: "Corriger et construire le front-end d’un produit, puis vérifier le résultat à l’écran"
-  default_prompt: "Utilise $detach-frontend : situe d’abord le problème, lis seulement la règle utile, corrige à la source et vérifie le résultat à l’écran."
+  short_description: "Répare une interface et le prouve à l’écran"
+  default_prompt: "Utilise $detach-frontend pour trouver pourquoi cette page casse sur téléphone, la réparer et me montrer le résultat."
