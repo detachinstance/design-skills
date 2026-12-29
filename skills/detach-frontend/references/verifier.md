@@ -18,6 +18,15 @@
 - Un navigateur sans interface peut mal rendre `clip-path`, `mask`, `backdrop-filter` ou les modes de fusion. En cas de doute, faire un exemple minimal et regarder dans une vraie fenêtre avant de réécrire.
 - Une capture prise trop tôt montre le milieu d’une animation. Attendre un état connu.
 
+## Le contrôle automatique
+
+`scripts/controler.mjs` mesure ce qui se mesure. `--help` donne ses options.
+
+- Il ouvre la page sans se connecter ni cliquer. Une fenêtre ou une étape cachée demande un autre moyen.
+- Il bloque les requêtes autres que `GET`, pour ne rien envoyer au vrai service. Une page qui lit ses données par `POST` paraît donc incomplète. N’ajouter `--autoriser-envois` que devant un serveur d’essai.
+- Un effet voulu, comme un titre coupé par le bord, peut être signalé. Le vérifier, puis l’écarter avec `--ignorer`.
+- « Rien de cassé » veut dire : rien parmi les points contrôlés.
+
 ## Comparer à une référence
 
 Si une maquette, une vidéo ou une capture validée existe, comparer avec elle après chaque correction, même quand le calcul semble juste.

@@ -13,7 +13,7 @@ Un formulaire géré en JavaScript s’affiche avant que son code tourne. Un cli
 ## Pendant l’envoi
 
 - Bloquer un deuxième envoi dès le premier, dans le code et pas seulement par l’aspect du bouton.
-- Dire ce qui se passe sur le bouton : « Envoi… ».
+- Dire ce qui se passe sur le bouton : « Envoi… ». `disabled` peut faire perdre le focus au clavier : préférer `aria-disabled="true"` avec le blocage dans le code, ou remettre le focus après.
 - Figer aussi les choix qui changent le résultat, comme la date ou le nombre de places.
 - Limiter l’attente. `fetch` n’abandonne pas de lui-même après un délai raisonnable.
 
@@ -30,7 +30,7 @@ async function envoyer(url, donnees) {
 }
 ```
 
-`fetch` ne lève pas d’erreur pour une réponse 404 ou 500 : lire `ok`.
+`fetch` ne lève pas d’erreur pour une réponse 404 ou 500 : lire `ok`. Avec un outil qui ne s’annule pas, limiter l’attente par `Promise.race`, et se souvenir que l’envoi continue.
 
 ## Trois fins, pas deux
 

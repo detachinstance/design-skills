@@ -24,12 +24,29 @@ Décrivez ensuite votre problème normalement. Pour être sûr qu’il l’utili
 
 ## Comment il travaille
 
-1. Il reproduit le problème.
-2. Il lit la page utile, parmi neuf pages courtes.
-3. Il répare la cause, sans toucher au reste.
-4. Il regarde le résultat à l’écran et vous dit ce qu’il n’a pas pu vérifier.
+1. Il reproduit le problème, ou précise ce qu’il faut construire.
+2. Il lit la page utile, parmi quatorze pages courtes : six par problème, sept par sujet et une pour vérifier.
+3. Il change le nécessaire, sans toucher au reste.
+4. Il contrôle le résultat à l’écran et vous dit ce qu’il n’a pas pu vérifier.
 
-Il ne crée pas d’identité visuelle et ne s’occupe pas du serveur ni de l’hébergement. Il ne contient que des textes : aucun programme, aucun compte, aucune clé.
+Il ne crée pas d’identité visuelle et ne s’occupe pas du serveur ni de l’hébergement.
+
+## Contrôler une page vous-même
+
+```sh
+node scripts/controler.mjs https://exemple.fr --textes-longs --captures captures
+```
+
+Le script cherche à trois tailles d’écran :
+
+- ce qui déborde de la page ;
+- les textes coupés, superposés ou hors de l’écran ;
+- les boutons recouverts, trop petits ou sans nom ;
+- les images absentes et les erreurs JavaScript ;
+- le texte qui ne suit pas la taille choisie dans le navigateur, avec `--grand-texte` ;
+- les espaces insécables oubliées dans un texte français.
+
+Il demande Node.js 20 et Playwright, déjà dans votre projet ou indiqué avec `--playwright`. Il ne modifie rien et bloque les envois de la page. Il ne remplace pas un regard sur l’écran.
 
 ## Licence
 

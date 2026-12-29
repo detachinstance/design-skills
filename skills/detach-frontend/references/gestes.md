@@ -1,6 +1,6 @@
 # Gestes
 
-> À lire quand un contrôle répond mal, à la souris, au doigt ou au clavier, ou quand quelque chose bouge.
+> À lire quand un contrôle répond mal, à la souris, au doigt ou au clavier.
 
 ## Prendre le bon élément
 
@@ -31,20 +31,6 @@ Pour une fenêtre faite à la main, refaire tout cela : entrée du focus, retour
 
 Un panneau près d’un bord doit rester entier à l’écran. L’essayer aux quatre coins et avec le clavier du téléphone ouvert.
 
-## Faire bouger
-
-Une animation explique d’où vient une chose, où elle va, ou qu’un geste a été reçu. Si elle n’explique rien, s’en passer.
-
-- Une action répétée cent fois par jour demande peu de mouvement, ou aucun.
-- Animer `transform` et `opacity` évite en général de recalculer la page à chaque image.
-- Nommer les propriétés dans `transition`. Avec `all`, un changement de couleur imprévu s’anime aussi.
-- Un geste interrompu repart de la position visible, pas du début.
-- La fermeture n’attend pas la fin de l’ouverture.
-- Un effet lié au défilement se joue dans les deux sens : essayer aussi en remontant.
-- Avec `prefers-reduced-motion: reduce`, garder le résultat et retirer les grands déplacements.
-
-Un élément rendu invisible avec `opacity: 0` reçoit toujours les clics et le focus. À la fin, le retirer ou utiliser `visibility: hidden`.
-
 ## Essayer
 
-Le parcours complet sans souris, un appui au doigt, dix ouvertures rapides, une fermeture à mi-chemin, le mouvement réduit.
+Le parcours complet sans souris, un appui au doigt, dix ouvertures rapides, une fermeture à mi-chemin.

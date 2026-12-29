@@ -34,12 +34,6 @@ async function afficherPlaces(id) {
 
 Annuler l’ancienne demande avec `AbortController` économise aussi du réseau. Le contrôle ci-dessus reste utile pour tout ce qui ne s’annule pas. Si le projet utilise déjà une bibliothèque de requêtes, prendre son mécanisme.
 
-## Une donnée, un propriétaire
-
-Le même nombre conservé à deux endroits finira par différer. Garder la source, calculer le reste : un total se calcule depuis les lignes, un filtre depuis l’adresse.
-
-Ce que la personne voudrait retrouver après un rechargement ou envoyer à quelqu’un a sa place dans l’adresse : page, filtre, onglet, recherche.
-
 ## Montrer avant la confirmation
 
 Afficher tout de suite un « j’aime » est agréable, et facile à annuler. Pour un paiement, une inscription ou une suppression, attendre la réponse.
