@@ -2,52 +2,66 @@
 
 # Detach-frontend
 
-Votre agent trouve la vraie cause d’un problème d’interface, la corrige, puis vérifie le résultat à l’écran.
+Décrivez ce qui ne va pas dans votre interface. Votre agent cherche la cause, la corrige et vérifie le résultat à l’écran.
 
-## Ce que vous pouvez lui demander
+## Exemples de demandes
 
 - « Ce formulaire perd des inscriptions. Trouve pourquoi et répare-le. »
 - « La page déborde sur mon téléphone. »
-- « Le menu ne se ferme pas au clavier. »
+- « Ajoute une fenêtre de confirmation avant la suppression. »
 - « L’accueil met trop de temps à s’afficher. »
 - « Relis ce code et dis-moi ce qui peut casser, sans rien modifier. »
 
-Il connaît aussi les règles d’une interface en français : prix, dates, pluriels, accents, tri et espaces.
+## Installer le skill
 
-## L’installer
+Lancez cette commande dans le dossier de votre projet :
 
 ```sh
 npx skills add detachinstance/skills --skill detach-frontend
 ```
 
-Décrivez ensuite votre problème normalement. Pour être sûr qu’il l’utilise, ajoutez son nom : `$detach-frontend` dans Codex, `/detach-frontend` dans Claude Code.
+Votre agent l’utilise quand votre demande s’y prête. Pour le choisir vous-même, tapez `/detach-frontend` dans Claude Code ou `$detach-frontend` dans Codex.
 
-## Comment il travaille
+## Ce que fait votre agent
 
-1. Il reproduit le problème, ou précise ce qu’il faut construire.
-2. Il lit la page utile, parmi quatorze pages courtes : six par problème, sept par sujet et une pour vérifier.
-3. Il change le nécessaire, sans toucher au reste.
-4. Il contrôle le résultat à l’écran et vous dit ce qu’il n’a pas pu vérifier.
+1. Il reproduit le problème avant de toucher au code.
+2. Il corrige la cause, sans modifier le reste.
+3. Il vérifie la page à plusieurs tailles d’écran.
+4. Il vous dit ce qu’il n’a pas pu vérifier.
 
-Il ne crée pas d’identité visuelle et ne s’occupe pas du serveur ni de l’hébergement.
+Il soigne aussi les détails du français : prix, dates, pluriels, accents et espaces.
+
+Pour créer une identité visuelle ou régler un serveur, choisissez un autre outil.
 
 ## Contrôler une page vous-même
 
+Le skill contient un script qui cherche les défauts visibles. Il faut Node.js 20 et [Playwright](https://playwright.dev), l’outil qui ouvre le navigateur.
+
+Dans Claude Code, lancez depuis votre projet :
+
 ```sh
-node scripts/controler.mjs https://exemple.fr --textes-longs --captures captures
+node .claude/skills/detach-frontend/scripts/controler.mjs https://exemple.fr
 ```
 
-Le script cherche à trois tailles d’écran :
+Avec un autre agent, remplacez le début du chemin par le dossier où le skill est installé.
 
-- ce qui déborde de la page ;
-- les textes coupés, superposés ou hors de l’écran ;
+Le script signale :
+
+- les blocs et les textes qui débordent, se coupent ou se superposent ;
 - les boutons recouverts, trop petits ou sans nom ;
 - les images absentes et les erreurs JavaScript ;
-- le texte qui ne suit pas la taille choisie dans le navigateur, avec `--grand-texte` ;
-- les espaces insécables oubliées dans un texte français.
+- les espaces insécables oubliées en français.
 
-Il demande Node.js 20 et Playwright, déjà dans votre projet ou indiqué avec `--playwright`. Il ne modifie rien et bloque les envois de la page. Il ne remplace pas un regard sur l’écran.
+Ajoutez une option pour aller plus loin :
+
+| Option | Effet |
+| --- | --- |
+| `--textes-longs` | Essaie la page avec des textes plus longs |
+| `--grand-texte` | Essaie la page avec un texte deux fois plus grand |
+| `--captures images` | Enregistre une image de chaque écran dans le dossier `images` |
+
+Le script ne modifie pas vos fichiers et n’envoie aucun formulaire. Regardez quand même la page : il ne voit pas tous les défauts.
 
 ## Licence
 
-Gratuit pour vos projets, même commerciaux. La revente et la publication d’une version modifiée demandent notre accord : lisez la [licence](LICENSE).
+Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nous avant de le revendre ou d’en publier une version modifiée. Les conditions complètes sont dans la [licence du skill](LICENSE).

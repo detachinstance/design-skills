@@ -2,20 +2,22 @@
 
 # Detach-skills
 
-Votre agent de code corrige votre interface, puis vérifie le résultat à l’écran. Un skill lui donne la méthode : quoi regarder, dans quel ordre, et comment prouver que ça marche.
+Aidez votre agent de code à réparer une interface et à vérifier le résultat à l’écran.
 
-Chaque skill traite un seul métier et s’installe seul. Detach-frontend est le premier disponible.
+Un skill est un dossier de consignes que votre agent lit quand il en a besoin. Installez seulement celui qui vous sert.
 
-| Skill | Ce qu’il fait |
+| Skill | Pour |
 | --- | --- |
-| [Detach-frontend](skills/detach-frontend/README.md) | Trouve la vraie cause d’un problème d’interface, la corrige, puis vérifie le résultat à l’écran |
+| [Detach-frontend](skills/detach-frontend/README.md) | Réparer ou construire une page, un formulaire ou un menu |
 
 ## Installer Detach-frontend
+
+Lancez cette commande dans le dossier de votre projet :
 
 ```sh
 npx skills add detachinstance/skills --skill detach-frontend
 ```
 
-Ou copiez le dossier `skills/detach-frontend` dans celui des skills de votre agent, par exemple `~/.claude/skills/`.
+Décrivez ensuite votre problème à votre agent, comme d’habitude.
 
-Par [Detach Instance](https://detach-instance.com).
+Créé par [Detach Instance](https://detach-instance.com). Gratuit pour vos projets, même commerciaux.
