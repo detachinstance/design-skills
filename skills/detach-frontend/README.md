@@ -1,6 +1,8 @@
+<img src="../../assets/detach-frontend.svg" alt="" width="180">
+
 # Detach-frontend
 
-Un skill en français pour les agents de code. Il les aide à corriger le front-end à la source, puis à vérifier le résultat à l’écran.
+Il aide votre agent à trouver la vraie cause d’un problème d’interface, à la corriger, puis à vérifier le résultat à l’écran.
 
 ## Ce qu’il couvre
 
@@ -35,6 +37,8 @@ Utilise $detach-frontend pour relire ce formulaire, sans modifier le code.
 
 ## Contrôler une mise en page
 
+> Nous n’avons pas encore testé ce script. Vérifiez ses résultats à l’écran.
+
 Le script repère débordements, textes coupés et éléments qui se chevauchent. Il demande Node.js et Playwright, déjà présent dans votre projet ou indiqué avec `--playwright`.
 
 ```sh
@@ -46,9 +50,3 @@ Il lit la page et ne modifie pas vos fichiers. Ses messages sont en anglais. Un 
 ## Ce qu’il ne fait pas
 
 Il ne choisit pas un style visuel et ne conçoit pas un parcours. Il ne traite pas le build, le déploiement, les dépendances, la sécurité ou le back-end seuls. Il ne demande ni compte ni clé.
-
-## Origine
-
-Adapté de [oil-frontend](https://github.com/oil-oil/oil-frontend), par oil-oil, version `5dfe51e` du 16 décembre 2026. Les textes ont été réécrits en français. Les pages « Interface en français » et « Vérifier à l’écran » sont de Detach Instance. Les deux scripts sont ceux d’origine, sans modification. Oil n’est pas associé à cette édition.
-
-Licence [MIT](LICENSE).

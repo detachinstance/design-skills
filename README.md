@@ -1,12 +1,16 @@
+<img src="assets/partage.png" alt="Detach-skills, avec quatre autocollants verts : multi-outil, boussole, nuancier et micro">
+
 # Detach-skills
 
-Des skills en français pour les agents de code, par [Detach Instance](https://detach-instance.com). Chacun traite un seul métier et s’installe seul. **Detach-frontend** ouvre la série.
+Votre agent de code corrige votre interface, puis vérifie le résultat à l’écran. Un skill lui donne la méthode : quoi regarder, dans quel ordre, et comment prouver que ça marche.
 
-| Skill | Pour quoi faire |
+Chaque skill traite un seul métier et s’installe seul. Detach-frontend est le premier disponible.
+
+| Skill | Ce qu’il fait |
 | --- | --- |
-| [Detach-frontend](skills/detach-frontend/README.md) | Corriger le front-end à la source et vérifier le résultat à l’écran |
+| [Detach-frontend](skills/detach-frontend/README.md) | Trouve la vraie cause d’un problème d’interface, la corrige, puis vérifie le résultat à l’écran |
 
-## Installer
+## Installer Detach-frontend
 
 ```sh
 npx skills add detachinstance/skills --skill detach-frontend
@@ -14,6 +18,4 @@ npx skills add detachinstance/skills --skill detach-frontend
 
 Ou copiez le dossier `skills/detach-frontend` dans celui des skills de votre agent, par exemple `~/.claude/skills/`.
 
-## Origine
-
-Ces skills partent des skills libres d’[oil-oil](https://github.com/oil-oil), réécrits et complétés. Chaque dossier contient sa licence MIT et indique sa version d’origine.
+Par [Detach Instance](https://detach-instance.com).
