@@ -22,7 +22,7 @@ Votre agent transforme une courte vidéo en animation qui réagit aux gestes de 
 Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
-npx skills add detachinstance/skills --skill detach-motion
+npx skills add detachinstance/design-skills --skill detach-motion
 ```
 
 Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-motion` dans Claude Code ou `$detach-motion` dans Codex.
@@ -80,7 +80,7 @@ Your agent turns a short video into an animation that responds to your visitors 
 Run this command in your project folder:
 
 ```sh
-npx skills add detachinstance/skills --skill detach-motion
+npx skills add detachinstance/design-skills --skill detach-motion
 ```
 
 Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-motion` in Claude Code or `$detach-motion` in Codex.

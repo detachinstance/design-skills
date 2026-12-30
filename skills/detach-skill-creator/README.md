@@ -21,7 +21,7 @@ Si vous répétez sans cesse les mêmes consignes à votre agent, demandez-lui d
 Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
-npx skills add detachinstance/skills --skill detach-skill-creator
+npx skills add detachinstance/design-skills --skill detach-skill-creator
 ```
 
 Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-skill-creator` dans Claude Code ou `$detach-skill-creator` dans Codex.
@@ -69,7 +69,7 @@ If you keep giving your agent the same instructions, ask it to turn them into a 
 Run this command in your project folder:
 
 ```sh
-npx skills add detachinstance/skills --skill detach-skill-creator
+npx skills add detachinstance/design-skills --skill detach-skill-creator
 ```
 
 Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-skill-creator` in Claude Code or `$detach-skill-creator` in Codex.

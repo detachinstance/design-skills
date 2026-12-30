@@ -21,7 +21,7 @@ Votre agent crée une série d’icônes cohérente à partir de votre logo, de 
 Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
-npx skills add detachinstance/skills --skill detach-icon
+npx skills add detachinstance/design-skills --skill detach-icon
 ```
 
 Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-icon` dans Claude Code ou `$detach-icon` dans Codex.
@@ -65,7 +65,7 @@ Your agent creates a matching set of icons from your logo, your drawings or a st
 Run this command in your project folder:
 
 ```sh
-npx skills add detachinstance/skills --skill detach-icon
+npx skills add detachinstance/design-skills --skill detach-icon
 ```
 
 Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-icon` in Claude Code or `$detach-icon` in Codex.

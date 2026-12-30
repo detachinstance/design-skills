@@ -22,7 +22,7 @@ Votre agent cherche un concept adapté à votre sujet, puis choisit les couleurs
 Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
-npx skills add detachinstance/skills --skill detach-ui
+npx skills add detachinstance/design-skills --skill detach-ui
 ```
 
 Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-ui` dans Claude Code ou `$detach-ui` dans Codex.
@@ -69,7 +69,7 @@ Your agent finds a concept that fits your subject, then chooses the colours, fon
 Run this command in your project folder:
 
 ```sh
-npx skills add detachinstance/skills --skill detach-ui
+npx skills add detachinstance/design-skills --skill detach-ui
 ```
 
 Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-ui` in Claude Code or `$detach-ui` in Codex.

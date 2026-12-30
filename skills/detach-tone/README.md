@@ -21,7 +21,7 @@ Confiez à votre agent un texte trop raide ou qui sent l’IA. Il le réécrit e
 Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
-npx skills add detachinstance/skills --skill detach-tone
+npx skills add detachinstance/design-skills --skill detach-tone
 ```
 
 Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-tone` dans Claude Code ou `$detach-tone` dans Codex.
@@ -72,7 +72,7 @@ Give your agent copy that feels stiff or sounds like AI. It rewrites it in Frenc
 Run this command in your project folder:
 
 ```sh
-npx skills add detachinstance/skills --skill detach-tone
+npx skills add detachinstance/design-skills --skill detach-tone
 ```
 
 Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-tone` in Claude Code or `$detach-tone` in Codex.

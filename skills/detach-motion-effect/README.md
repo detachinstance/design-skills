@@ -20,7 +20,7 @@ Menu saccadé, fenêtre bloquée, bouton sans réaction : votre agent corrige l
 Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
-npx skills add detachinstance/skills --skill detach-motion-effect
+npx skills add detachinstance/design-skills --skill detach-motion-effect
 ```
 
 Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-motion-effect` dans Claude Code ou `$detach-motion-effect` dans Codex.
@@ -59,7 +59,7 @@ Your agent fixes menus that stutter, windows that freeze and buttons that don't 
 Run this command in your project folder:
 
 ```sh
-npx skills add detachinstance/skills --skill detach-motion-effect
+npx skills add detachinstance/design-skills --skill detach-motion-effect
 ```
 
 Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-motion-effect` in Claude Code or `$detach-motion-effect` in Codex.

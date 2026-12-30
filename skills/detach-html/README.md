@@ -20,7 +20,7 @@
 Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
-npx skills add detachinstance/skills --skill detach-html
+npx skills add detachinstance/design-skills --skill detach-html
 ```
 
 Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-html` dans Claude Code ou `$detach-html` dans Codex.
@@ -60,7 +60,7 @@ Your agent turns your notes into a web page you can email. It's a single file th
 Run this command in your project folder:
 
 ```sh
-npx skills add detachinstance/skills --skill detach-html
+npx skills add detachinstance/design-skills --skill detach-html
 ```
 
 Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-html` in Claude Code or `$detach-html` in Codex.

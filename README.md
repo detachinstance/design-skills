@@ -1,6 +1,6 @@
-<img src="assets/partage.png" alt="Detach-skills, avec quatre autocollants verts : multi-outil, boussole, nuancier et micro">
+<img src="assets/partage.png" alt="Detach-design-skills, avec quatre autocollants verts : multi-outil, boussole, nuancier et micro">
 
-# Detach-skills
+# Detach-design-skills
 
 [Français](#français) · [English](#english)
 
@@ -25,7 +25,7 @@ Un skill est un dossier d’instructions que l’agent consulte au moment voulu.
 Pour installer un skill, lancez cette commande dans le dossier de votre projet, en remplaçant `detach-frontend` par le nom de votre choix :
 
 ```sh
-npx skills add detachinstance/skills --skill detach-frontend
+npx skills add detachinstance/design-skills --skill detach-frontend
 ```
 
 Formulez ensuite vos demandes à votre agent comme d’habitude.
@@ -55,7 +55,7 @@ A skill is a folder of instructions that your agent reads when it needs them. Ea
 To install a skill, run this command in your project folder. Replace `detach-frontend` with the one you want:
 
 ```sh
-npx skills add detachinstance/skills --skill detach-frontend
+npx skills add detachinstance/design-skills --skill detach-frontend
 ```
 
 Then talk to your agent as usual.

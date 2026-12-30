@@ -20,7 +20,7 @@ Lorsque des utilisateurs abandonnent une inscription ou se perdent avant de paye
 Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
-npx skills add detachinstance/skills --skill detach-ux
+npx skills add detachinstance/design-skills --skill detach-ux
 ```
 
 Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-ux` dans Claude Code ou `$detach-ux` dans Codex.
@@ -59,7 +59,7 @@ When users drop out of a sign-up or get lost before they pay, your agent goes th
 Run this command in your project folder:
 
 ```sh
-npx skills add detachinstance/skills --skill detach-ux
+npx skills add detachinstance/design-skills --skill detach-ux
 ```
 
 Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-ux` in Claude Code or `$detach-ux` in Codex.

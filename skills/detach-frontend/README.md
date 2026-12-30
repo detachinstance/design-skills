@@ -21,7 +21,7 @@ Page qui déborde, formulaire en panne, accueil trop lent : décrivez le probl�
 Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
-npx skills add detachinstance/skills --skill detach-frontend
+npx skills add detachinstance/design-skills --skill detach-frontend
 ```
 
 Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-frontend` dans Claude Code ou `$detach-frontend` dans Codex.
@@ -89,7 +89,7 @@ Tell your agent what's wrong: a page that overflows, a broken form, a slow home 
 Run this command in your project folder:
 
 ```sh
-npx skills add detachinstance/skills --skill detach-frontend
+npx skills add detachinstance/design-skills --skill detach-frontend
 ```
 
 Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-frontend` in Claude Code or `$detach-frontend` in Codex.
