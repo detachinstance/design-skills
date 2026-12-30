@@ -1,0 +1,9 @@
+[
+  {"query": "Le menu saccade quand il s’ouvre", "should_trigger": true},
+  {"query": "make the modal feel snappier", "should_trigger": true},
+  {"query": "Ajoute une transition entre ces deux pages", "should_trigger": true},
+  {"query": "The accordion gets stuck if I click fast", "should_trigger": true},
+  {"query": "Génère une vidéo de notre produit", "should_trigger": false},
+  {"query": "Aligne ces deux cartes", "should_trigger": false},
+  {"query": "Edit my holiday film", "should_trigger": false}
+]

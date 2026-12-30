@@ -1,0 +1,71 @@
+# Tools
+
+> Read to go beyond the basic screenshot command, to prepare images, or when a script does not start.
+
+Three scripts, no installation besides Node 20 and Playwright. They look for Playwright in the project. Otherwise give its folder with `--playwright`. You do not need to read their source: `--help` lists every option. They end with 0 when all is well, 1 when there is something to look at, 2 when they could not work. None replaces a file: a new number is added, except `compare.mjs --force`.
+
+If your environment has its own tool for one of these tasks, use it, but keep the checks of `shoot.mjs`, which ordinary screenshot tools do not make.
+
+## shoot.mjs
+
+### How many images
+
+One command after a batch of changes is enough to see for yourself. As evidence for a review or a delivery, take the sizes that matter and one or two important states, and the whole page only if it is long. For directions, the first screen only. For movement, a sheet of frames or the page itself, and a film only when normal speed must be judged by someone who can play it.
+
+### Recipes
+
+| Question | Command |
+| --- | --- |
+| Is it right on both screens? | `page.html --sizes desktop,phone` |
+| Can a reviewer judge it? | `--sizes desktop,desktop:full,phone --light` |
+| Do these candidates differ? | the folder instead of a page, `--no-text` to compare without words |
+| Is this component right? | `--element ".price-card"` |
+| What follows this action? | `--do "menu open: click .menu"`, repeated for each state |
+| And the other tabs? | `--states tab=orders,invoices`, only if the page already reads `?tab=` |
+| What happens down the page? | `--scroll 0,50%,100% --sheet` |
+| How does it open? | `--frames 8 --do "click .open"`, or `--frames 8 --entry` for the first appearance |
+| Where is the problem I describe? | `--mark "1=.header a; 2=.total"` |
+| Is it close to the model? | `--sizes 1440x900 --against model.png`; for a long image, `desktop:full` alone |
+| Can it be used without a mouse? Does it jump while loading? | `--keyboard` |
+| For someone with other settings? | `--reduced-motion`, `--dark` |
+| Is my command right? | `--plan` |
+| No browser here? | `--code-only` |
+
+Each `--do` starts from a fresh page, so write the whole path from the entrance. Selectors are Playwright's: `text=Save`, `.row >> nth=1`, `button:has-text("Undo")`. An action that fails is reported and the image is still taken, to show why.
+
+Local files are opened through a small server that only this computer can reach, and only reading requests go through. A form is not really sent. Add `--allow-writes` only with a test server. If a page needs files outside its own folder, give the project with `--root`.
+
+### What it reports
+
+`✗` faults: script errors, files not received, missing images, page sliding sideways, cut text, text under 11 px, weak contrast, elements stuck invisible, text covered by something else, phone fields under 16 px, dialog buttons off screen, things that react to a click but not to the keyboard, failed actions.
+
+`·` habits, starting with what weighs on the page: three or more framed blocks on a screen, frames inside frames, a wall of pale cards, repeated coloured pills, icons in coloured shapes, bold everywhere, a picture whose edge falls under a text, thick progress bars, a crowded phone bar. Then what hinders reading: tight lines, shortened text, digits that do not line up, two languages, controls that only appear on hover.
+
+Correct the faults. Change a habit, or keep it with a reason in one sentence. Do not spoil a good design to empty the list. Text over a picture or a gradient is only counted: judge it by eye.
+
+It sees what is drawn in the state you photographed, not inside other frames or shadow components, and not the meaning. `detach-frontend` checks overlapping texts, covered controls, longer text and enlarged text, if installed.
+
+Before sending images to a reviewer, open them: page loaded, 3D scene drawn, right state. If the frames of a movement and the final image disagree, trust the final image.
+
+## image.mjs
+
+```sh
+node <skill>/scripts/image.mjs prepare photo.png --widths 500,1000,1500 --sizes "(min-width: 700px) 50vw, 100vw" --out img
+node <skill>/scripts/image.mjs prepare portrait.jpg --crop 4:5 --focus 60%,20%
+node <skill>/scripts/image.mjs measure design.png --colour ground=20,20,100,40 --box menu=0,0,240,900 --css-width 1440
+node <skill>/scripts/image.mjs join before.png after.png --label Before --label After --zone 0,0,800,600
+```
+
+- `prepare` never enlarges and never changes the original. Run it from the root of the site, so that the paths in the tag are right. Fill in `alt`. It reads still images: an animated one keeps its first frame only.
+- `measure` gives the middle colour of a zone, so choose a zone without text.
+- `join`: if the images have different scales, measure the same element in each, not the whole image, and give the widths with `--shared 240,300`.
+
+## compare.mjs
+
+See [Directions](directions.md).
+
+## A sample people can use
+
+For first screens to compare, no interaction is needed. For a chosen direction, make filtering, switching and details really work. In a project, use its components and tools. For a separate file, use plain scripts or a light library, without a build step, and put what it needs in `vendor/` beside it.
+
+If you must write your own Playwright script, use a temporary profile, always close the browser, also after an error, and remove the profile.

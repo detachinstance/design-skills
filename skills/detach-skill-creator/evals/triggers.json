@@ -1,0 +1,18 @@
+[
+  {"query": "Fais un skill de ce qu’on vient de faire", "should_trigger": true},
+  {"query": "my skill never triggers, why", "should_trigger": true},
+  {"query": "Review this SKILL.md, don't edit", "should_trigger": true},
+  {"query": "Prépare mon skill pour le mettre sur GitHub", "should_trigger": true},
+  {"query": "is my skill actually better than nothing? test it", "should_trigger": true},
+  {"query": "J’aimerais vendre mon skill, tu me conseilles quoi ?", "should_trigger": true},
+  {"query": "i keep repeating the same rules to you for invoices, can we save that so any agent does it", "should_trigger": true},
+  {"query": "répare ce skill il fait n’importe quoi depuis la dernière modif", "should_trigger": true},
+  {"query": "Which skills do I have installed?", "should_trigger": false},
+  {"query": "Écris un prompt pour une image de chat", "should_trigger": false},
+  {"query": "Use the pdf skill to merge these files", "should_trigger": false},
+  {"query": "Installe le skill detach-tone", "should_trigger": false},
+  {"query": "What skills should I put on my CV?", "should_trigger": false},
+  {"query": "Ajoute dans CLAUDE.md qu’on utilise pnpm", "should_trigger": false},
+  {"query": "review this pull request", "should_trigger": false},
+  {"query": "Publie mon paquet npm", "should_trigger": false}
+]

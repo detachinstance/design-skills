@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detach-motion"
+  short_description: "Turn a video into a page animation"
+  default_prompt: "Use $detach-motion to make this clip play as people scroll the page."

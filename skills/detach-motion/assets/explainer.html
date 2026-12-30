@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+  :root { color-scheme: light dark; --page: light-dark(#f4f3ef, #17181a); --card: light-dark(#fff, #212326); --text: light-dark(#1c1d1f, #f0efec); --soft: light-dark(#5f6166, #a9abb0); --edge: light-dark(#d9d7d0, #3a3d42); --mark: #e4572e; font: 16px/1.5 system-ui, sans-serif }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--page); color: var(--text) }
+  main { max-width: 1400px; margin: auto; padding: 24px; display: grid; gap: 20px; height: 100svh; grid-template: auto 1fr / 2fr 1fr }
+  .scroll main { position: sticky; top: 0 }
+  h1 { grid-column: 1 / -1; margin: 0; font-size: 1.6rem; line-height: 1.2; text-wrap: balance }
+  section { background: var(--card); border: 1px solid var(--edge); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0 }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; min-height: 44px }
+  .bar output { margin-inline-start: auto; font-variant-numeric: tabular-nums }
+  button { font: inherit; color: inherit; background: none; border: 1px solid var(--edge); border-radius: 8px; padding: 0 14px; min-height: 44px; cursor: pointer }
+  button[aria-selected=true] { background: var(--text); color: var(--card) }
+  :focus-visible { outline: 2px solid var(--mark); outline-offset: 2px }
+  .view { flex: 1; min-height: 0; overflow: auto; background: repeating-conic-gradient(#0001 0 25%, #0000 0 50%) 0 / 20px 20px }
+  .sheet { position: relative; width: calc(var(--zoom, 1) * 100%) }
+  .sheet img { display: block; width: 100% }
+  .here { position: absolute; border: 3px solid var(--mark); border-radius: 3px; box-shadow: 0 0 0 1px #fff }
+  .view video { width: 100%; height: 100% }
+  .live { flex: 1; min-height: 0; display: grid; place-items: center; touch-action: pan-y }
+  .live canvas { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; user-select: none }
+  p { margin: 0; color: var(--soft) }
+  code { color: var(--text); font-size: .85rem }
+  [hidden] { display: none !important }
+  @media (max-width: 820px) { main { height: auto; padding: 16px; grid-template: none / 1fr } .view { max-height: 60svh } .live { min-height: 50svh } .scroll main { height: 100svh; grid-template-rows: auto 1fr } .scroll #left { display: none } }
+</style>
+</head>
+<body>
+<main>
+  <h1>{{TITLE}}</h1>
+  <section id="left">
+    <div class="bar">
+      <div role="tablist" id="tabs"><button role="tab" id="t1" aria-controls="sheet" aria-selected="true"></button> <button role="tab" id="t2" aria-controls="film" aria-selected="false" tabindex="-1"></button></div>
+      <label id="zoomer"><span></span> <input type="range" min="1" max="4" step=".1" value="1"></label>
+      <output id="where"></output>
+    </div>
+    <div class="view" id="sheet" role="tabpanel" aria-labelledby="t1" tabindex="0"><div class="sheet"><img alt=""><div class="here"></div></div></div>
+    <div class="view" id="film" role="tabpanel" aria-labelledby="t2" hidden><video controls muted loop playsinline preload="metadata"></video></div>
+  </section>
+  <section id="right">
+    <div class="bar"><button id="pause" hidden></button><output id="now"></output></div>
+    <div class="live" id="live"><canvas role="img"></canvas></div>
+    <p id="how"></p><code id="sum"></code>
+  </section>
+</main>
+<div id="length"></div>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+{{PLAYER}}
+const { film, driver, mode, screens, source, lang } = JSON.parse(document.querySelector('#data').textContent), $ = (s) => document.querySelector(s)
+const W = {
+  en: { sheet: 'All the images', film: 'Original film', zoom: 'Zoom', image: 'Image', row: 'row', column: 'column', pause: 'Pause', play: 'Play', live: 'What the page shows',
+    angle: ['Move the pointer around the subject.', 'direction → angle ÷ 360° → image → cell'], x: ['Move the pointer from left to right.', 'pointer ÷ width → image → cell'], drag: ['Drag to the side, or use the arrow keys.', 'distance dragged → image → cell'], scroll: ['Scroll: the film follows.', 'distance scrolled ÷ total → image → cell'], time: ['The film plays by itself.', 'time × images per second → image → cell'] },
+  fr: { sheet: 'Toutes les images', film: 'Film d’origine', zoom: 'Zoom', image: 'Image', row: 'ligne', column: 'colonne', pause: 'Pause', play: 'Lecture', live: 'Ce que la page affiche',
+    angle: ['Déplacez le pointeur autour du sujet.', 'direction → angle ÷ 360° → image → case'], x: ['Déplacez le pointeur de gauche à droite.', 'pointeur ÷ largeur → image → case'], drag: ['Faites glisser sur le côté, ou utilisez les flèches du clavier.', 'distance glissée → image → case'], scroll: ['Faites défiler : le film suit.', 'distance défilée ÷ total → image → case'], time: ['Le film avance seul.', 'temps × images par seconde → image → case'] },
+}[lang]
+const canvas = $('canvas'), here = $('.here')
+$('#t1').textContent = W.sheet; $('#t2').textContent = W.film; $('#zoomer span').textContent = W.zoom; $('#how').textContent = W[driver][0]; $('#sum').textContent = W[driver][1]; canvas.setAttribute('aria-label', W.live)
+$('.sheet img').src = film.file
+Object.assign(here.style, { width: 100 / film.columns + '%', height: 100 / film.rows + '%' })
+// The mark follows the image really drawn, not the one asked for.
+const each = () => {
+  const n = +(canvas.dataset.image ?? 0), c = n % film.columns, r = Math.floor(n / film.columns)
+  Object.assign(here.style, { left: c / film.columns * 100 + '%', top: r / film.rows * 100 + '%' })
+  $('#where').textContent = `${W.row} ${r + 1}, ${W.column} ${c + 1}`; $('#now').textContent = `${W.image} ${n}`
+}
+new MutationObserver(each).observe(canvas, { attributeFilter: ['data-image'] }); each()
+$('#zoomer input').oninput = (e) => $('.sheet').style.setProperty('--zoom', e.target.value)
+const pick = (second) => { for (const [t, on] of [['#t1', !second], ['#t2', second]]) { $(t).setAttribute('aria-selected', on); $(t).tabIndex = on ? 0 : -1 } $('#sheet').hidden = $('#zoomer').hidden = second; $('#film').hidden = !second; const v = $('#film video'); second ? v.play().catch(() => {}) : v.pause() }
+$('#t1').onclick = () => pick(false); $('#t2').onclick = () => pick(true)
+$('#tabs').onkeydown = (e) => { if (/^Arrow(Left|Right)$/.test(e.key) && source) { const second = $('#t1').getAttribute('aria-selected') === 'true'; pick(second); $(second ? '#t2' : '#t1').focus() } }
+if (source) $('#film video').src = source; else $('#tabs').hidden = true
+if (driver === 'scroll') { document.body.classList.add('scroll'); $('#length').style.height = `${screens * 100}svh`; scrollFilm(document.body, { film, follow: .11 }) }
+if (driver === 'drag') dragFilm($('#live'), { film, follow: .11, label: W.live })
+if (driver === 'angle' || driver === 'x') pointerFilm(canvas, { film, from: driver, rest: 0 })
+if (driver === 'time') {
+  const auto = autoFilm(canvas, { film, mode }), b = $('#pause'), say = () => { b.textContent = auto.playing ? W.pause : W.play }
+  b.hidden = false; b.onclick = () => { auto.toggle(); say() }; say()
+}
+</script>
+</body>
+</html>

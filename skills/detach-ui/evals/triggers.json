@@ -1,0 +1,12 @@
+[
+  {"query": "Dessine la page d’accueil de mon resto", "should_trigger": true},
+  {"query": "this dashboard looks generic, give it some personality", "should_trigger": true},
+  {"query": "Show me 3 visual directions for the app", "should_trigger": true},
+  {"query": "Donne-moi ton avis sur cet écran, sans rien changer", "should_trigger": true},
+  {"query": "simplifie cette page, elle est trop chargée", "should_trigger": true},
+  {"query": "reproduis cette maquette à l’identique", "should_trigger": true},
+  {"query": "our pages all have different buttons and colours, bring them together", "should_trigger": true},
+  {"query": "Le formulaire n’envoie plus d’e-mail", "should_trigger": false},
+  {"query": "Change this button label to Send", "should_trigger": false},
+  {"query": "Quelles étapes pour s’inscrire ?", "should_trigger": false}
+]

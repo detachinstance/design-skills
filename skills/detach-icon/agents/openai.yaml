@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detach-icon"
+  short_description: "Create icons that belong together"
+  default_prompt: "Use $detach-icon to add three icons that match the ones in this folder."

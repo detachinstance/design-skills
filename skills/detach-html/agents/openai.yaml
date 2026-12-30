@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detach-html"
+  short_description: "Present a subject in one page to send"
+  default_prompt: "Use $detach-html to turn these notes into one page I can send to a client."

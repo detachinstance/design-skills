@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directions to compare</title>
+<style>
+  /* A neutral frame: nothing here should influence the choice. */
+  :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; --line: light-dark(#d4d4d4, #444); --quiet: light-dark(#595959, #b0b0b0); --back: light-dark(#fff, #181818); --ink: light-dark(#111, #f3f3f3); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--back); color: var(--ink); }
+  header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; padding: 12px 20px; background: var(--back); border-bottom: 1px solid var(--line); }
+  h1 { font-size: 1.125rem; margin: 0 auto 0 0; }
+  h2 { font-size: 1.0625rem; margin: 0; }
+  button { font: inherit; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: none; color: inherit; cursor: pointer; }
+  button[aria-pressed=true], button.main { background: var(--ink); color: var(--back); border-color: var(--ink); }
+  :focus-visible { outline: 3px solid #2468d8; outline-offset: 2px; }
+  main { padding: 20px; gap: 32px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  main.single { grid-template-columns: minmax(0, 1fr); }
+  main.single article:not(.on) { display: none; }
+  .head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+  .tag { font-size: .875rem; color: var(--quiet); }
+  p { margin: 4px 0 12px; max-width: 70ch; }
+  .frame { overflow: hidden; border: 1px solid var(--line); background: #fff; }
+  .real .frame { overflow: auto; }
+  .frame > * { border: 0; display: block; transform-origin: 0 0; }
+  .off { padding: 24px; color: #111; }
+  dl { gap: 4px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); justify-content: start; margin: 12px 0; font-size: .9375rem; }
+  dt { color: var(--quiet); } dd { margin: 0; }
+  .colours { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .colours i { display: inline-block; width: 1em; height: 1em; margin-right: 6px; vertical-align: -.12em; border: 1px solid var(--line); }
+  [hidden] { display: none !important; }
+  #said { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; z-index: 3; padding: 12px 18px; border-radius: 6px; background: var(--ink); color: var(--back); max-width: calc(100% - 40px); }
+  #said:empty { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1></h1>
+  <div role="group" id="view"></div>
+  <div role="group" id="screen"></div>
+  <div role="group" id="scale" hidden></div>
+  <div role="group" id="move" hidden></div>
+</header>
+<main></main>
+<div id="said" role="status"></div>
+<!-- scripts/compare.mjs fills this block. It can also be filled by hand: paths are relative to this file. -->
+<script type="application/json" id="data">
+{
+  "title": "",
+  "language": "en",
+  "directions": [
+    { "name": "Name", "idea": "The idea in one sentence.", "file": "a.html" },
+    { "name": "Name", "idea": "The idea in one sentence.", "file": "b.html" }
+  ]
+}
+</script>
+<script>
+const data = JSON.parse(document.getElementById('data').textContent)
+const fr = data.language === 'fr'
+const T = fr
+  ? { title: 'Directions à comparer', all: 'Toutes', one: 'Une seule', big: 'Ordinateur', small: 'Téléphone', fit: 'Ajustée', real: 'Taille réelle', back: 'Précédente', next: 'Suivante', pick: 'Choisir', open: 'Ouvrir seule', now: 'Aujourd’hui', best: 'Conseillée', picture: 'Image fixe', fonts: 'Lettres', palette: 'Couleurs', traits: 'Traits', strength: 'Point fort', cost: 'Ce que ça demande', choice: (r, n, d) => `${r ? r + '\u00a0: ' : ''}je choisis la direction ${n}, ${d}.`, copied: 'Copié. Collez cette phrase dans la conversation\u00a0: ', manual: 'À recopier dans la conversation\u00a0: ', off: 'Ce serveur ne répond pas. Pour le lancer\u00a0: ', view: 'Affichage', screen: 'Écran', scale: 'Échelle', move: 'Changer de direction' }
+  : { title: 'Directions to compare', all: 'All', one: 'One', big: 'Computer', small: 'Phone', fit: 'Fitted', real: 'Real size', back: 'Previous', next: 'Next', pick: 'Choose', open: 'Open alone', now: 'Today', best: 'Recommended', picture: 'Still image', fonts: 'Type', palette: 'Colours', traits: 'Traits', strength: 'Strength', cost: 'What it takes', choice: (r, n, d) => `${r ? r + ': ' : ''}I choose direction ${n}, ${d}.`, copied: 'Copied. Paste this into the conversation: ', manual: 'Copy this into the conversation: ', off: 'This server does not answer. To start it: ', view: 'View', screen: 'Screen', scale: 'Scale', move: 'Change direction' }
+const $ = (q) => document.querySelector(q), make = (tag, text = '', cls = '') => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e }
+document.documentElement.lang = fr ? 'fr' : 'en'
+document.title = $('h1').textContent = data.title || T.title
+const main = $('main'), state = { view: 'all', screen: 'big', scale: 'fit', at: 0 }
+let n = 0
+const items = data.directions.map((d, i) => {
+  const number = d.current ? '' : String.fromCharCode(65 + n++), card = make('article'), head = make('div', '', 'head'), title = make('h2', (number ? number + '. ' : '') + d.name)
+  head.append(title)
+  for (const [on, word] of [[d.current, T.now], [d.recommended, T.best], [d.image, T.picture]]) if (on) head.append(make('span', word, 'tag'))
+  const frame = make('div', '', 'frame'), view = document.createElement(d.image ? 'img' : 'iframe'), source = d.image ?? d.url ?? d.file
+  if (d.image) view.alt = d.name; else view.title = d.name
+  view.src = source; frame.append(view)
+  if (d.url) fetch(d.url, { mode: 'no-cors' }).catch(() => { const off = make('p', T.off, 'off'); off.append(make('code', data.start || d.url)); frame.replaceChildren(off) })
+  const actions = make('p'), pick = make('button', T.pick, 'main'), open = make('a', T.open)
+  open.href = source; open.target = '_blank'; open.style.marginLeft = '16px'
+  pick.onclick = async () => {
+    const said = T.choice(data.title, number || T.now, d.name)
+    $('#said').textContent = T.manual + said // stays if the browser refuses or keeps asking
+    try { await navigator.clipboard.writeText(said); $('#said').textContent = T.copied + said } catch { /* already told */ }
+  }
+  actions.append(pick, open)
+  const list = make('dl')
+  for (const k of ['fonts', 'palette', 'traits', 'strength', 'cost']) if (d[k]?.length) {
+    const dd = make('dd', k === 'palette' ? '' : [].concat(d[k]).join(', '))
+    if (k === 'palette') { dd.className = 'colours'; for (const c of d[k]) { const s = make('span'), dot = make('i'); dot.style.background = c; s.append(dot, c); dd.append(s) } }
+    list.append(make('dt', T[k]), dd)
+  }
+  card.append(head, make('p', d.idea ?? ''), frame, list, actions); main.append(card)
+  if (d.image) view.onload = draw
+  return { d, card, frame, view }
+})
+function draw() {
+  main.className = state.view === 'one' ? 'single' + (state.scale === 'real' ? ' real' : '') : ''
+  for (const id of ['scale', 'move']) $('#' + id).hidden = state.view !== 'one'
+  for (const b of document.querySelectorAll('[data-set]')) b.setAttribute('aria-pressed', state[b.dataset.set] === b.value)
+  items.forEach(({ d, card, frame, view }, i) => {
+    card.classList.toggle('on', i === state.at)
+    if (!frame.contains(view)) return
+    const [w, h] = d.image ? [view.naturalWidth || 1440, view.naturalHeight || 900] : d.screen ? d.screen.split('x').map(Number) : state.screen === 'big' ? [1440, 900] : [390, 844]
+    frame.style.maxWidth = w < 700 ? w + 2 + 'px' : ''
+    const k = state.view === 'one' && state.scale === 'real' ? 1 : Math.min(1, frame.clientWidth / w)
+    view.style.width = w + 'px'; view.style.height = h + 'px'; view.style.transform = `scale(${k})`
+    frame.style.height = Math.ceil(h * k) + 2 + 'px'
+  })
+}
+const group = (id, key, options) => { $('#' + id).setAttribute('aria-label', T[id]); for (const o of options) { const b = make('button', T[o]); b.value = o; b.dataset.set = key; b.onclick = () => { state[key] = o; draw() }; $('#' + id).append(b, ' ') } }
+group('view', 'view', ['all', 'one']); group('screen', 'screen', ['big', 'small']); group('scale', 'scale', ['fit', 'real'])
+if (data.directions.every((d) => d.image || d.screen)) $('#screen').hidden = true
+const move = (by) => { state.at = (state.at + by + items.length) % items.length; draw() }
+$('#move').setAttribute('aria-label', T.move)
+for (const [word, by] of [['back', -1], ['next', 1]]) { const b = make('button', T[word]); b.onclick = () => move(by); $('#move').append(b, ' ') }
+addEventListener('keydown', (e) => {
+  if (state.view !== 'one' || e.metaKey || e.ctrlKey || e.altKey) return
+  if (e.key === 'ArrowRight') move(1)
+  if (e.key === 'ArrowLeft') move(-1)
+  if (e.key === 'Escape') { state.view = 'all'; draw() }
+})
+addEventListener('resize', draw); draw()
+</script>
+</body>
+</html>

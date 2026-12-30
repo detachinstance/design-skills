@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detach-ux"
+  short_description: "Find the simplest way to finish a task"
+  default_prompt: "Use $detach-ux to walk through this sign-up and tell me what gets in people's way."

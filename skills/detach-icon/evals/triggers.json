@@ -1,0 +1,11 @@
+[
+  {"query": "Il me faut 8 icônes dans le style de notre logo", "should_trigger": true},
+  {"query": "add 3 stickers to this set", "should_trigger": true},
+  {"query": "Do these icons look like the same family?", "should_trigger": true},
+  {"query": "Découpe cette planche en png transparents", "should_trigger": true},
+  {"query": "Generate 16 glossy 3D icons for our welcome pages", "should_trigger": true},
+  {"query": "Une série d’icônes isométriques aux couleurs de notre site", "should_trigger": true},
+  {"query": "Mets une loupe dans le champ de recherche", "should_trigger": false},
+  {"query": "Design a logo for my bakery", "should_trigger": false},
+  {"query": "Compresse ces photos", "should_trigger": false}
+]

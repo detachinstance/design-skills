@@ -1,0 +1,14 @@
+[
+  {"query": "Fais avancer cette vidéo quand je scrolle", "should_trigger": true},
+  {"query": "scroll driven product video like apple", "should_trigger": true},
+  {"query": "I want people to rotate the shoe by dragging", "should_trigger": true},
+  {"query": "Prépare ce clip pour le web, il suit le défilement", "should_trigger": true},
+  {"query": "La mascotte doit suivre la souris du regard", "should_trigger": true},
+  {"query": "Enlève le fond vert de ce clip, je veux le poser sur ma page", "should_trigger": true},
+  {"query": "Turn these 60 transparent PNGs into a sprite sheet that loops", "should_trigger": true},
+  {"query": "One continuous shot from the harbour to the inside of the shell as I scroll, write the prompts", "should_trigger": true},
+  {"query": "Le bouton doit rebondir un peu", "should_trigger": false},
+  {"query": "Coupe les silences de cette vidéo", "should_trigger": false},
+  {"query": "Animate the menu opening", "should_trigger": false},
+  {"query": "Generate one illustration for my article", "should_trigger": false}
+]

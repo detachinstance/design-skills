@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detach-motion-effect"
+  short_description: "Give interface actions a natural response"
+  default_prompt: "Use $detach-motion-effect to make this menu open quickly and naturally, and check it slowly."

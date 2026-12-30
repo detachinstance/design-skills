@@ -1,0 +1,9 @@
+[
+  {"query": "Fais-moi une page à envoyer au client pour présenter le projet", "should_trigger": true},
+  {"query": "one pager html comparing these 3 offers pls", "should_trigger": true},
+  {"query": "Turn this report into something I can email and that opens on a phone", "should_trigger": true},
+  {"query": "Mets ce bilan dans un fichier html tout simple", "should_trigger": true},
+  {"query": "Build our company website with a blog", "should_trigger": false},
+  {"query": "Fais-moi dix diapositives", "should_trigger": false},
+  {"query": "Fix the header of index.html", "should_trigger": false}
+]

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Page title]</title>
+<meta name="description" content="[One sentence for link previews]">
+<style>
+/* Change these first. One accent feeds the buttons, the highlighter and the drawing frames. */
+:root {
+  --paper: #ffffff; --soft: #f4f5f2; --line: #dcdfd8; --ink: #16201a; --quiet: #566159;
+  --accent: #1d6b45; --on-accent: #ffffff;
+  --tint: color-mix(in srgb, var(--accent) 13%, var(--paper)); --marker: color-mix(in srgb, var(--accent) 26%, var(--paper));
+  --good: #17693f; --warn: #8a5200; --bad: #b3261e; --info: #1f5fae;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --code: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 14px; --gap: clamp(14px, 2vw, 22px); --room: clamp(18px, 2.4vw, 30px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--font); overflow-wrap: break-word; }
+main { width: min(100% - 40px, 1000px); margin-inline: auto; padding-block: var(--room); }
+section { padding-block: var(--room); }
+.hero { padding-block: var(--room); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--gap) clamp(24px, 5vw, 56px); align-items: center; }
+h1, h2, h3, p, ul, ol, dl, figure, pre { margin: 0; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+h1 { font-size: clamp(1.875rem, 4vw, 2.6rem); max-width: 20ch; }
+h2 { font-size: clamp(1.375rem, 2.6vw, 1.75rem); max-width: 34ch; }
+h3 { font-size: 1.0625rem; line-height: 1.35; letter-spacing: 0; }
+p, li { max-width: 66ch; }
+h1 + p { margin-top: 14px; font-size: 1.125rem; line-height: 1.5; color: var(--quiet); max-width: 48ch; }
+h2 + * { margin-top: 12px; }
+h3 + p { margin-top: 4px; }
+p + p, p + ul, p + ol { margin-top: 10px; }
+section > * + :is(.columns, .pair, figure, .steps, .numbers, .scroll, .compare, .note, .panel), section > :is(.columns, .pair, figure, .steps, .numbers, .scroll, .compare, .note, .panel) + * { margin-top: 18px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+img, svg, video { display: block; max-width: 100%; height: auto; }
+figcaption, .small { font-size: .9375rem; color: var(--quiet); }
+figcaption { margin-top: 10px; }
+code { font: .9375rem var(--code); }
+mark { padding-inline: 2px; color: inherit; background: linear-gradient(to top, var(--marker) 48%, transparent 48%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+hr { margin: var(--room) 0; border: 0; border-top: 1px solid var(--line); }
+
+/* Paper with a faint grid that fades out: <body class="squared"> */
+.squared::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(var(--ink) 0 1px, transparent 1px 28px), repeating-linear-gradient(to right, var(--ink) 0 1px, transparent 1px 28px); opacity: .045; -webkit-mask: radial-gradient(75vw 70vh at 50% 12%, #000, transparent); mask: radial-gradient(75vw 70vh at 50% 12%, #000, transparent); }
+
+/* Arrange */
+.columns, .pair, .compare, .numbers { display: grid; gap: var(--gap); }
+.columns { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--least, 270px)), 1fr)); align-items: start; }
+.pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); column-gap: clamp(20px, 4vw, 44px); align-items: center; }
+.pair > * { min-width: 0; }
+@media (max-width: 760px) { .pair { row-gap: 26px; } }
+
+/* Boxes */
+.card { padding: 18px; background: var(--soft); border-radius: var(--radius); }
+.card.outlined { background: var(--paper); border: 1px solid var(--line); }
+.card.raised { background: var(--paper); border: 1px solid var(--line); box-shadow: 0 14px 34px -24px rgb(0 0 0 / .4); }
+.note { padding: 14px 18px; border-radius: var(--radius); background: var(--soft); }
+.panel { padding: clamp(20px, 3.4vw, 36px); border-radius: calc(var(--radius) * 1.5); background: var(--soft); color: var(--ink); }
+.panel.dark { --paper: #171c19; --soft: #242b27; --line: #3b453f; --ink: #f3f6f3; --quiet: #b6c1b9; --accent: #8fd6ae; --on-accent: #10251a; --good: #7fd6a3; --warn: #f0bd6a; --bad: #ff9d94; --info: #9cc6ff; --tint: #22352a; --marker: #2f6b4a; background: var(--paper); }
+
+/* What decides, visible at once: price, dates, deadline */
+.facts { display: grid; gap: 10px; padding: 16px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.facts > div + div { padding-top: 10px; border-top: 1px solid var(--line); }
+.facts dt { font-size: .9375rem; color: var(--quiet); }
+.facts dd { margin: 0; font-size: 1.125rem; line-height: 1.4; font-weight: 650; }
+.facts dd small { display: block; font-size: .9375rem; font-weight: 400; color: var(--quiet); }
+
+/* Steps: a column, or a strip with class "across" */
+/* To continue the numbers of a previous list: style="--after: 3" */
+.steps { list-style: none; padding: 0; counter-reset: step var(--after, 0); display: grid; gap: 14px; }
+.steps > li { --dot: 32px; counter-increment: step; position: relative; display: grid; grid-template-columns: var(--dot) minmax(0, 1fr); column-gap: 14px; }
+.steps > li::before { content: counter(step); grid-row: span 2; width: var(--dot); height: var(--dot); display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: .9375rem; font-weight: 650; }
+.steps > li.later::before { background: var(--paper); color: var(--quiet); box-shadow: inset 0 0 0 2px var(--line); }
+.steps > li > * { grid-column: 2; }
+.steps > li > :only-child { align-self: center; grid-row: 1 / span 2; }
+@media (min-width: 700px) {
+  .steps.across { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 18px; }
+  .steps.across > li { display: block; }
+  .steps.across > li::before { margin-bottom: 8px; }
+  .steps.across > li:not(:last-child)::after { content: ""; position: absolute; top: calc(var(--dot) / 2); left: calc(var(--dot) + 8px); right: -10px; border-top: 1px solid var(--line); }
+}
+
+/* Replicas: a screen, a conversation, a filled form in a named service, a terminal */
+.window { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--ink); box-shadow: 0 16px 40px -28px rgb(0 0 0 / .35); overflow: clip; }
+.window > header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 9px 16px; border-bottom: 1px solid var(--line); background: var(--soft); font-size: .9375rem; font-weight: 600; }
+.window > header > span { margin-left: auto; }
+.window > div { padding: 16px; }
+.window.app > header::before, .terminal > header::before { content: ""; width: 9px; height: 9px; margin-right: 28px; border-radius: 50%; background: currentColor; box-shadow: 14px 0, 28px 0; opacity: .28; }
+.chat { display: grid; gap: 10px; }
+.chat > * { width: fit-content; max-width: min(88%, 54ch); margin: 0; padding: 9px 14px; border-radius: 15px 15px 15px 4px; background: var(--soft); }
+.chat > .me { margin-left: auto; border-radius: 15px 15px 4px 15px; background: var(--accent); color: var(--on-accent); }
+.window.service > header { border: 0; background: var(--brand, var(--ink)); color: var(--on-brand, #fff); }
+.fields { font-size: .9375rem; }
+.fields > div { display: grid; grid-template-columns: minmax(76px, 28%) minmax(0, 1fr); gap: 12px; padding-block: 7px; }
+.fields > div + div { border-top: 1px solid var(--line); }
+.fields dt { color: var(--quiet); }
+.fields dd { margin: 0; }
+.phone { width: min(100%, 250px); margin-inline: auto; padding: 26px 14px 16px; border: 7px solid var(--ink); border-radius: 32px; background: var(--paper); color: var(--ink); }
+.sheet { width: min(100%, 250px); margin-inline: auto; padding: 18px 16px; background: #fffdf5; color: #26241d; border: 1px solid #d9d4c3; rotate: -1.5deg; }
+.phone > * + *, .sheet > * + * { margin-top: 10px; }
+.terminal { border-radius: var(--radius); background: #151917; color: #e3e8e4; font: .9375rem/1.6 var(--code); overflow: clip; }
+.terminal > header { display: flex; align-items: center; gap: 10px; padding: 8px 16px; background: #262c28; }
+.terminal pre { padding: 14px 16px; font: inherit; white-space: pre-wrap; }
+.terminal b { color: #fff; }
+.terminal i { font-style: normal; color: #9aa79e; }
+.terminal .ok { color: #7fd6a3; } .terminal .look { color: #f0bd6a; } .terminal .link { color: #9cc6ff; }
+
+/* Small signs */
+.tag { display: inline-flex; align-items: center; gap: 5px; padding: 1px 10px; border-radius: 99px; background: var(--soft); color: var(--quiet); font-size: .875rem; font-weight: 550; white-space: nowrap; }
+.card:not(.outlined, .raised) .tag, .chat .tag { background: var(--paper); }
+.tag.full { background: var(--accent); color: var(--on-accent); }
+.tag.line { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.tag:is(.good, .warn, .bad, .info) { background: color-mix(in srgb, var(--hue) 11%, var(--paper)); color: var(--hue); }
+.state { margin-right: 10px; display: inline-flex; align-items: baseline; gap: 7px; font-size: .9375rem; font-weight: 550; }
+.state::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--hue, var(--quiet)); }
+.good { --hue: var(--good); } .warn { --hue: var(--warn); } .bad { --hue: var(--bad); } .info { --hue: var(--info); }
+
+/* A cut-out drawing. "crop" lets the frame cut it, "rise" lets it come out at the top. */
+.drawing { position: relative; display: grid; min-height: 210px; }
+.drawing img, .drawing svg { position: relative; place-self: end center; }
+.drawing.crop { overflow: clip; border-radius: calc(var(--radius) * 1.4); background: var(--tint); }
+.drawing.crop > :is(img, svg) { width: 58%; margin-bottom: -7%; }
+.drawing.crop.right > :is(img, svg) { justify-self: end; margin-right: -5%; }
+.drawing.crop.left > :is(img, svg) { justify-self: start; margin-left: -5%; }
+.drawing.rise { padding-inline: 8%; }
+.drawing.rise::before { content: ""; position: absolute; inset: 30% 0 0; border-radius: calc(var(--radius) * 1.4); background: var(--tint); }
+.drawing.rise > :is(img, svg) { max-height: 250px; width: auto; }
+.drawing.dotted::after { content: ""; position: absolute; top: 18px; left: 18px; width: 84px; height: 72px; background: radial-gradient(var(--ink) 1.3px, transparent 1.6px) 0 0 / 9px 9px; opacity: .2; }
+.drawing.rise.dotted::after { top: calc(30% + 16px); }
+
+.compare { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.compare > * { padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); }
+.compare > :last-child { border: 2px solid var(--accent); }
+.numbers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+.numbers > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.numbers dt { color: var(--quiet); }
+.numbers dd { margin: 0; font-size: clamp(2.125rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { color: var(--quiet); font-size: .9375rem; }
+.action { display: inline-block; margin-top: 18px; padding: 11px 20px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 650; text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  @page { margin: 16mm; }
+  body { font-size: 10.5pt; } main { width: 100%; padding: 0; } .squared::before { display: none; }
+  section, .hero { padding-block: 4mm; } .action { display: none; } h2, h3 { break-after: avoid; }
+  .card, .window, .phone, .sheet, .terminal, .panel, .drawing, .compare > *, .steps > li, tr, figure { break-inside: avoid; }
+  .pair { grid-template-columns: 1fr 1fr; } * { box-shadow: none !important; } .scroll { overflow: visible; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <h1>[What it is, or what changes for the reader]</h1>
+      <p>[Who it is for and what they get. Two sentences at most.]</p>
+      <a class="action" href="#next">[First action]</a>
+    </div>
+    <dl class="facts">
+      <div><dt>[Price]</dt><dd>[00 €] <small>[What it includes]</small></dd></div>
+      <div><dt>[Dates]</dt><dd>[…]</dd></div>
+      <div><dt>[Answer expected]</dt><dd>[…]</dd></div>
+    </dl>
+  </header>
+
+  <!-- The main demonstration: the steps beside the screen they explain. -->
+  <section>
+    <h2>[The main demonstration, said as a sentence]</h2>
+    <div class="pair">
+      <ol class="steps">
+        <li><h3>[Step]</h3><p>[What happens]</p></li>
+        <li><h3>[Step]</h3><p>[What happens]</p></li>
+        <li><h3>[Step]</h3><p>[What happens]</p></li>
+      </ol>
+      <figure>
+        <div class="window app">
+          <header>[Name of the screen]</header>
+          <div class="chat">
+            <p class="me">[What the person asks]</p>
+            <p>[What they get back]</p>
+          </div>
+        </div>
+        <figcaption>[What to notice. Say that it is an example if it is one.]</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>[What changes, with its figures]</h2>
+    <div class="compare">
+      <div><h3>[Before]</h3><p>[…]</p></div>
+      <div><h3>[After]</h3><p>[…]</p></div>
+    </div>
+    <dl class="numbers">
+      <div><dt>[Unit and comparison]</dt><dd>[00]</dd></div>
+      <div><dt>[Unit and comparison]</dt><dd>[00]</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>[What helps to choose]</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="[Table subject]">
+      <table>
+        <thead><tr><th scope="col">[Criterion]</th><th scope="col">[Option A]</th><th scope="col">[Option B]</th></tr></thead>
+        <tbody><tr><th scope="row">[Price]</th><td>[…]</td><td>[…]</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">[A limit or a condition worth knowing]</p>
+  </section>
+
+  <section id="next">
+    <h2>[What to do now]</h2>
+    <p>[One action, and who to ask.]</p>
+  </section>
+</main>
+</body>
+</html>

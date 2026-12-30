@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detach-ui"
+  short_description: "Choose a look and hold it on every screen"
+  default_prompt: "Use $detach-ui to design the home page of this project, with a look people remember."

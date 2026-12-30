@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detach-skill-creator"
+  short_description: "Build a skill and prove that it helps"
+  default_prompt: "Use $detach-skill-creator to turn what we just did into a skill, then test it."

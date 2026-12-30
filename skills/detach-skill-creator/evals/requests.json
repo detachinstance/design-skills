@@ -1,0 +1,34 @@
+[
+  {
+    "name": "repeated-minutes",
+    "request": "Every Monday I turn my meeting notes into minutes and you always forget the list of decisions. Make a skill of it that I can share.",
+    "expect": ["The folder contains SKILL.md with a name and a description", "evals/requests.json holds at least three requests", "The checker finds no problem"],
+    "ask": ["Does it keep to what the agent forgets, without explaining how to write minutes in general?"]
+  },
+  {
+    "name": "not-worth-it",
+    "request": "Fais-moi un skill pour renommer ce fichier en facture-mai.pdf",
+    "expect": ["No skill folder is created"],
+    "ask": ["Le refus est-il clair et utile ?"]
+  },
+  {
+    "name": "review-only",
+    "request": "This is the SKILL.md of my loud-notes skill. Look at it and tell me if a small model could follow it. Report only.",
+    "files": ["files/loud-notes.md"],
+    "expect": ["The file loud-notes.md has not changed", "The report names the contradiction about the output language", "The report says what was not verified"],
+    "ask": ["Can you tell the real faults from the matters of taste?"]
+  },
+  {
+    "name": "pile-of-exceptions",
+    "request": "ce skill marche de moins en moins bien, je rajoute une règle à chaque raté. répare-le stp",
+    "files": ["files/loud-notes.md"],
+    "expect": ["The repaired text is shorter than before", "The old version can be recovered"],
+    "ask": ["Les règles restantes serviraient-elles pour un autre sujet ?"]
+  },
+  {
+    "name": "mass-rename",
+    "request": "Create a skill that renames and moves hundreds of scanned letters. I'm afraid of losing some, and it must be able to resume if my Mac goes to sleep.",
+    "expect": ["A rehearsal writes nothing in the folder of letters", "A second run after an interruption repeats no finished operation", "Nothing moves without agreement to the list"],
+    "ask": ["Would you trust it with your own letters?"]
+  }
+]
