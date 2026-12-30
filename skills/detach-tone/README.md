@@ -6,7 +6,7 @@
 
 ## Français
 
-Votre texte est trop raide, ou sent l’IA ? Donnez-le à votre agent avec ce skill. Il le réécrit en français ou en anglais, et garde vos chiffres, vos noms et vos citations.
+Donnez à votre agent un texte trop raide ou qui sent l’IA. Avec ce skill, il le réécrit en français ou en anglais, et garde vos chiffres, vos noms et vos citations.
 
 ### Exemples de demandes
 
@@ -55,7 +55,7 @@ Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nou
 
 ## English
 
-Is your text stiff, or does it sound like AI? Give it to your agent with this skill. It rewrites it in French or English and keeps your numbers, names and quotes.
+Give your agent a text that is stiff or sounds like AI. With this skill, it rewrites it in French or English and keeps your numbers, names and quotes.
 
 ### Example requests
 

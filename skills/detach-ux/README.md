@@ -6,7 +6,7 @@
 
 ## Français
 
-Montrez un parcours à votre agent, ou décrivez celui que vous voulez créer. Avec ce skill, il cherche les décisions vraiment nécessaires, puis vous propose un chemin avec moins de questions et une solution pour les moments difficiles.
+Montrez un parcours à votre agent, ou décrivez celui que vous voulez créer. Avec ce skill, il repère les questions inutiles, puis vous propose un parcours plus court. Il prévoit aussi ce qui se passe en cas d’erreur ou d’attente.
 
 ### Exemples de demandes
 
@@ -43,7 +43,7 @@ Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nou
 
 ## English
 
-Show your agent a journey, or describe the one you want to create. With this skill, it looks for the decisions people really need to make, then suggests a path with fewer questions and a way out of difficult moments.
+Show your agent a journey, or describe the one you want to create. With this skill, it finds the questions nobody needs, then suggests a shorter journey. It also plans what happens when something fails or takes time.
 
 ### Example requests
 

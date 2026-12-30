@@ -6,7 +6,7 @@
 
 ## Français
 
-Nous fabriquons des skills pour les agents de code comme Claude Code et Codex. Il y en a neuf. Ils servent à construire une page web, écrire ses textes, dessiner ses icônes ou régler ses animations.
+Voici neuf skills pour les agents de code comme Claude Code et Codex. Ils les aident à construire une page web, à écrire ses textes, à dessiner ses icônes et à régler ses animations.
 
 Un skill est un dossier de consignes que votre agent lit quand il en a besoin. Installez seulement celui qui vous sert. Les consignes sont en anglais, et votre agent vous répond dans votre langue.
 
@@ -17,9 +17,9 @@ Un skill est un dossier de consignes que votre agent lit quand il en a besoin. I
 | [Detach-ux](skills/detach-ux/README.md#français) | Vérifier qu’une personne arrive au bout d’un parcours |
 | [Detach-ui](skills/detach-ui/README.md#français) | Choisir une direction visuelle et la tenir sur tous les écrans |
 | [Detach-icon](skills/detach-icon/README.md#français) | Dessiner des icônes qui vont ensemble |
-| [Detach-html](skills/detach-html/README.md#français) | Présenter une idée ou une offre dans une page à envoyer |
+| [Detach-html](skills/detach-html/README.md#français) | Présenter une idée ou une offre sur une page à envoyer |
 | [Detach-motion-effect](skills/detach-motion-effect/README.md#français) | Régler les animations d’un menu, d’une fenêtre ou d’un bouton |
-| [Detach-motion](skills/detach-motion/README.md#français) | Faire avancer une vidéo avec le défilement ou le doigt |
+| [Detach-motion](skills/detach-motion/README.md#français) | Faire avancer une vidéo quand on défile ou qu’on glisse le doigt |
 | [Detach-skill-creator](skills/detach-skill-creator/README.md#français) | Écrire un skill et vérifier qu’il sert |
 
 Lancez cette commande dans le dossier de votre projet, avec le nom du skill choisi :
@@ -36,7 +36,7 @@ Créé par [Detach Instance](https://detach-instance.com). Gratuit pour vos proj
 
 ## English
 
-We make skills for coding agents such as Claude Code and Codex. There are nine. They help build a web page, write its text, draw its icons or tune its animations.
+Here are nine skills for coding agents such as Claude Code and Codex. They help them build a web page, write its text, draw its icons and tune its animations.
 
 A skill is a folder of instructions your agent reads when it needs them. Install only the one you need. The instructions are in English, and your agent answers in your language.
 
@@ -49,7 +49,7 @@ A skill is a folder of instructions your agent reads when it needs them. Install
 | [Detach-icon](skills/detach-icon/README.md#english) | Draw icons that belong together |
 | [Detach-html](skills/detach-html/README.md#english) | Present an idea or an offer in a page you can send |
 | [Detach-motion-effect](skills/detach-motion-effect/README.md#english) | Tune the animations of a menu, a window or a button |
-| [Detach-motion](skills/detach-motion/README.md#english) | Move a video forward by scrolling or dragging |
+| [Detach-motion](skills/detach-motion/README.md#english) | Play a video as people scroll or drag |
 | [Detach-skill-creator](skills/detach-skill-creator/README.md#english) | Write a skill and check that it helps |
 
 Run this command in your project folder, with the name of the skill you want:

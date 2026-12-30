@@ -6,7 +6,7 @@
 
 ## Français
 
-Dites à votre agent ce que vous voulez présenter. Avec ce skill, il cherche une idée visuelle liée à votre sujet. Les couleurs, les lettres et la composition en découlent. Il regarde ensuite le résultat sur ordinateur et sur téléphone, et corrige ce qui gêne.
+Dites à votre agent ce que vous voulez présenter. Avec ce skill, il cherche une idée visuelle liée à votre sujet. Il en tire les couleurs, les polices et la mise en page. Il regarde ensuite le résultat sur ordinateur et sur téléphone, et corrige ce qui gêne.
 
 ### Exemples de demandes
 
@@ -35,7 +35,7 @@ Votre agent l’utilise quand votre demande s’y prête. Pour le choisir vous-m
 4. Il regarde des captures, corrige et enlève ce qui ne sert pas.
 5. Pour une nouvelle page, il demande un avis à un autre agent, qui n’a pas suivi le travail.
 
-Si une image payante serait utile, il vous donne le nombre d’images et le prix connu, puis attend votre accord.
+S’il a besoin d’images payantes, il vous dit combien, et à quel prix quand il le connaît, puis attend votre accord.
 
 ### Ce qu’il faut sur votre ordinateur
 
@@ -49,7 +49,7 @@ Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nou
 
 ## English
 
-Tell your agent what you want to present. With this skill, it looks for a visual idea linked to your subject. The colours, type and composition follow from it. Then it looks at the result on a computer and on a phone, and corrects what gets in the way.
+Tell your agent what you want to present. With this skill, it looks for a visual idea linked to your subject. It takes the colours, fonts and layout from that idea. Then it looks at the result on a computer and on a phone, and corrects what gets in the way.
 
 ### Example requests
 
@@ -78,7 +78,7 @@ Your agent uses it when your request calls for it. To choose it yourself, type `
 4. It looks at screenshots, corrects and removes what is not needed.
 5. For a new page, it asks another agent, who has not followed the work, for an opinion.
 
-If a paid image would help, it tells you how many and the price if known, then waits for your agreement.
+If it needs paid images, it tells you how many, and the price when it knows it, then waits for your agreement.
 
 ### What you need on your computer
 

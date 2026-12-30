@@ -6,7 +6,7 @@
 
 ## Français
 
-Donnez vos notes à votre agent. Avec ce skill, il en fait une page web contenue dans un seul fichier. Vous l’envoyez par e-mail, et elle s’ouvre sur ordinateur ou sur téléphone, même sans connexion.
+Donnez vos notes à votre agent. Avec ce skill, il en fait une page web qui tient dans un seul fichier. Vous l’envoyez par e-mail, et elle s’ouvre sur ordinateur ou sur téléphone, même sans connexion.
 
 ### Exemples de demandes
 
@@ -42,7 +42,7 @@ Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nou
 
 ## English
 
-Give your notes to your agent. With this skill, it turns them into a web page held in a single file. You send it by email, and it opens on a computer or a phone, even offline.
+Give your notes to your agent. With this skill, it turns them into a web page in a single file. You send it by email, and it opens on a computer or a phone, even offline.
 
 ### Example requests
 

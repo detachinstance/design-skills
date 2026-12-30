@@ -6,7 +6,7 @@
 
 ## Français
 
-Vous expliquez souvent la même chose à votre agent ? Avec ce skill, il en fait un skill réutilisable, puis compare les résultats avec et sans lui.
+Quand vous expliquez toujours la même chose à votre agent, faites-en un skill. Votre agent l’écrit, puis compare les résultats avec et sans lui.
 
 ### Exemples de demandes
 
@@ -52,7 +52,7 @@ Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nou
 
 ## English
 
-Do you often explain the same thing to your agent? With this skill, it turns it into a reusable skill, then compares the results with and without it.
+When you keep explaining the same thing to your agent, make it a skill. Your agent writes it, then compares the results with and without it.
 
 ### Example requests
 

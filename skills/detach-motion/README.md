@@ -6,7 +6,7 @@
 
 ## Français
 
-Vous avez une courte vidéo, ou seulement une idée ? Avec ce skill, votre agent en fait une animation qui répond à vos visiteurs : quand ils défilent, glissent le doigt, bougent la souris ou appuient sur un bouton.
+Avec ce skill, votre agent transforme une courte vidéo en animation pour votre page. Elle avance quand vos visiteurs défilent, glissent le doigt, bougent la souris ou appuient sur un bouton. Si vous n’avez pas encore de vidéo, il vous aide à la filmer ou à la créer.
 
 ### Exemples de demandes
 
@@ -30,7 +30,7 @@ Votre agent l’utilise quand votre demande s’y prête. Pour le choisir vous-m
 ### Ce que fait votre agent
 
 1. Il décrit le plan avec vous : début, fin, mouvement. Si vous n’avez pas d’idée, il vous en propose trois au plus.
-2. Il écrit les consignes pour filmer le plan, ou pour le créer. Il peut commander les images et la vidéo à Magnific, Higgsfield, Gemini ou OpenAI, ou se servir de l’outil que vous avez déjà.
+2. S’il n’y a pas encore de vidéo, il écrit les consignes pour la filmer ou la faire créer par une IA.
 3. Il essaie un premier plan sur la page et attend votre avis.
 4. Il prépare les fichiers : fond vert enlevé, plans réunis, vidéo allégée.
 5. Il garde une image fixe et vos textes si la vidéo n’arrive pas.
@@ -39,7 +39,7 @@ La préparation des vidéos demande Node.js 20 et [ffmpeg](https://ffmpeg.org).
 
 ### Commander des images et des vidéos
 
-Ces commandes sont payantes. Vous choisissez le service et vous le payez directement, avec votre propre clé d’accès.
+Votre agent peut se servir de l’outil d’images que vous avez déjà. Sinon, il passe commande à l’un de ces services. Vous choisissez lequel et vous le payez directement.
 
 | Service | Images | Vidéos |
 | --- | --- | --- |
@@ -48,9 +48,11 @@ Ces commandes sont payantes. Vous choisissez le service et vous le payez directe
 | Gemini | Oui | Oui |
 | OpenAI (ChatGPT) | Oui | Non, le service a fermé en septembre 2026 |
 
-Un abonnement à ChatGPT ou à l’application Gemini ne comprend pas ces commandes : elles sont facturées à part.
+**Le prix.** Votre agent vous l’annonce avant chaque commande et attend votre accord. Magnific et Higgsfield donnent un prix exact. Pour Gemini et OpenAI, c’est une estimation, et la facture peut être un peu plus élevée. OpenAI ne publie pas de prix pour toutes les tailles d’image : dans ce cas, votre agent vous prévient.
 
-Avant chaque commande, votre agent vous donne le prix et attend votre accord. Si le prix dépasse le montant accepté, rien n’est commandé. Pour Gemini et OpenAI, ce prix est une estimation : la facture peut être un peu plus élevée. Quand un service ne publie pas de prix, votre agent vous le dit. Rangez votre clé dans le trousseau de votre ordinateur : [la marche à suivre](references/generating.md#the-key) est en anglais. Ne la collez jamais dans la conversation.
+**L’abonnement.** Celui de ChatGPT ou de l’application Gemini ne couvre pas ces commandes. Il faut un compte développeur, facturé à part.
+
+**La clé d’accès.** Vous la créez sur le site du service. Enregistrez-la vous-même sur votre ordinateur en suivant [ces instructions en anglais](references/generating.md#the-key), et ne la collez jamais dans la conversation.
 
 ### Licence
 
@@ -58,7 +60,7 @@ Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nou
 
 ## English
 
-Do you have a short video, or only an idea? With this skill, your agent turns it into an animation that answers your visitors: when they scroll, drag a finger, move the mouse or press a button.
+With this skill, your agent turns a short video into an animation for your page. It moves when your visitors scroll, drag a finger, move the mouse or press a button. If you don't have a video yet, your agent helps you film or create one.
 
 ### Example requests
 
@@ -81,8 +83,8 @@ Your agent uses it when your request calls for it. To choose it yourself, type `
 
 ### What your agent does
 
-1. It describes the shot with you: beginning, end, movement. If you have no idea yet, it suggests three at most.
-2. It writes the instructions to film the shot, or to create it. It can order the images and the video from Magnific, Higgsfield, Gemini or OpenAI, or use the tool you already have.
+1. It describes the shot with you: beginning, end, movement. If you have no idea yet, it suggests up to three.
+2. If there is no video yet, it writes the instructions to film it or have an AI create it.
 3. It tries a first shot on the page and waits for your opinion.
 4. It prepares the files: green background removed, shots joined, video made lighter.
 5. It keeps a still image and your text if the video does not arrive.
@@ -91,7 +93,7 @@ Preparing videos needs Node.js 20 and [ffmpeg](https://ffmpeg.org).
 
 ### Order images and videos
 
-These orders cost money. You choose the service and pay it directly, with your own access key.
+Your agent can use the image tool you already have. Otherwise, it orders from one of these services. You choose which one and pay it directly.
 
 | Service | Images | Videos |
 | --- | --- | --- |
@@ -100,9 +102,11 @@ These orders cost money. You choose the service and pay it directly, with your o
 | Gemini | Yes | Yes |
 | OpenAI (ChatGPT) | Yes | No, the service closed in September 2026 |
 
-A ChatGPT or Gemini app subscription does not include these orders: they are billed separately.
+**The price.** Your agent tells you before each order and waits for your agreement. Magnific and Higgsfield give an exact price. For Gemini and OpenAI it is an estimate, and the bill may be slightly higher. OpenAI does not publish a price for every image size. When there is none, your agent tells you.
 
-Before each order, your agent gives you the price and waits for your agreement. If the price is above the amount you accepted, nothing is ordered. For Gemini and OpenAI, this price is an estimate: the bill may be slightly higher. When a service publishes no price, your agent tells you. Keep your key in your computer's keychain: [how to do it](references/generating.md#the-key). Never paste it in the conversation.
+**Subscriptions.** A ChatGPT or Gemini app subscription does not cover these orders. You need a developer account, billed separately.
+
+**The access key.** You create it on the service's site. Save it yourself on your computer by following [these instructions](references/generating.md#the-key), and never paste it in the conversation.
 
 ### Licence
 

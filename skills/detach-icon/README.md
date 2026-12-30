@@ -34,7 +34,11 @@ Votre agent l’utilise quand votre demande s’y prête. Pour le choisir vous-m
 4. Il dessine en SVG, ou fait créer jusqu’à seize icônes par image, puis les découpe et enlève le fond.
 5. Il compare toute la série à la fin.
 
-Créer des images avec un outil extérieur peut être payant. Votre agent vous demande votre accord avant. Si le service demande une clé d’accès, enregistrez-la vous-même sur votre ordinateur, jamais dans la conversation. Le contrôle des fichiers SVG demande Node.js 20, et la découpe des planches demande Python et [uv](https://docs.astral.sh/uv/). Pour les images aux bords doux, la découpe télécharge un outil et un modèle d’environ 180 Mo à la première utilisation.
+Créer des images avec un outil extérieur peut être payant : votre agent vous demande votre accord avant. Si le service demande une clé d’accès, enregistrez-la vous-même sur votre ordinateur et ne la collez jamais dans la conversation.
+
+### Ce qu’il faut sur votre ordinateur
+
+Le contrôle des fichiers SVG demande Node.js 20, et la découpe des planches demande Python et [uv](https://docs.astral.sh/uv/). Pour les images aux bords doux, la découpe télécharge un outil et un modèle d’environ 180 Mo à la première utilisation.
 
 ### Licence
 
@@ -70,7 +74,11 @@ Your agent uses it when your request calls for it. To choose it yourself, type `
 4. It draws in SVG, or has up to sixteen icons made per image, then cuts them out and removes the background.
 5. It compares the whole set at the end.
 
-Creating images with an outside tool may cost money. Your agent asks for your agreement first. If the service needs an access key, save it yourself on your computer, never in the conversation. Checking SVG files needs Node.js 20, and cutting sheets needs Python and [uv](https://docs.astral.sh/uv/). For images with soft edges, cutting downloads a tool and a model of about 180 MB the first time.
+Creating images with an outside tool may cost money: your agent asks for your agreement first. If the service needs an access key, save it yourself on your computer and never paste it in the conversation.
+
+### What you need on your computer
+
+Checking SVG files needs Node.js 20, and cutting sheets needs Python and [uv](https://docs.astral.sh/uv/). For images with soft edges, cutting downloads a tool and a model of about 180 MB the first time.
 
 ### Licence
 

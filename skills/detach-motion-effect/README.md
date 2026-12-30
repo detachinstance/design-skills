@@ -6,7 +6,7 @@
 
 ## Français
 
-Un menu qui saccade, une fenêtre qui se bloque, un bouton sans réaction ? Avec ce skill, votre agent règle le mouvement, puis le regarde image par image pour trouver les défauts.
+Avec ce skill, votre agent corrige un menu qui saccade, une fenêtre qui se bloque ou un bouton qui ne réagit pas. Il regarde ensuite le mouvement image par image pour trouver les derniers défauts.
 
 ### Exemples de demandes
 
@@ -42,7 +42,7 @@ Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nou
 
 ## English
 
-A menu that stutters, a window that gets stuck, a button with no reaction? With this skill, your agent tunes the movement, then looks at it image by image to find the faults.
+With this skill, your agent fixes a menu that stutters, a window that gets stuck or a button that does not react. Then it looks at the movement frame by frame to find the last faults.
 
 ### Example requests
 
@@ -68,7 +68,7 @@ Your agent uses it when your request calls for it. To choose it yourself, type `
 3. It films the animation in slow motion and corrects the faults. It also tries the menus, windows and tabs of the page: quick clicks, keyboard, closing.
 4. It provides a calm version for people who reduce animations.
 
-The skill holds recipes ready to adapt for buttons, lists, pages, scrolling, gestures, rewards and conversations with an AI.
+The skill includes recipes to adapt for buttons, lists, pages, scrolling, gestures, rewards and conversations with an AI.
 
 The slow-motion film needs Node.js 20 and [Playwright](https://playwright.dev). For a video that follows scrolling, use [Detach-motion](../detach-motion/README.md#english).
 
