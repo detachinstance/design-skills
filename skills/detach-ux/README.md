@@ -45,16 +45,16 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 ## English
 
-Show your agent a journey, or describe the one you want to create. With this skill, it finds the questions nobody needs, then suggests a shorter journey. It also plans what happens when something fails or takes time.
+When users drop out of a sign-up or get lost before they pay, your agent goes through the flow in their place. It finds what stops them and suggests a simpler version. It can also design a flow from scratch.
 
-### Example requests
+### Things to ask
 
-- "Too many people give up on our sign-up. Where do they get stuck?"
-- "Design the journey for booking a room."
+- "Too many users drop out of our sign-up. Where do they get stuck?"
+- "Design the flow for booking a room."
 - "What happens if the payment fails?"
-- "Check that the three problems from last time are solved."
+- "Check that the three problems from last time are fixed."
 
-### Install the skill
+### Install
 
 Run this command in your project folder:
 
@@ -62,20 +62,22 @@ Run this command in your project folder:
 npx skills add detachinstance/skills --skill detach-ux
 ```
 
-Your agent uses it when your request calls for it. To choose it yourself, type `/detach-ux` in Claude Code or `$detach-ux` in Codex.
+Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-ux` in Claude Code or `$detach-ux` in Codex.
 
-### What your agent does
+### How it works
 
-1. It writes down what the person should see at the end.
-2. It keeps the decisions that matter and removes the others.
-3. It plans for errors, waiting and going back.
-4. It tells you what it has read but could not try.
-5. It prepares what comes next: the journey, the exact words and the promises to keep, such as "saved" or "sent".
+Your agent:
 
-Give it a test account if your site already exists. It stops before a real payment, message or deletion.
+1. defines what the user should see at the end;
+2. removes questions and steps nobody needs;
+3. plans for errors, waiting and going back;
+4. separates what it tested from what it only read;
+5. describes the new flow, with the exact wording and what must be true before the page says "saved" or "sent".
 
-It does not draw the screens or write the code. For that, use [Detach-ui](../detach-ui/README.md#english) or [Detach-frontend](../detach-frontend/README.md#english).
+If your site is already live, give it a test account. It stops before confirming a payment, sending a message or deleting anything.
+
+This skill doesn't design screens or write code. For that, use [Detach-ui](../detach-ui/README.md#english) and [Detach-frontend](../detach-frontend/README.md#english).
 
 ### Licence
 
-Use this skill for free in your projects, including commercial ones. Write to us before selling it or publishing a modified version. The full terms are in the [skill licence](LICENSE).
+This skill is free to use, including in commercial projects. Contact us before you resell it or publish a modified version. The full terms are in the [licence](LICENSE).

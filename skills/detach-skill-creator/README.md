@@ -54,17 +54,17 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 ## English
 
-When you keep explaining the same thing to your agent, make it a skill. Your agent writes it, then compares the results with and without it.
+If you keep giving your agent the same instructions, ask it to turn them into a skill. It writes the skill, then compares results with and without it to see whether it really helps.
 
-### Example requests
+### Things to ask
 
 - "Turn what we just did into a skill."
-- "Review this skill without changing anything."
+- "Review this skill. Don't change anything."
 - "Why does my skill never trigger?"
-- "Prepare this skill for GitHub."
+- "Get this skill ready for GitHub."
 - "Could I sell this skill?"
 
-### Install the skill
+### Install
 
 Run this command in your project folder:
 
@@ -72,28 +72,30 @@ Run this command in your project folder:
 npx skills add detachinstance/skills --skill detach-skill-creator
 ```
 
-Your agent uses it when your request calls for it. To choose it yourself, type `/detach-skill-creator` in Claude Code or `$detach-skill-creator` in Codex.
+Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-skill-creator` in Claude Code or `$detach-skill-creator` in Codex.
 
-### What your agent does
+### How it works
 
-1. It first checks that a skill would be useful.
-2. It writes only what the agent lacks.
-3. It gives the same request to two agents, with and without the skill.
-4. It shows you both results on a page, without saying which one comes from the skill. You choose the better one.
-5. It waits for your agreement before publishing.
+Your agent:
 
-If you only ask for an opinion, it changes no file. When it repairs a skill, it can keep the old version for comparison.
+1. checks that you need a skill in the first place;
+2. writes only what an agent doesn't already know;
+3. gives the same task to two agents, one with the skill and one without;
+4. shows you both results without saying which is which, so you can pick the better one;
+5. asks before publishing anything.
+
+If you only ask for feedback, it doesn't change any files. When it fixes a skill, it can keep the old version for comparison.
 
 ### Good to know
 
-- The comparison uses more time and credits than a simple request.
-- The checking tools need Node.js 20. You have nothing else to install, and no access key to provide.
-- These tools work on your computer and send nothing. Test requests go through your agent, like your other requests.
-- Trials are kept in a `skill-work` folder, next to your skills. You can delete it afterwards.
-- We tested the tools on a Mac. We have not tried them on Windows or Linux yet.
+- A comparison takes more time and credits than an ordinary request.
+- The checking tools need Node.js 20. There's nothing else to install, and no access key to provide.
+- These tools run on your computer and don't send anything. Test requests go through your agent, like any other request.
+- Test runs are saved in a `skill-work` folder next to your skills. You can delete it afterwards.
+- We've tested these tools on Mac, but not yet on Windows or Linux.
 
-To check that the tools work, run `node scripts/test.mjs` in the skill's folder.
+To check that everything works, run `node scripts/test.mjs` in the skill's folder.
 
 ### Licence
 
-Use this skill for free in your projects, including commercial ones. Write to us before selling it or publishing a modified version. The full terms are in the [skill licence](LICENSE).
+This skill is free to use, including in commercial projects. Contact us before you resell it or publish a modified version. The full terms are in the [licence](LICENSE).

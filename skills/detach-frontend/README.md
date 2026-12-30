@@ -74,17 +74,17 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 ## English
 
-Describe what is wrong with your interface. Your agent finds the cause, fixes it and checks the result on screen.
+Tell your agent what's wrong: a page that overflows, a broken form, a slow home page. It finds the cause, fixes it and checks the result on screen.
 
-### Example requests
+### Things to ask
 
-- "This form loses sign-ups. Find out why and fix it."
+- "This form is losing us sign-ups. Find out why and fix it."
 - "The page overflows on my phone."
-- "Add a confirmation window before deleting."
-- "The home page takes too long to appear."
-- "Review this code and tell me what could break, without changing anything."
+- "Ask for confirmation before deleting."
+- "The home page takes too long to load."
+- "Review this code and tell me what could break. Don't change anything."
 
-### Install the skill
+### Install
 
 Run this command in your project folder:
 
@@ -92,22 +92,24 @@ Run this command in your project folder:
 npx skills add detachinstance/skills --skill detach-frontend
 ```
 
-Your agent uses it when your request calls for it. To choose it yourself, type `/detach-frontend` in Claude Code or `$detach-frontend` in Codex.
+Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-frontend` in Claude Code or `$detach-frontend` in Codex.
 
-### What your agent does
+### How it works
 
-1. It reproduces the problem before touching the code.
-2. It fixes the cause and leaves the rest alone.
-3. It checks the page at several screen sizes.
-4. It tells you what it could not check.
+Your agent:
 
-It also handles interfaces in French: prices, dates, plurals, accents and spaces.
+1. reproduces the problem before touching the code;
+2. fixes the cause and leaves everything else alone;
+3. checks the page at several screen sizes;
+4. tells you what it couldn't check.
 
-To create a visual identity or set up a server, choose another tool.
+It also knows how French is written: prices, dates, plurals, accents and spacing.
+
+To create a visual identity or set up a server, use a different tool.
 
 ### Check a page yourself
 
-The skill includes a script that looks for visible faults. You need Node.js 20 and [Playwright](https://playwright.dev), the tool that opens the browser.
+The skill comes with a script that spots visible problems on a page. It needs Node.js 20 and [Playwright](https://playwright.dev), which controls the browser.
 
 In Claude Code, run this from your project:
 
@@ -119,21 +121,21 @@ With another agent, replace the start of the path with the folder where the skil
 
 The script reports:
 
-- blocks and text that overflow, get cut or overlap;
-- buttons that are covered, too small or have no name;
+- blocks and text that overflow, get cut off or overlap;
+- buttons that are covered, too small or unnamed;
 - missing images and JavaScript errors;
 - missing non-breaking spaces in French text.
 
-Add an option to go further:
+Three options go further:
 
 | Option | Effect |
 | --- | --- |
-| `--long-text` | Tries the page with longer text |
-| `--large-text` | Tries the page with text twice as large |
-| `--screenshots images` | Saves an image of each screen in the `images` folder |
+| `--long-text` | Tests the page with longer text |
+| `--large-text` | Tests the page with text twice the size |
+| `--screenshots images` | Saves a screenshot of each screen in the `images` folder |
 
-The script does not change your files or send any form. Look at the page all the same: it does not see every fault.
+The script never changes your files or submits a form. It can miss things, so always look at the page too.
 
 ### Licence
 
-Use this skill for free in your projects, including commercial ones. Write to us before selling it or publishing a modified version. The full terms are in the [skill licence](LICENSE).
+This skill is free to use, including in commercial projects. Contact us before you resell it or publish a modified version. The full terms are in the [licence](LICENSE).

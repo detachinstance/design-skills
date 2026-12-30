@@ -14,6 +14,50 @@ British or American: follow the author, the brand or the audience, then keep one
 
 A French price « HT » is "excluding VAT", and « TTC » is "including VAT". Keep the euros.
 
+## Choose the register, then hold it
+
+Aim for a colleague who knows the subject and explains it plainly. Not a legal notice, not a chat.
+
+| Too casual | Plain | Too stiff |
+| --- | --- | --- |
+| gonna mess up the page | will break the page | may adversely impact the page |
+| super easy | takes one command | requires minimal effort |
+| grab the file | download the file | proceed to obtain the file |
+| no worries if it fails | if it fails, run it again | in the event of failure |
+
+- Most everyday English verbs are short: get, keep, set up, find out, turn off. The longer Latin verb (obtain, retain, configure, ascertain) is right in a contract or when it is the technical term.
+- "Simply", "just" and "easily" annoy the reader who is stuck. Give the step.
+- "Please" is for a favour, not for every instruction.
+
+## Use the phrase English already has
+
+Words keep company. A sentence can follow every rule of grammar and still sound foreign because one pair is wrong.
+
+| Odd | Expected |
+| --- | --- |
+| waits for your agreement | asks before going ahead, waits for your go-ahead |
+| look at the video image by image | go through the video frame by frame |
+| the button does not react | the button doesn't respond |
+| correct the bug, correct the page | fix the bug, fix the page |
+| make a test, make a photo | run a test, take a photo |
+| a journey in three steps (on a website) | a three-step flow |
+| propose a solution | suggest a solution |
+| the text of the site | the copy |
+| it is well adapted to phones | it works well on phones |
+
+Use the reader's trade words where they are the usual ones: "flow", "copy", "layout", "sign-up". Explain them for a reader outside the trade.
+
+## Build the sentence the English way
+
+- **Put the point first.** The first words of a title, a list item or a paragraph are the ones people read. Say what it does, then how.
+- **Start instructions with the verb**: "Run this command", not "You can run this command". Put the condition before the action: "If your site is live, give it a test account."
+- **Use the verb, not its noun**: "it checks the files", not "the checking of the files is done". French leans on nouns; English leans on verbs.
+- **Drop "there is" and "it is … that"** when something real can be the subject.
+- **Do not open every sentence with "It".** For a series of actions, name the subject once, then list the verbs. In a paragraph, join two actions: "it finds the cause and fixes it".
+- **Put the describing word before the noun, but stop at two or three**: "a single-file page" is fine, "a single-file client project summary page" is not.
+- **Use "you" and "your".** English repeats the possessive where French uses an article: "on your phone", not "on the phone".
+- **Use the simple present for what a tool does**: "it saves the file", not "it will save" or "it is saving".
+
 ## What makes English stiff
 
 | Stiff | Natural |
@@ -62,6 +106,14 @@ Keep the author's character. Correct what misleads or distracts, not every trace
 - Sentence case, unless the publication uses title case.
 - One convention for quotes and for the comma before "and", held to the end.
 - An exclamation mark is for an exclamation.
+
+## Last pass, without the source
+
+1. Close the French version, the notes and the previous draft.
+2. Read the English aloud. Mark every sentence you understand but would not have said that way.
+3. For each one, name the cause: register, wrong pair of words, French order, too many nouns, repeated "it".
+4. Rewrite the whole sentence from its meaning. Replacing one word in a foreign sentence leaves it foreign.
+5. When an English reader corrects a sentence, look for the same cause in the rest of the text.
 
 ## One example
 

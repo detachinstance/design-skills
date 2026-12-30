@@ -53,18 +53,18 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 ## English
 
-Tell your agent what you want to present. With this skill, it looks for a visual idea linked to your subject. It takes the colours, fonts and layout from that idea. Then it looks at the result on a computer and on a phone, and corrects what gets in the way.
+Your agent finds a concept that fits your subject, then chooses the colours, fonts and layout to match. It checks the page on desktop and mobile, and fixes what looks wrong.
 
-### Example requests
+### Things to ask
 
-- "Design the home page of our workshop."
-- "This page is dull. Give it some character."
+- "Design the home page for our workshop."
+- "This page is bland. Give it some character."
 - "Show me three directions side by side."
-- "Simplify the settings page, keep every button."
+- "Simplify the settings page, but keep every button."
 - "This page is unreadable on a phone."
 - "What do you think of this screen? Don't change anything."
 
-### Install the skill
+### Install
 
 Run this command in your project folder:
 
@@ -72,24 +72,28 @@ Run this command in your project folder:
 npx skills add detachinstance/skills --skill detach-ui
 ```
 
-Your agent uses it when your request calls for it. To choose it yourself, type `/detach-ui` in Claude Code or `$detach-ui` in Codex.
+Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-ui` in Claude Code or `$detach-ui` in Codex.
 
-### What your agent does
+### How it works
 
-1. It looks at your brand and your current screens.
-2. It suggests an idea in one sentence, with the choices that follow from it. If you want to compare, it puts several directions on one page and you choose.
-3. It builds the page with your real text.
-4. It looks at screenshots, corrects and removes what is not needed.
-5. For a new page, it asks another agent, who has not followed the work, for an opinion.
+Your agent:
 
-If it needs paid images, it tells you how many, and the price when it knows it, then waits for your agreement.
+1. studies your brand and your current pages;
+2. sums up its concept in one sentence and explains its choices;
+3. builds the page with your real copy;
+4. checks screenshots, fixes problems and removes clutter;
+5. for a new page, gets a second opinion from an agent that wasn't involved.
 
-### What you need on your computer
+If you'd like to compare, it puts several directions on one page and lets you choose.
 
-Screenshots and image preparation need Node 20, Playwright and a browser such as Chrome. Your agent can help you install them. Without them, it can build the page, but it will tell you that it has not seen it.
+If it needs paid images, it tells you how many, and the price if it knows it, then asks before going ahead.
 
-To decide the steps of a journey, start with [Detach-ux](../detach-ux/README.md#english).
+### Requirements
+
+Taking screenshots and preparing images requires Node 20, Playwright and a browser such as Chrome. Your agent can help you install them. Without them, it can still build the page, but it will tell you it hasn't seen it.
+
+To work out the steps of a flow first, start with [Detach-ux](../detach-ux/README.md#english).
 
 ### Licence
 
-Use this skill for free in your projects, including commercial ones. Write to us before selling it or publishing a modified version. The full terms are in the [skill licence](LICENSE).
+This skill is free to use, including in commercial projects. Contact us before you resell it or publish a modified version. The full terms are in the [licence](LICENSE).

@@ -36,30 +36,30 @@ Ces skills sont réalisés par [Detach Instance](https://detach-instance.com). I
 
 ## English
 
-Here are nine skills for coding agents such as Claude Code and Codex. They help them build a web page, write its text, draw its icons and tune its animations.
+Nine skills for building websites with a coding agent such as Claude Code or Codex. They cover layout, copy, icons and animation.
 
-A skill is a folder of instructions your agent reads when it needs them. Install only the one you need. The instructions are in English, and your agent answers in your language.
+A skill is a folder of instructions that your agent reads when it needs them. Each one installs separately, so take only the ones you need. The instructions are in English, but your agent replies in your language.
 
-| Skill | Use it to |
+| Skill | What it's for |
 | --- | --- |
-| [Detach-frontend](skills/detach-frontend/README.md#english) | Fix or build a page, a form or a menu |
-| [Detach-tone](skills/detach-tone/README.md#english) | Write or rewrite a text in French or English |
-| [Detach-ux](skills/detach-ux/README.md#english) | Check that a person can finish what they came to do |
-| [Detach-ui](skills/detach-ui/README.md#english) | Choose a visual direction and keep it on every screen |
-| [Detach-icon](skills/detach-icon/README.md#english) | Draw icons that belong together |
-| [Detach-html](skills/detach-html/README.md#english) | Present an idea or an offer in a page you can send |
-| [Detach-motion-effect](skills/detach-motion-effect/README.md#english) | Tune the animations of a menu, a window or a button |
-| [Detach-motion](skills/detach-motion/README.md#english) | Play a video as people scroll or drag |
-| [Detach-skill-creator](skills/detach-skill-creator/README.md#english) | Write a skill and check that it helps |
+| [Detach-frontend](skills/detach-frontend/README.md#english) | Build or fix a page, a form or a menu |
+| [Detach-tone](skills/detach-tone/README.md#english) | Write or rewrite copy in French or English |
+| [Detach-ux](skills/detach-ux/README.md#english) | Find where users get lost, and simplify the flow |
+| [Detach-ui](skills/detach-ui/README.md#english) | Set a visual style and carry it across every page |
+| [Detach-icon](skills/detach-icon/README.md#english) | Create a matching set of icons |
+| [Detach-html](skills/detach-html/README.md#english) | Present an idea or an offer on a page you can send |
+| [Detach-motion-effect](skills/detach-motion-effect/README.md#english) | Polish the animations of menus, windows and buttons |
+| [Detach-motion](skills/detach-motion/README.md#english) | Animate a page with a video that follows scrolling or dragging |
+| [Detach-skill-creator](skills/detach-skill-creator/README.md#english) | Create a skill and check that it helps |
 
-Run this command in your project folder, with the name of the skill you want:
+To install a skill, run this command in your project folder. Replace `detach-frontend` with the one you want:
 
 ```sh
 npx skills add detachinstance/skills --skill detach-frontend
 ```
 
-Then describe your problem to your agent as usual.
+Then talk to your agent as usual.
 
 ### Licence
 
-Made by [Detach Instance](https://detach-instance.com). Free for your projects, including commercial ones. Write to us before selling a skill or publishing a modified version: it is all in the [Detach Instance licence](LICENSE).
+Made by [Detach Instance](https://detach-instance.com). These skills are free to use, including in commercial projects. Contact us before you resell one or publish a modified version. The full terms are in the [Detach Instance licence](LICENSE).

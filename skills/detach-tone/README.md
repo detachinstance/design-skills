@@ -57,17 +57,17 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 ## English
 
-Give your agent a text that is stiff or sounds like AI. With this skill, it rewrites it in French or English and keeps your numbers, names and quotes.
+Give your agent copy that feels stiff or sounds like AI. It rewrites it in French or English and keeps your numbers, names and quotes. It can also turn your notes into a finished text.
 
-### Example requests
+### Things to ask
 
-- "This text sounds like AI. Rewrite it."
-- "Tidy up my notes for the blog."
+- "This sounds like AI. Rewrite it."
+- "Clean up my notes for the blog."
 - "Write my bio in five lines."
 - "Adapt this page into French."
-- "Correct the mistakes and leave the rest."
+- "Fix the mistakes and leave the rest alone."
 
-### Install the skill
+### Install
 
 Run this command in your project folder:
 
@@ -75,20 +75,22 @@ Run this command in your project folder:
 npx skills add detachinstance/skills --skill detach-tone
 ```
 
-Your agent uses it when your request calls for it. To choose it yourself, type `/detach-tone` in Claude Code or `$detach-tone` in Codex.
+Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-tone` in Claude Code or `$detach-tone` in Codex.
 
-### What your agent does
+### How it works
 
-1. It works out who the text is for and what it has to say.
-2. It keeps your numbers, names and quotes.
-3. It removes stock phrases.
-4. It tells you which facts are missing, without making them up.
+Your agent:
 
-To have it write like you, show it a text you are happy with.
+1. works out who will read the text and what they should take away;
+2. cuts stock phrases;
+3. checks that your numbers, names and quotes haven't changed;
+4. points out missing facts instead of making them up.
+
+To make it sound like you, show it something you've written and are happy with.
 
 ### Check a text yourself
 
-The skill includes a script that finds stock phrases, exaggeration and sentences that are too long. You need Node.js 20.
+The skill comes with a script that spots stock phrases, exaggeration and sentences that run too long. It needs Node.js 20.
 
 In Claude Code, run this from your project:
 
@@ -98,8 +100,8 @@ node .claude/skills/detach-tone/scripts/check-text.mjs text.md
 
 With another agent, replace the start of the path with the folder where the skill is installed.
 
-The script does not change your text. Keep a phrase if it was flagged by mistake.
+The script never changes your text. It can be wrong, so if a phrase works, keep it.
 
 ### Licence
 
-Use this skill for free in your projects, including commercial ones. Write to us before selling it or publishing a modified version. The full terms are in the [skill licence](LICENSE).
+This skill is free to use, including in commercial projects. Contact us before you resell it or publish a modified version. The full terms are in the [licence](LICENSE).

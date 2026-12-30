@@ -50,17 +50,17 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 ## English
 
-Show your agent your icons or your brand. With this skill, it chooses a style with you, then sets the rules of the family and tries them on three icons. After that, it draws the others in SVG or prepares them with your image tool.
+Your agent creates a matching set of icons from your logo, your drawings or a style you choose. It draws them in SVG or generates them with your image tool.
 
-### Example requests
+### Things to ask
 
-- "Draw eight icons for our sections, in the style of the logo."
+- "Draw eight icons for our sections, in the style of our logo."
 - "Add three stickers to this set."
-- "Check that these icons belong together."
+- "Check that these icons look right together."
 - "Make sixteen soft 3D icons for our welcome pages."
 - "Cut this sheet into transparent images."
 
-### Install the skill
+### Install
 
 Run this command in your project folder:
 
@@ -68,22 +68,26 @@ Run this command in your project folder:
 npx skills add detachinstance/skills --skill detach-icon
 ```
 
-Your agent uses it when your request calls for it. To choose it yourself, type `/detach-icon` in Claude Code or `$detach-icon` in Codex.
+Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-icon` in Claude Code or `$detach-icon` in Codex.
 
-### What your agent does
+### How it works
 
-1. It looks at your drawings or your site and notes their rules: lines, colours, corners. If you have no brand, it starts from one of nine styles, from a simple line to a photo.
-2. It shows you the list of objects before drawing.
-3. It makes three trial icons and waits for your approval.
-4. It draws in SVG, or has up to sixteen icons made per image, then cuts them out and removes the background.
-5. It compares the whole set at the end.
+Your agent:
 
-Creating images with an outside tool may cost money: your agent asks for your agreement first. If the service needs an access key, save it yourself on your computer and never paste it in the conversation.
+1. notes the line weight, colours and corners of your existing artwork;
+2. shows you the list of objects before it draws anything;
+3. makes three sample icons and waits for your go-ahead;
+4. draws the rest in SVG, or generates up to sixteen per image, then cuts them out and removes the background;
+5. compares the full set.
 
-### What you need on your computer
+If you're starting from scratch, you can choose from nine styles, from simple line art to photos.
 
-Checking SVG files needs Node.js 20, and cutting sheets needs Python and [uv](https://docs.astral.sh/uv/). For images with soft edges, cutting downloads a tool and a model of about 180 MB the first time.
+Some image tools cost money, so your agent asks before using them. If you need an access key, save it on your computer yourself and never paste it into the chat.
+
+### Requirements
+
+Checking SVG files requires Node.js 20. Cutting up sheets requires Python and [uv](https://docs.astral.sh/uv/). For images with soft edges, a tool and a model of about 180 MB are downloaded the first time.
 
 ### Licence
 
-Use this skill for free in your projects, including commercial ones. Write to us before selling it or publishing a modified version. The full terms are in the [skill licence](LICENSE).
+This skill is free to use, including in commercial projects. Contact us before you resell it or publish a modified version. The full terms are in the [licence](LICENSE).

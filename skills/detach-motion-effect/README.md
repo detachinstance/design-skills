@@ -45,16 +45,16 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 ## English
 
-With this skill, your agent fixes a menu that stutters, a window that gets stuck or a button that does not react. Then it looks at the movement frame by frame to find the last faults.
+Your agent fixes menus that stutter, windows that freeze and buttons that don't respond. Then it goes through the animation frame by frame to catch what's left.
 
-### Example requests
+### Things to ask
 
 - "This window opens too slowly."
-- "The menu gets stuck when I click fast."
+- "The menu freezes when I click fast."
 - "Add a transition between the list and the detail page."
-- "Make it feel like the button has reacted."
+- "You can't tell the button was pressed. Fix it."
 
-### Install the skill
+### Install
 
 Run this command in your project folder:
 
@@ -62,19 +62,22 @@ Run this command in your project folder:
 npx skills add detachinstance/skills --skill detach-motion-effect
 ```
 
-Your agent uses it when your request calls for it. To choose it yourself, type `/detach-motion-effect` in Claude Code or `$detach-motion-effect` in Codex.
+Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-motion-effect` in Claude Code or `$detach-motion-effect` in Codex.
 
-### What your agent does
+### How it works
 
-1. It asks whether the movement is useful.
-2. It picks the simplest solution, often a few lines of CSS.
-3. It films the animation in slow motion and corrects the faults. It also tries the menus, windows and tabs of the page: quick clicks, keyboard, closing.
-4. It provides a calm version for people who reduce animations.
+Your agent:
 
-The skill includes recipes to adapt for buttons, lists, pages, scrolling, gestures, rewards and conversations with an AI.
+1. checks that the animation is useful in the first place;
+2. picks the simplest solution, often a few lines of CSS;
+3. records the animation in slow motion and fixes the problems;
+4. tests menus, windows and tabs with fast clicks, the keyboard and closing;
+5. adds a calmer version for users who have reduced motion on their device.
 
-The slow-motion film needs Node.js 20 and [Playwright](https://playwright.dev). For a video that follows scrolling, use [Detach-motion](../detach-motion/README.md#english).
+The skill also includes examples to adapt: buttons, lists, pages, scrolling, gestures, rewards and AI chats.
+
+Slow-motion recordings require Node.js 20 and [Playwright](https://playwright.dev). For a video that follows scrolling, use [Detach-motion](../detach-motion/README.md#english).
 
 ### Licence
 
-Use this skill for free in your projects, including commercial ones. Write to us before selling it or publishing a modified version. The full terms are in the [skill licence](LICENSE).
+This skill is free to use, including in commercial projects. Contact us before you resell it or publish a modified version. The full terms are in the [licence](LICENSE).

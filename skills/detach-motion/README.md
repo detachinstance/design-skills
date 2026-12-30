@@ -64,18 +64,18 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 ## English
 
-With this skill, your agent turns a short video into an animation for your page. It moves when your visitors scroll, drag a finger, move the mouse or press a button. If you don't have a video yet, your agent helps you film or create one.
+Your agent turns a short video into an animation that responds to your visitors as they scroll, drag, move the mouse or click. If you don't have a video, it helps you film or generate one.
 
-### Example requests
+### Things to ask
 
-- "Make this video move as people scroll."
-- "I want to turn the shoe with a finger."
-- "Join these two shots without a cut."
-- "What shot should I film to show it opening?"
-- "Remove the green background and put the character on my page."
-- "I want the mascot to follow the mouse with its eyes."
+- "Play this video as people scroll."
+- "I want to spin the shoe with my finger."
+- "Join these two shots without a visible cut."
+- "What should I film to show the product opening?"
+- "Remove the green screen and put the character on my page."
+- "I want the mascot's eyes to follow the mouse."
 
-### Install the skill
+### Install
 
 Run this command in your project folder:
 
@@ -83,35 +83,39 @@ Run this command in your project folder:
 npx skills add detachinstance/skills --skill detach-motion
 ```
 
-Your agent uses it when your request calls for it. To choose it yourself, type `/detach-motion` in Claude Code or `$detach-motion` in Codex.
+Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-motion` in Claude Code or `$detach-motion` in Codex.
 
-### What your agent does
+### How it works
 
-1. It describes the shot with you: beginning, end, movement. If you have no idea yet, it suggests up to three.
-2. If there is no video yet, it writes the instructions to film it or have an AI create it.
-3. It tries a first shot on the page and waits for your opinion.
-4. It prepares the files: green background removed, shots joined, video made lighter.
-5. It keeps a still image and your text if the video does not arrive.
+Your agent:
 
-Preparing videos needs Node.js 20 and [ffmpeg](https://ffmpeg.org).
+1. plans the shot with you: start, end and movement;
+2. writes the instructions to film the video or generate it with AI, if you don't have one yet;
+3. puts a first shot on the page and waits for your feedback;
+4. prepares the files: removes the green screen, joins the shots and compresses the video;
+5. adds a still image, shown with your text if the video doesn't load.
 
-### Order images and videos
+If you're short of ideas, it suggests up to three shots.
 
-Your agent can use the image tool you already have. Otherwise, it orders from one of these services. You choose which one and pay it directly.
+Preparing videos requires Node.js 20 and [ffmpeg](https://ffmpeg.org).
+
+### Generate images and videos
+
+Your agent can use a tool you already have, or one of the paid services below. You choose the service and pay it directly.
 
 | Service | Images | Videos |
 | --- | --- | --- |
 | Magnific | Yes | Yes |
-| Higgsfield | Yes, without a transparent background | Yes |
+| Higgsfield | Yes, but no transparent background | Yes |
 | Gemini | Yes | Yes |
-| OpenAI (ChatGPT) | Yes | No, the service closed in September 2026 |
+| OpenAI (ChatGPT) | Yes | No, closed in September 2026 |
 
-**The price.** Your agent tells you before each order and waits for your agreement. Magnific and Higgsfield give an exact price. For Gemini and OpenAI it is an estimate, and the bill may be slightly higher. OpenAI does not publish a price for every image size. When there is none, your agent tells you.
+**Price.** Your agent gives you the price before each order and waits for your go-ahead. Magnific and Higgsfield give an exact price. For Gemini and OpenAI it's an estimate, so the bill may be slightly higher. OpenAI doesn't publish a price for every image size. If there isn't one, your agent tells you.
 
-**Subscriptions.** A ChatGPT or Gemini app subscription does not cover these orders. You need a developer account, billed separately.
+**Subscription.** A ChatGPT or Gemini app subscription doesn't cover these orders. You need a developer account, which is billed separately.
 
-**The access key.** You create it on the service's site. Save it yourself on your computer by following [these instructions](references/generating.md#the-key), and never paste it in the conversation.
+**Access key.** Create it on the service's website. Save it on your computer yourself by following [these instructions](references/generating.md#the-key), and never paste it into the chat.
 
 ### Licence
 
-Use this skill for free in your projects, including commercial ones. Write to us before selling it or publishing a modified version. The full terms are in the [skill licence](LICENSE).
+This skill is free to use, including in commercial projects. Contact us before you resell it or publish a modified version. The full terms are in the [licence](LICENSE).

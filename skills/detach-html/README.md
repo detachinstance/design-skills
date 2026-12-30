@@ -46,16 +46,16 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 ## English
 
-Give your notes to your agent. With this skill, it turns them into a web page in a single file. You send it by email, and it opens on a computer or a phone, even offline.
+Your agent turns your notes into a web page you can email. It's a single file that opens on a computer or a phone, even offline.
 
-### Example requests
+### Things to ask
 
 - "Turn these notes into a page I can send to the client."
 - "Present our new feature on one page."
 - "Compare these three offers on a page I can print."
-- "Write up the project with its numbers."
+- "Sum up the project, with the numbers."
 
-### Install the skill
+### Install
 
 Run this command in your project folder:
 
@@ -63,19 +63,23 @@ Run this command in your project folder:
 npx skills add detachinstance/skills --skill detach-html
 ```
 
-Your agent uses it when your request calls for it. To choose it yourself, type `/detach-html` in Claude Code or `$detach-html` in Codex.
+Then talk to your agent as usual. It picks up the skill when your request calls for it. To start it yourself, type `/detach-html` in Claude Code or `$detach-html` in Codex.
 
-### What your agent does
+### How it works
 
-1. It keeps what your reader needs, on two or three screens.
-2. It shows a screen, a conversation, steps or a table when that is clearer than text.
-3. It puts everything in a single file.
-4. It tells you what is missing, without making it up.
+Your agent:
 
-Give it your brand colours and it applies them to the whole page.
+1. keeps the essentials of your notes, on two or three screens;
+2. uses a table, steps or a picture of a screen where they're clearer than text;
+3. puts everything in one file;
+4. points out missing facts instead of making them up.
 
-A first script checks that the page depends on no other file. A second one opens it in a browser and takes pictures of it on a computer, on a phone and in print. You need Node.js 20, and [Playwright](https://playwright.dev) for the second. For a full website or slides, choose another tool.
+Give it your brand colours and it uses them throughout the page.
+
+Two scripts check the result. The first makes sure the page doesn't depend on any other file. The second takes screenshots on desktop, on mobile and as printed. Both need Node.js 20, and the second also needs [Playwright](https://playwright.dev).
+
+For a full website or slides, use a different tool.
 
 ### Licence
 
-Use this skill for free in your projects, including commercial ones. Write to us before selling it or publishing a modified version. The full terms are in the [skill licence](LICENSE).
+This skill is free to use, including in commercial projects. Contact us before you resell it or publish a modified version. The full terms are in the [licence](LICENSE).
