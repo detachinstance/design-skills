@@ -80,9 +80,9 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 Tell your agent what's wrong: a page that overflows, a broken form, a slow home page. It finds the cause, fixes it and checks the result on screen.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-frontend.jpg"><img src="../../assets/exemples/detach-frontend.webp" alt="A web page on a phone, then on a computer" width="600"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-frontend-en.jpg"><img src="../../assets/exemples/detach-frontend-en.webp" alt="A web page on a phone, then on a computer" width="600"></picture>
 
-The same page goes from phone to desktop, and every block finds its place. The text in the picture is in French.
+The same page goes from phone to desktop, and every block finds its place.
 
 ### Things to ask
 

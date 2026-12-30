@@ -80,27 +80,25 @@ A skill is a folder of instructions that your agent reads when it needs them. Ea
 
 ### Examples
 
-The text in the pictures is in French.
-
 <table>
 <tr>
 <td colspan="2" valign="top"><a href="skills/detach-motion-effect/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-motion-effect.jpg"><img src="assets/exemples/detach-motion-effect.webp" alt="A row of keys, with an arrow jumping from one to the next" width="100%"></picture></a><br><b>Detach-motion-effect</b><br>The arrow from the logo jumps from key to key. The key sinks, the bar tilts and light spreads across the background.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="skills/detach-ui/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-ui.jpg"><img src="assets/exemples/detach-ui.webp" alt="A form, before and after" width="100%"></picture></a><br><b>Detach-ui</b><br>A cramped form gets clear sizes, room to breathe, a colour and a proper button.</td>
-<td width="50%" valign="top"><a href="skills/detach-ux/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-ux.jpg"><img src="assets/exemples/detach-ux.webp" alt="The steps of a booking, before and after" width="100%"></picture></a><br><b>Detach-ux</b><br>Booking a room goes from five steps to two.</td>
+<td width="50%" valign="top"><a href="skills/detach-ui/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-ui-en.jpg"><img src="assets/exemples/detach-ui-en.webp" alt="A form, before and after" width="100%"></picture></a><br><b>Detach-ui</b><br>A cramped form gets clear sizes, room to breathe, a colour and a proper button.</td>
+<td width="50%" valign="top"><a href="skills/detach-ux/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-ux-en.jpg"><img src="assets/exemples/detach-ux-en.webp" alt="The steps of a booking, before and after" width="100%"></picture></a><br><b>Detach-ux</b><br>Booking a room goes from five steps to two.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="skills/detach-frontend/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-frontend.jpg"><img src="assets/exemples/detach-frontend.webp" alt="A web page on a phone, then on a computer" width="100%"></picture></a><br><b>Detach-frontend</b><br>The same page goes from phone to desktop, and every block finds its place.</td>
-<td width="50%" valign="top"><a href="skills/detach-html/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-html.jpg"><img src="assets/exemples/detach-html.webp" alt="Raw notes, then the page made from them" width="100%"></picture></a><br><b>Detach-html</b><br>A wall of text becomes a page where you can try the price for yourself.</td>
+<td width="50%" valign="top"><a href="skills/detach-frontend/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-frontend-en.jpg"><img src="assets/exemples/detach-frontend-en.webp" alt="A web page on a phone, then on a computer" width="100%"></picture></a><br><b>Detach-frontend</b><br>The same page goes from phone to desktop, and every block finds its place.</td>
+<td width="50%" valign="top"><a href="skills/detach-html/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-html-en.jpg"><img src="assets/exemples/detach-html-en.webp" alt="Raw notes, then the page made from them" width="100%"></picture></a><br><b>Detach-html</b><br>A wall of text becomes a page where you can try the price for yourself.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="skills/detach-icon/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-icon.jpg"><img src="assets/exemples/detach-icon.webp" alt="A set of icons, from line to colour" width="100%"></picture></a><br><b>Detach-icon</b><br>The drawing is inked, then coloured. The rest of the set follows.</td>
-<td width="50%" valign="top"><a href="skills/detach-tone/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-tone.jpg"><img src="assets/exemples/detach-tone.webp" alt="A sentence with some of its words crossed out" width="100%"></picture></a><br><b>Detach-tone</b><br>The empty words fall away. A clear sentence is left.</td>
+<td width="50%" valign="top"><a href="skills/detach-tone/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-tone-en.jpg"><img src="assets/exemples/detach-tone-en.webp" alt="A sentence with some of its words crossed out" width="100%"></picture></a><br><b>Detach-tone</b><br>The empty words fall away. A clear sentence is left.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="skills/detach-motion/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-motion.jpg"><img src="assets/exemples/detach-motion.webp" alt="A phone and a matchbox opening" width="100%"></picture></a><br><b>Detach-motion</b><br>A finger scrolls the page, and the matchbox opens.</td>
-<td width="50%" valign="top"><a href="skills/detach-skill-creator/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-skill-creator.jpg"><img src="assets/exemples/detach-skill-creator.webp" alt="A folder of files and a list of checks" width="100%"></picture></a><br><b>Detach-skill-creator</b><br>The files drop into the folder, then the skill goes through three checks.</td>
+<td width="50%" valign="top"><a href="skills/detach-motion/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-motion-en.jpg"><img src="assets/exemples/detach-motion-en.webp" alt="A phone and a matchbox opening" width="100%"></picture></a><br><b>Detach-motion</b><br>A finger scrolls the page, and the matchbox opens.</td>
+<td width="50%" valign="top"><a href="skills/detach-skill-creator/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-skill-creator-en.jpg"><img src="assets/exemples/detach-skill-creator-en.webp" alt="A folder of files and a list of checks" width="100%"></picture></a><br><b>Detach-skill-creator</b><br>The files drop into the folder, then the skill goes through three checks.</td>
 </tr>
 </table>
 

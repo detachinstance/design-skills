@@ -63,9 +63,9 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 Give your agent copy that feels stiff or sounds like AI. It rewrites it in French or English and keeps your numbers, names and quotes. It can also turn your notes into a finished text.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-tone.jpg"><img src="../../assets/exemples/detach-tone.webp" alt="A sentence with some of its words crossed out" width="600"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-tone-en.jpg"><img src="../../assets/exemples/detach-tone-en.webp" alt="A sentence with some of its words crossed out" width="600"></picture>
 
-The empty words fall away. A clear sentence is left. The text in the picture is in French.
+The empty words fall away. A clear sentence is left.
 
 ### Things to ask
 

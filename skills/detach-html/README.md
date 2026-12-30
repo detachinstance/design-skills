@@ -52,9 +52,9 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 Your agent turns your notes into a web page you can email. It's a single file that opens on a computer or a phone, even offline.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-html.jpg"><img src="../../assets/exemples/detach-html.webp" alt="Raw notes, then the page made from them" width="600"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-html-en.jpg"><img src="../../assets/exemples/detach-html-en.webp" alt="Raw notes, then the page made from them" width="600"></picture>
 
-A wall of text becomes a page where you can try the price for yourself. The text in the picture is in French.
+A wall of text becomes a page where you can try the price for yourself.
 
 ### Things to ask
 

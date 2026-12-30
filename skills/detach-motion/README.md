@@ -70,9 +70,9 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 Your agent turns a short video into an animation that responds to your visitors as they scroll, drag, move the mouse or click. If you don't have a video, it helps you film or generate one.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-motion.jpg"><img src="../../assets/exemples/detach-motion.webp" alt="A phone and a matchbox opening" width="600"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-motion-en.jpg"><img src="../../assets/exemples/detach-motion-en.webp" alt="A phone and a matchbox opening" width="600"></picture>
 
-A finger scrolls the page, and the matchbox opens. The text in the picture is in French.
+A finger scrolls the page, and the matchbox opens.
 
 ### Things to ask
 

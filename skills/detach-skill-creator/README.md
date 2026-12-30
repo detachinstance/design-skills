@@ -60,9 +60,9 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 If you keep giving your agent the same instructions, ask it to turn them into a skill. It writes the skill, then compares results with and without it to see whether it really helps.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-skill-creator.jpg"><img src="../../assets/exemples/detach-skill-creator.webp" alt="A folder of files and a list of checks" width="600"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-skill-creator-en.jpg"><img src="../../assets/exemples/detach-skill-creator-en.webp" alt="A folder of files and a list of checks" width="600"></picture>
 
-The files drop into the folder, then the skill goes through three checks. The text in the picture is in French.
+The files drop into the folder, then the skill goes through three checks.
 
 ### Things to ask
 
