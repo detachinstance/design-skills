@@ -8,7 +8,7 @@
 
 En fin de séance, votre agent reprend les corrections que vous lui avez faites et en tire des règles. Celles que vous acceptez sont inscrites dans votre projet : vous n’aurez plus à répéter les mêmes remarques à chaque fois.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-taste.jpg"><img src="../../assets/exemples/detach-taste.webp" alt="Une affiche timide gagne un grand titre, une seule image et une couleur franche." width="600"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-taste.jpg"><img src="../../assets/exemples/detach-taste.webp" alt="Vous corrigez un bouton. La correction devient une règle, et le bouton suivant la respecte." width="600"></picture>
 
 ### Exemples de demandes
 
@@ -50,7 +50,7 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 At the end of a session, your agent goes back over the corrections you made and turns them into rules. The ones you accept are saved in your project, so you don't have to repeat yourself next time.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-taste-en.jpg"><img src="../../assets/exemples/detach-taste-en.webp" alt="A timid poster gets a big title, a single picture and a bold colour." width="600"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-taste-en.jpg"><img src="../../assets/exemples/detach-taste-en.webp" alt="You correct one button. The correction becomes a rule, and the next button follows it." width="600"></picture>
 
 ### Things to ask
 

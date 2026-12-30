@@ -84,7 +84,7 @@ Pour préparer des entretiens, des spécifications ou une feuille de route, voye
 <td width="50%" valign="top"><a href="skills/detach-subtitle/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-subtitle.jpg"><img src="assets/exemples/detach-subtitle.webp" alt="« La » se retrouvait séparé de « salle ». La coupure est corrigée." width="100%"></picture></a><br><b>Detach-subtitle</b></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="skills/detach-taste/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-taste.jpg"><img src="assets/exemples/detach-taste.webp" alt="Une affiche timide gagne un grand titre, une seule image et une couleur franche." width="100%"></picture></a><br><b>Detach-taste</b></td>
+<td width="50%" valign="top"><a href="skills/detach-taste/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-taste.jpg"><img src="assets/exemples/detach-taste.webp" alt="Vous corrigez un bouton. La correction devient une règle, et le bouton suivant la respecte." width="100%"></picture></a><br><b>Detach-taste</b></td>
 <td width="50%" valign="top"><a href="skills/detach-skill-creator/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-skill-creator.jpg"><img src="assets/exemples/detach-skill-creator.webp" alt="Les fichiers entrent dans le dossier, puis le skill passe trois contrôles." width="100%"></picture></a><br><b>Detach-skill-creator</b></td>
 </tr>
 </table>
@@ -183,7 +183,7 @@ For interviews, specs or a roadmap, see also [Detach-product-skills](https://git
 <td width="50%" valign="top"><a href="skills/detach-subtitle/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-subtitle-en.jpg"><img src="assets/exemples/detach-subtitle-en.webp" alt="“The” was cut off from “room”. The line break is fixed." width="100%"></picture></a><br><b>Detach-subtitle</b></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="skills/detach-taste/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-taste-en.jpg"><img src="assets/exemples/detach-taste-en.webp" alt="A timid poster gets a big title, a single picture and a bold colour." width="100%"></picture></a><br><b>Detach-taste</b></td>
+<td width="50%" valign="top"><a href="skills/detach-taste/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-taste-en.jpg"><img src="assets/exemples/detach-taste-en.webp" alt="You correct one button. The correction becomes a rule, and the next button follows it." width="100%"></picture></a><br><b>Detach-taste</b></td>
 <td width="50%" valign="top"><a href="skills/detach-skill-creator/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-skill-creator-en.jpg"><img src="assets/exemples/detach-skill-creator-en.webp" alt="The files drop into the folder, then the skill goes through three checks." width="100%"></picture></a><br><b>Detach-skill-creator</b></td>
 </tr>
 </table>
