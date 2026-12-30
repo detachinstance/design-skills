@@ -8,6 +8,10 @@
 
 Confiez à votre agent un texte trop raide ou qui sent l’IA. Il le réécrit en français ou en anglais, en conservant vos chiffres, vos noms et vos citations. Il peut aussi rédiger un texte à partir de vos notes.
 
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-tone.jpg"><img src="../../assets/exemples/detach-tone.webp" alt="Une phrase dont certains mots sont barrés" width="600"></picture>
+
+Les mots creux tombent. Il reste une phrase claire.
+
 ### Exemples de demandes
 
 - « Ce texte sent l’IA, réécris-le. »
@@ -58,6 +62,10 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 ## English
 
 Give your agent copy that feels stiff or sounds like AI. It rewrites it in French or English and keeps your numbers, names and quotes. It can also turn your notes into a finished text.
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-tone.jpg"><img src="../../assets/exemples/detach-tone.webp" alt="A sentence with some of its words crossed out" width="600"></picture>
+
+The empty words fall away. A clear sentence is left. The text in the picture is in French.
 
 ### Things to ask
 

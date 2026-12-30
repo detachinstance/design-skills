@@ -8,6 +8,10 @@
 
 Menu saccadé, fenêtre bloquée, bouton sans réaction : votre agent corrige l’animation, puis l’examine image par image pour repérer les derniers défauts.
 
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-motion-effect.jpg"><img src="../../assets/exemples/detach-motion-effect.webp" alt="Une rangée de touches et une flèche qui saute de l’une à l’autre" width="600"></picture>
+
+La flèche du logo saute d’une touche à l’autre. La touche s’enfonce, la barre s’incline et la lumière gagne tout le décor.
+
 ### Exemples de demandes
 
 - « Cette fenêtre s’ouvre trop lentement. »
@@ -46,6 +50,10 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 ## English
 
 Your agent fixes menus that stutter, windows that freeze and buttons that don't respond. Then it goes through the animation frame by frame to catch what's left.
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-motion-effect.jpg"><img src="../../assets/exemples/detach-motion-effect.webp" alt="A row of keys, with an arrow jumping from one to the next" width="600"></picture>
+
+The arrow from the logo jumps from key to key. The key sinks, the bar tilts and light spreads across the background.
 
 ### Things to ask
 

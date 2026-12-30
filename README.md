@@ -22,6 +22,32 @@ Un skill est un dossier d’instructions que l’agent consulte au moment voulu.
 | [Detach-motion](skills/detach-motion/README.md#français) | Animer une page avec une vidéo qui réagit au défilement ou au doigt |
 | [Detach-skill-creator](skills/detach-skill-creator/README.md#français) | Créer un skill et vérifier son utilité |
 
+### Exemples
+
+<table>
+<tr>
+<td colspan="2" valign="top"><a href="skills/detach-motion-effect/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-motion-effect.jpg"><img src="assets/exemples/detach-motion-effect.webp" alt="Une rangée de touches et une flèche qui saute de l’une à l’autre" width="100%"></picture></a><br><b>Detach-motion-effect</b><br>La flèche du logo saute d’une touche à l’autre. La touche s’enfonce, la barre s’incline et la lumière gagne tout le décor.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/detach-ui/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-ui.jpg"><img src="assets/exemples/detach-ui.webp" alt="Un formulaire, avant et après" width="100%"></picture></a><br><b>Detach-ui</b><br>Un formulaire tassé trouve ses tailles, ses espaces, sa couleur et un vrai bouton.</td>
+<td width="50%" valign="top"><a href="skills/detach-ux/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-ux.jpg"><img src="assets/exemples/detach-ux.webp" alt="Les étapes d’une réservation, avant et après" width="100%"></picture></a><br><b>Detach-ux</b><br>La réservation passe de cinq étapes à deux.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/detach-frontend/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-frontend.jpg"><img src="assets/exemples/detach-frontend.webp" alt="Une page web sur un téléphone, puis sur un ordinateur" width="100%"></picture></a><br><b>Detach-frontend</b><br>La même page passe du téléphone à l’ordinateur, et chaque bloc se range à sa place.</td>
+<td width="50%" valign="top"><a href="skills/detach-html/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-html.jpg"><img src="assets/exemples/detach-html.webp" alt="Des notes brutes, puis la page qui en est tirée" width="100%"></picture></a><br><b>Detach-html</b><br>Un pavé de texte devient une page où l’on fait varier le prix soi-même.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/detach-icon/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-icon.jpg"><img src="assets/exemples/detach-icon.webp" alt="Une série d’icônes, du trait à la couleur" width="100%"></picture></a><br><b>Detach-icon</b><br>Le dessin est encré, puis colorié. Toute la série suit.</td>
+<td width="50%" valign="top"><a href="skills/detach-tone/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-tone.jpg"><img src="assets/exemples/detach-tone.webp" alt="Une phrase dont certains mots sont barrés" width="100%"></picture></a><br><b>Detach-tone</b><br>Les mots creux tombent. Il reste une phrase claire.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/detach-motion/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-motion.jpg"><img src="assets/exemples/detach-motion.webp" alt="Un téléphone et une boîte d’allumettes qui s’ouvre" width="100%"></picture></a><br><b>Detach-motion</b><br>Le doigt fait défiler la page, et la boîte d’allumettes s’ouvre.</td>
+<td width="50%" valign="top"><a href="skills/detach-skill-creator/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-skill-creator.jpg"><img src="assets/exemples/detach-skill-creator.webp" alt="Un dossier de fichiers et une liste de contrôles" width="100%"></picture></a><br><b>Detach-skill-creator</b><br>Les fichiers entrent dans le dossier, puis le skill passe trois contrôles.</td>
+</tr>
+</table>
+
+### Installation
+
 Pour installer un skill, lancez cette commande dans le dossier de votre projet, en remplaçant `detach-frontend` par le nom de votre choix :
 
 ```sh
@@ -51,6 +77,34 @@ A skill is a folder of instructions that your agent reads when it needs them. Ea
 | [Detach-motion-effect](skills/detach-motion-effect/README.md#english) | Polish the animations of menus, windows and buttons |
 | [Detach-motion](skills/detach-motion/README.md#english) | Animate a page with a video that follows scrolling or dragging |
 | [Detach-skill-creator](skills/detach-skill-creator/README.md#english) | Create a skill and check that it helps |
+
+### Examples
+
+The text in the pictures is in French.
+
+<table>
+<tr>
+<td colspan="2" valign="top"><a href="skills/detach-motion-effect/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-motion-effect.jpg"><img src="assets/exemples/detach-motion-effect.webp" alt="A row of keys, with an arrow jumping from one to the next" width="100%"></picture></a><br><b>Detach-motion-effect</b><br>The arrow from the logo jumps from key to key. The key sinks, the bar tilts and light spreads across the background.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/detach-ui/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-ui.jpg"><img src="assets/exemples/detach-ui.webp" alt="A form, before and after" width="100%"></picture></a><br><b>Detach-ui</b><br>A cramped form gets clear sizes, room to breathe, a colour and a proper button.</td>
+<td width="50%" valign="top"><a href="skills/detach-ux/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-ux.jpg"><img src="assets/exemples/detach-ux.webp" alt="The steps of a booking, before and after" width="100%"></picture></a><br><b>Detach-ux</b><br>Booking a room goes from five steps to two.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/detach-frontend/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-frontend.jpg"><img src="assets/exemples/detach-frontend.webp" alt="A web page on a phone, then on a computer" width="100%"></picture></a><br><b>Detach-frontend</b><br>The same page goes from phone to desktop, and every block finds its place.</td>
+<td width="50%" valign="top"><a href="skills/detach-html/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-html.jpg"><img src="assets/exemples/detach-html.webp" alt="Raw notes, then the page made from them" width="100%"></picture></a><br><b>Detach-html</b><br>A wall of text becomes a page where you can try the price for yourself.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/detach-icon/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-icon.jpg"><img src="assets/exemples/detach-icon.webp" alt="A set of icons, from line to colour" width="100%"></picture></a><br><b>Detach-icon</b><br>The drawing is inked, then coloured. The rest of the set follows.</td>
+<td width="50%" valign="top"><a href="skills/detach-tone/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-tone.jpg"><img src="assets/exemples/detach-tone.webp" alt="A sentence with some of its words crossed out" width="100%"></picture></a><br><b>Detach-tone</b><br>The empty words fall away. A clear sentence is left.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/detach-motion/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-motion.jpg"><img src="assets/exemples/detach-motion.webp" alt="A phone and a matchbox opening" width="100%"></picture></a><br><b>Detach-motion</b><br>A finger scrolls the page, and the matchbox opens.</td>
+<td width="50%" valign="top"><a href="skills/detach-skill-creator/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-skill-creator.jpg"><img src="assets/exemples/detach-skill-creator.webp" alt="A folder of files and a list of checks" width="100%"></picture></a><br><b>Detach-skill-creator</b><br>The files drop into the folder, then the skill goes through three checks.</td>
+</tr>
+</table>
+
+### Install
 
 To install a skill, run this command in your project folder. Replace `detach-frontend` with the one you want:
 

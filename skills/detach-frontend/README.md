@@ -8,6 +8,10 @@
 
 Page qui déborde, formulaire en panne, accueil trop lent : décrivez le problème à votre agent. Il en cherche la cause, la corrige, puis vérifie le résultat à l’écran.
 
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-frontend.jpg"><img src="../../assets/exemples/detach-frontend.webp" alt="Une page web sur un téléphone, puis sur un ordinateur" width="600"></picture>
+
+La même page passe du téléphone à l’ordinateur, et chaque bloc se range à sa place.
+
 ### Exemples de demandes
 
 - « Ce formulaire nous fait perdre des inscriptions. Trouve pourquoi et corrige-le. »
@@ -75,6 +79,10 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 ## English
 
 Tell your agent what's wrong: a page that overflows, a broken form, a slow home page. It finds the cause, fixes it and checks the result on screen.
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-frontend.jpg"><img src="../../assets/exemples/detach-frontend.webp" alt="A web page on a phone, then on a computer" width="600"></picture>
+
+The same page goes from phone to desktop, and every block finds its place. The text in the picture is in French.
 
 ### Things to ask
 

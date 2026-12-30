@@ -8,6 +8,10 @@
 
 Votre agent cherche un concept adapté à votre sujet, puis choisit les couleurs, les polices et la mise en page qui en découlent. Il contrôle le rendu sur ordinateur et sur téléphone, et corrige les défauts.
 
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-ui.jpg"><img src="../../assets/exemples/detach-ui.webp" alt="Un formulaire, avant et après" width="600"></picture>
+
+Un formulaire tassé trouve ses tailles, ses espaces, sa couleur et un vrai bouton.
+
 ### Exemples de demandes
 
 - « Conçois la page d’accueil de notre atelier. »
@@ -54,6 +58,10 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 ## English
 
 Your agent finds a concept that fits your subject, then chooses the colours, fonts and layout to match. It checks the page on desktop and mobile, and fixes what looks wrong.
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-ui.jpg"><img src="../../assets/exemples/detach-ui.webp" alt="A form, before and after" width="600"></picture>
+
+A cramped form gets clear sizes, room to breathe, a colour and a proper button. The text in the picture is in French.
 
 ### Things to ask
 

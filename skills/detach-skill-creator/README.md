@@ -8,6 +8,10 @@
 
 Si vous répétez sans cesse les mêmes consignes à votre agent, demandez-lui d’en faire un skill. Il le rédige, puis compare les résultats obtenus avec et sans, pour vérifier que le skill apporte vraiment quelque chose.
 
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-skill-creator.jpg"><img src="../../assets/exemples/detach-skill-creator.webp" alt="Un dossier de fichiers et une liste de contrôles" width="600"></picture>
+
+Les fichiers entrent dans le dossier, puis le skill passe trois contrôles.
+
 ### Exemples de demandes
 
 - « Fais un skill de ce qu’on vient de faire. »
@@ -55,6 +59,10 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 ## English
 
 If you keep giving your agent the same instructions, ask it to turn them into a skill. It writes the skill, then compares results with and without it to see whether it really helps.
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-skill-creator.jpg"><img src="../../assets/exemples/detach-skill-creator.webp" alt="A folder of files and a list of checks" width="600"></picture>
+
+The files drop into the folder, then the skill goes through three checks. The text in the picture is in French.
 
 ### Things to ask
 

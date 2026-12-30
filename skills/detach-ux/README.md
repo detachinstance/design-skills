@@ -8,6 +8,10 @@
 
 Lorsque des utilisateurs abandonnent une inscription ou se perdent avant de payer, votre agent refait le parcours à leur place. Il repère ce qui les bloque et propose une version plus simple. Il peut aussi concevoir un parcours de zéro.
 
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-ux.jpg"><img src="../../assets/exemples/detach-ux.webp" alt="Les étapes d’une réservation, avant et après" width="600"></picture>
+
+La réservation passe de cinq étapes à deux.
+
 ### Exemples de demandes
 
 - « Trop d’utilisateurs abandonnent l’inscription. Où est-ce que ça bloque ? »
@@ -46,6 +50,10 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 ## English
 
 When users drop out of a sign-up or get lost before they pay, your agent goes through the flow in their place. It finds what stops them and suggests a simpler version. It can also design a flow from scratch.
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-ux.jpg"><img src="../../assets/exemples/detach-ux.webp" alt="The steps of a booking, before and after" width="600"></picture>
+
+Booking a room goes from five steps to two. The text in the picture is in French.
 
 ### Things to ask
 
