@@ -6,57 +6,61 @@
 
 ## Français
 
-Avec ce skill, votre agent transforme une courte vidéo en animation pour votre page. Elle avance quand vos visiteurs défilent, glissent le doigt, bougent la souris ou appuient sur un bouton. Si vous n’avez pas encore de vidéo, il vous aide à la filmer ou à la créer.
+Votre agent transforme une courte vidéo en animation qui réagit aux gestes de vos visiteurs : défilement, glissement du doigt, mouvement de la souris ou clic. Si vous n’avez pas de vidéo, il vous aide à la filmer ou à la créer.
 
 ### Exemples de demandes
 
-- « Fais avancer cette vidéo quand on défile. »
-- « Je veux faire tourner la chaussure avec le doigt. »
-- « Enchaîne ces deux plans sans coupure. »
-- « Quel plan faut-il filmer pour montrer l’ouverture ? »
-- « Enlève le fond vert et pose le personnage sur ma page. »
+- « Fais avancer cette vidéo au fil du défilement. »
+- « Je veux pouvoir faire tourner la chaussure avec le doigt. »
+- « Enchaîne ces deux plans sans coupure visible. »
+- « Que faut-il filmer pour montrer l’ouverture du produit ? »
+- « Retire le fond vert et place le personnage sur ma page. »
 - « Je veux que la mascotte suive la souris du regard. »
 
-### Installer le skill
+### Installation
 
-Lancez cette commande dans le dossier de votre projet :
+Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
 npx skills add detachinstance/skills --skill detach-motion
 ```
 
-Votre agent l’utilise quand votre demande s’y prête. Pour le choisir vous-même, tapez `/detach-motion` dans Claude Code ou `$detach-motion` dans Codex.
+Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-motion` dans Claude Code ou `$detach-motion` dans Codex.
 
-### Ce que fait votre agent
+### Déroulement
 
-1. Il décrit le plan avec vous : début, fin, mouvement. Si vous n’avez pas d’idée, il vous en propose trois au plus.
-2. S’il n’y a pas encore de vidéo, il écrit les consignes pour la filmer ou la faire créer par une IA.
-3. Il essaie un premier plan sur la page et attend votre avis.
-4. Il prépare les fichiers : fond vert enlevé, plans réunis, vidéo allégée.
-5. Il garde une image fixe et vos textes si la vidéo n’arrive pas.
+Votre agent :
 
-La préparation des vidéos demande Node.js 20 et [ffmpeg](https://ffmpeg.org).
+1. définit le plan avec vous : début, fin et mouvement ;
+2. rédige les instructions pour filmer la vidéo ou la faire générer par une IA, si elle n’existe pas encore ;
+3. intègre un premier plan à la page et attend votre avis ;
+4. prépare les fichiers : retrait du fond vert, assemblage des plans, compression de la vidéo ;
+5. prévoit une image fixe, affichée avec vos textes si la vidéo ne se charge pas.
 
-### Commander des images et des vidéos
+Si vous manquez d’inspiration, il vous propose jusqu’à trois idées de plan.
 
-Votre agent peut se servir de l’outil d’images que vous avez déjà. Sinon, il passe commande à l’un de ces services. Vous choisissez lequel et vous le payez directement.
+La préparation des vidéos nécessite Node.js 20 et [ffmpeg](https://ffmpeg.org).
+
+### Générer des images et des vidéos
+
+Votre agent peut utiliser l’outil dont vous disposez déjà ou passer par l’un des services payants ci-dessous. Vous choisissez le service et le réglez directement.
 
 | Service | Images | Vidéos |
 | --- | --- | --- |
 | Magnific | Oui | Oui |
-| Higgsfield | Oui, sans fond transparent | Oui |
+| Higgsfield | Oui, mais sans fond transparent | Oui |
 | Gemini | Oui | Oui |
-| OpenAI (ChatGPT) | Oui | Non, le service a fermé en septembre 2026 |
+| OpenAI (ChatGPT) | Oui | Non, service fermé en septembre 2026 |
 
-**Le prix.** Votre agent vous l’annonce avant chaque commande et attend votre accord. Magnific et Higgsfield donnent un prix exact. Pour Gemini et OpenAI, c’est une estimation, et la facture peut être un peu plus élevée. OpenAI ne publie pas de prix pour toutes les tailles d’image : dans ce cas, votre agent vous prévient.
+**Prix.** Votre agent vous l’indique avant chaque commande et attend votre accord. Magnific et Higgsfield communiquent un prix exact. Pour Gemini et OpenAI, il s’agit d’une estimation : la facture peut être légèrement plus élevée. OpenAI ne publie pas de tarif pour toutes les tailles d’image : s’il en manque un, votre agent vous prévient.
 
-**L’abonnement.** Celui de ChatGPT ou de l’application Gemini ne couvre pas ces commandes. Il faut un compte développeur, facturé à part.
+**Abonnement.** Un abonnement à ChatGPT ou à l’application Gemini ne couvre pas ces commandes. Il faut un compte développeur, facturé séparément.
 
-**La clé d’accès.** Vous la créez sur le site du service. Enregistrez-la vous-même sur votre ordinateur en suivant [ces instructions en anglais](references/generating.md#the-key), et ne la collez jamais dans la conversation.
+**Clé d’accès.** Elle se crée sur le site du service. Enregistrez-la vous-même sur votre ordinateur en suivant [ces instructions, en anglais](references/generating.md#the-key), et ne la collez jamais dans la conversation.
 
 ### Licence
 
-Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nous avant de le revendre ou d’en publier une version modifiée. Les conditions complètes sont dans la [licence du skill](LICENSE).
+Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en publier une version modifiée, contactez-nous au préalable. Les conditions complètes figurent dans la [licence](LICENSE).
 
 ## English
 

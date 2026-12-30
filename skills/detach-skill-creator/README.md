@@ -6,49 +6,51 @@
 
 ## Français
 
-Quand vous expliquez toujours la même chose à votre agent, faites-en un skill. Votre agent l’écrit, puis compare les résultats avec et sans lui.
+Si vous répétez sans cesse les mêmes consignes à votre agent, demandez-lui d’en faire un skill. Il le rédige, puis compare les résultats obtenus avec et sans, pour vérifier que le skill apporte vraiment quelque chose.
 
 ### Exemples de demandes
 
-- « Fais un skill de ce que nous venons de faire. »
-- « Relis ce skill, sans rien modifier. »
-- « Pourquoi mon skill ne se déclenche-t-il jamais ? »
+- « Fais un skill de ce qu’on vient de faire. »
+- « Relis ce skill sans rien modifier. »
+- « Pourquoi mon skill ne se déclenche-t-il jamais ? »
 - « Prépare ce skill pour GitHub. »
 - « Est-ce que je pourrais vendre ce skill ? »
 
-### Installer le skill
+### Installation
 
-Lancez cette commande dans le dossier de votre projet :
+Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
 npx skills add detachinstance/skills --skill detach-skill-creator
 ```
 
-Votre agent l’utilise quand votre demande s’y prête. Pour le choisir vous-même, tapez `/detach-skill-creator` dans Claude Code ou `$detach-skill-creator` dans Codex.
+Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-skill-creator` dans Claude Code ou `$detach-skill-creator` dans Codex.
 
-### Ce que fait votre agent
+### Déroulement
 
-1. Il vérifie d’abord qu’un skill est utile.
-2. Il écrit seulement ce qui manque à l’agent.
-3. Il donne la même demande à deux agents, avec et sans le skill.
-4. Il vous montre les deux résultats sur une page, sans dire lequel vient du skill. Vous choisissez le meilleur.
-5. Il attend votre accord avant de publier.
+Votre agent :
 
-Si vous demandez seulement un avis, il ne modifie aucun fichier. S’il répare un skill, il peut garder l’ancienne version pour comparer.
+1. vérifie d’abord qu’un skill est utile ;
+2. se limite à ce que l’agent ne sait pas déjà ;
+3. confie la même demande à deux agents, l’un avec le skill, l’autre sans ;
+4. vous présente les deux résultats à l’aveugle pour que vous choisissiez le meilleur ;
+5. attend votre accord avant toute publication.
+
+Si vous demandez un simple avis, aucun fichier n’est modifié. Lors d’une correction, votre agent peut conserver l’ancienne version pour comparer.
 
 ### Bon à savoir
 
-- La comparaison utilise plus de temps et de crédits qu’une demande simple.
-- Les outils de contrôle demandent Node.js 20. Vous n’avez rien d’autre à installer, ni clé d’accès à fournir.
-- Ces outils travaillent sur votre ordinateur et n’envoient rien. Les demandes de test passent par votre agent, comme vos autres demandes.
-- Les essais sont rangés dans un dossier `skill-work`, à côté de vos skills. Vous pouvez le supprimer après.
-- Nous avons testé les outils sur Mac. Nous ne les avons pas encore essayés sur Windows ni sur Linux.
+- Une comparaison demande plus de temps et de crédits qu’une demande classique.
+- Les outils de contrôle nécessitent Node.js 20. Il n’y a rien d’autre à installer, ni clé d’accès à fournir.
+- Ces outils fonctionnent sur votre ordinateur et n’envoient rien. Les demandes de test passent par votre agent, comme toutes les autres.
+- Les essais sont enregistrés dans un dossier `skill-work`, à côté de vos skills. Vous pouvez ensuite le supprimer.
+- Ces outils ont été testés sur Mac, mais pas encore sur Windows ni sur Linux.
 
-Pour vérifier que les outils fonctionnent, lancez `node scripts/test.mjs` dans le dossier du skill.
+Pour vérifier leur bon fonctionnement, lancez `node scripts/test.mjs` dans le dossier du skill.
 
 ### Licence
 
-Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nous avant de le revendre ou d’en publier une version modifiée. Les conditions complètes sont dans la [licence du skill](LICENSE).
+Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en publier une version modifiée, contactez-nous au préalable. Les conditions complètes figurent dans la [licence](LICENSE).
 
 ## English
 

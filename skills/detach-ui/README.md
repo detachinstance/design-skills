@@ -6,46 +6,50 @@
 
 ## Français
 
-Dites à votre agent ce que vous voulez présenter. Avec ce skill, il cherche une idée visuelle liée à votre sujet. Il en tire les couleurs, les polices et la mise en page. Il regarde ensuite le résultat sur ordinateur et sur téléphone, et corrige ce qui gêne.
+Votre agent cherche un concept adapté à votre sujet, puis choisit les couleurs, les polices et la mise en page qui en découlent. Il contrôle le rendu sur ordinateur et sur téléphone, et corrige les défauts.
 
 ### Exemples de demandes
 
-- « Dessine la page d’accueil de notre atelier. »
-- « Cette page est fade. Donne-lui du caractère. »
-- « Montre-moi trois directions côte à côte. »
-- « Simplifie la page des réglages, garde tous les boutons. »
-- « Sur téléphone, cette page est illisible. »
-- « Que penses-tu de cet écran ? Ne change rien. »
+- « Conçois la page d’accueil de notre atelier. »
+- « Cette page est fade, donne-lui du caractère. »
+- « Montre-moi trois pistes côte à côte. »
+- « Simplifie la page des réglages en gardant tous les boutons. »
+- « Cette page est illisible sur téléphone. »
+- « Que penses-tu de cet écran ? Ne modifie rien. »
 
-### Installer le skill
+### Installation
 
-Lancez cette commande dans le dossier de votre projet :
+Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
 npx skills add detachinstance/skills --skill detach-ui
 ```
 
-Votre agent l’utilise quand votre demande s’y prête. Pour le choisir vous-même, tapez `/detach-ui` dans Claude Code ou `$detach-ui` dans Codex.
+Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-ui` dans Claude Code ou `$detach-ui` dans Codex.
 
-### Ce que fait votre agent
+### Déroulement
 
-1. Il regarde votre marque et vos écrans actuels.
-2. Il vous propose une idée en une phrase, avec les choix qui en découlent. Si vous voulez comparer, il réunit plusieurs directions sur une même page et vous choisissez.
-3. Il construit la page avec vos vrais textes.
-4. Il regarde des captures, corrige et enlève ce qui ne sert pas.
-5. Pour une nouvelle page, il demande un avis à un autre agent, qui n’a pas suivi le travail.
+Votre agent :
 
-S’il a besoin d’images payantes, il vous dit combien, et à quel prix quand il le connaît, puis attend votre accord.
+1. étudie votre marque et vos pages actuelles ;
+2. résume son concept en une phrase et explique ses choix ;
+3. construit la page avec vos vrais textes ;
+4. contrôle le rendu sur des captures d’écran, corrige et retire le superflu ;
+5. demande, pour une nouvelle page, l’avis d’un autre agent qui n’a pas participé au travail.
 
-### Ce qu’il faut sur votre ordinateur
+Si vous souhaitez comparer, il réunit plusieurs pistes sur une même page et vous laisse choisir.
 
-Les captures et la préparation des images demandent Node 20, Playwright et un navigateur comme Chrome. Votre agent peut vous aider à les installer. Sans eux, il peut construire la page, mais il vous dira qu’il ne l’a pas vue.
+Lorsque des images payantes sont nécessaires, il vous indique leur nombre, ainsi que leur prix s’il le connaît, et attend votre accord.
 
-Pour décider des étapes d’un parcours, commencez par [Detach-ux](../detach-ux/README.md#français).
+### Prérequis
+
+Les captures et la préparation des images nécessitent Node 20, Playwright et un navigateur comme Chrome. Votre agent peut vous aider à les installer. Sans eux, il peut construire la page, mais vous prévient qu’il n’a pas pu contrôler le rendu.
+
+Pour définir d’abord les étapes d’un parcours, commencez par [Detach-ux](../detach-ux/README.md#français).
 
 ### Licence
 
-Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nous avant de le revendre ou d’en publier une version modifiée. Les conditions complètes sont dans la [licence du skill](LICENSE).
+Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en publier une version modifiée, contactez-nous au préalable. Les conditions complètes figurent dans la [licence](LICENSE).
 
 ## English
 

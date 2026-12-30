@@ -6,40 +6,42 @@
 
 ## Français
 
-Montrez un parcours à votre agent, ou décrivez celui que vous voulez créer. Avec ce skill, il repère les questions inutiles, puis vous propose un parcours plus court. Il prévoit aussi ce qui se passe en cas d’erreur ou d’attente.
+Lorsque des utilisateurs abandonnent une inscription ou se perdent avant de payer, votre agent refait le parcours à leur place. Il repère ce qui les bloque et propose une version plus simple. Il peut aussi concevoir un parcours de zéro.
 
 ### Exemples de demandes
 
-- « Trop de gens abandonnent notre inscription. Où est-ce que ça bloque ? »
-- « Imagine le parcours pour réserver une salle. »
-- « Que se passe-t-il si le paiement échoue ? »
-- « Vérifie que les trois problèmes de la dernière fois sont réglés. »
+- « Trop d’utilisateurs abandonnent l’inscription. Où est-ce que ça bloque ? »
+- « Conçois le parcours de réservation d’une salle. »
+- « Que se passe-t-il si le paiement échoue ? »
+- « Vérifie que les trois problèmes de la dernière fois sont résolus. »
 
-### Installer le skill
+### Installation
 
-Lancez cette commande dans le dossier de votre projet :
+Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
 npx skills add detachinstance/skills --skill detach-ux
 ```
 
-Votre agent l’utilise quand votre demande s’y prête. Pour le choisir vous-même, tapez `/detach-ux` dans Claude Code ou `$detach-ux` dans Codex.
+Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-ux` dans Claude Code ou `$detach-ux` dans Codex.
 
-### Ce que fait votre agent
+### Déroulement
 
-1. Il écrit ce que la personne doit voir à la fin.
-2. Il garde les décisions utiles et retire les autres.
-3. Il prévoit les erreurs, l’attente et le retour en arrière.
-4. Il vous signale ce qu’il a lu sans pouvoir l’essayer.
-5. Il prépare la suite : le parcours, les mots exacts et les promesses à tenir, comme « enregistré » ou « envoyé ».
+Votre agent :
 
-Donnez-lui un accès de test si votre site existe déjà. Il s’arrête avant un vrai paiement, un envoi ou une suppression.
+1. définit ce que l’utilisateur doit voir à la fin du parcours ;
+2. supprime les questions et les étapes inutiles ;
+3. prévoit les erreurs, les temps d’attente et les retours en arrière ;
+4. distingue ce qu’il a testé de ce qu’il a seulement lu ;
+5. décrit le nouveau parcours, avec les textes exacts et les conditions à remplir avant d’afficher « enregistré » ou « envoyé ».
 
-Il ne dessine pas les écrans et n’écrit pas le code. Pour cela, utilisez [Detach-ui](../detach-ui/README.md#français) ou [Detach-frontend](../detach-frontend/README.md#français).
+Si votre site est déjà en ligne, fournissez-lui un compte de test. Il s’arrête avant de valider un paiement, un envoi ou une suppression.
+
+Ce skill ne dessine pas les écrans et n’écrit pas le code. Pour cela, utilisez [Detach-ui](../detach-ui/README.md#français) et [Detach-frontend](../detach-frontend/README.md#français).
 
 ### Licence
 
-Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nous avant de le revendre ou d’en publier une version modifiée. Les conditions complètes sont dans la [licence du skill](LICENSE).
+Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en publier une version modifiée, contactez-nous au préalable. Les conditions complètes figurent dans la [licence](LICENSE).
 
 ## English
 

@@ -6,40 +6,42 @@
 
 ## Français
 
-Donnez à votre agent un texte trop raide ou qui sent l’IA. Avec ce skill, il le réécrit en français ou en anglais, et garde vos chiffres, vos noms et vos citations.
+Confiez à votre agent un texte trop raide ou qui sent l’IA. Il le réécrit en français ou en anglais, en conservant vos chiffres, vos noms et vos citations. Il peut aussi rédiger un texte à partir de vos notes.
 
 ### Exemples de demandes
 
-- « Ce texte sent l’IA. Reprends-le. »
-- « Mets mes notes au propre pour le blog. »
-- « Écris ma bio en cinq lignes. »
-- « Adapte cette page en anglais. »
-- « Corrige les fautes, sans toucher au reste. »
+- « Ce texte sent l’IA, réécris-le. »
+- « Mets mes notes au propre pour le blog. »
+- « Rédige ma bio en cinq lignes. »
+- « Adapte cette page en anglais. »
+- « Corrige uniquement les fautes. »
 
-### Installer le skill
+### Installation
 
-Lancez cette commande dans le dossier de votre projet :
+Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
 npx skills add detachinstance/skills --skill detach-tone
 ```
 
-Votre agent l’utilise quand votre demande s’y prête. Pour le choisir vous-même, tapez `/detach-tone` dans Claude Code ou `$detach-tone` dans Codex.
+Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-tone` dans Claude Code ou `$detach-tone` dans Codex.
 
-### Ce que fait votre agent
+### Déroulement
 
-1. Il repère à qui le texte s’adresse et ce qu’il doit dire.
-2. Il garde vos chiffres, vos noms et vos citations.
-3. Il enlève les formules toutes faites.
-4. Il vous signale les informations qui manquent, sans les inventer.
+Votre agent :
 
-Pour qu’il écrive comme vous, montrez-lui un texte dont vous êtes content.
+1. cherche à qui s’adresse le texte et ce que le lecteur doit en retenir ;
+2. supprime les formules toutes faites ;
+3. vérifie que vos chiffres, vos noms et vos citations sont intacts ;
+4. signale les informations manquantes sans les inventer.
 
-### Vérifier un texte vous-même
+Pour retrouver votre style, montrez-lui l’un de vos textes préférés.
 
-Le skill contient un script qui repère les formules toutes faites, les mots exagérés et les phrases trop longues. Il faut Node.js 20. Les messages du script sont en anglais.
+### Contrôler un texte vous-même
 
-Dans Claude Code, lancez depuis votre projet :
+Le skill comprend un script qui repère les formules toutes faites, les exagérations et les phrases trop longues. Il nécessite Node.js 20. Ses messages sont en anglais.
+
+Avec Claude Code, lancez cette commande depuis votre projet :
 
 ```sh
 node .claude/skills/detach-tone/scripts/check-text.mjs texte.md
@@ -47,11 +49,11 @@ node .claude/skills/detach-tone/scripts/check-text.mjs texte.md
 
 Avec un autre agent, remplacez le début du chemin par le dossier où le skill est installé.
 
-Le script ne modifie pas votre texte. Gardez une formule s’il la signale à tort.
+Le script ne modifie pas votre texte. Il peut se tromper : si une formule vous convient, gardez-la.
 
 ### Licence
 
-Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nous avant de le revendre ou d’en publier une version modifiée. Les conditions complètes sont dans la [licence du skill](LICENSE).
+Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en publier une version modifiée, contactez-nous au préalable. Les conditions complètes figurent dans la [licence](LICENSE).
 
 ## English
 

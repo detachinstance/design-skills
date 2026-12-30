@@ -6,39 +6,42 @@
 
 ## Français
 
-Avec ce skill, votre agent corrige un menu qui saccade, une fenêtre qui se bloque ou un bouton qui ne réagit pas. Il regarde ensuite le mouvement image par image pour trouver les derniers défauts.
+Menu saccadé, fenêtre bloquée, bouton sans réaction : votre agent corrige l’animation, puis l’examine image par image pour repérer les derniers défauts.
 
 ### Exemples de demandes
 
 - « Cette fenêtre s’ouvre trop lentement. »
 - « Le menu se bloque quand je clique vite. »
 - « Ajoute une transition entre la liste et la fiche. »
-- « Fais sentir que le bouton a bien réagi. »
+- « On ne dirait pas que le bouton a réagi, corrige ça. »
 
-### Installer le skill
+### Installation
 
-Lancez cette commande dans le dossier de votre projet :
+Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
 npx skills add detachinstance/skills --skill detach-motion-effect
 ```
 
-Votre agent l’utilise quand votre demande s’y prête. Pour le choisir vous-même, tapez `/detach-motion-effect` dans Claude Code ou `$detach-motion-effect` dans Codex.
+Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-motion-effect` dans Claude Code ou `$detach-motion-effect` dans Codex.
 
-### Ce que fait votre agent
+### Déroulement
 
-1. Il se demande si le mouvement est utile.
-2. Il choisit la solution la plus simple, souvent quelques lignes de CSS.
-3. Il filme l’animation au ralenti et corrige les défauts. Il essaie aussi les menus, les fenêtres et les onglets de la page : clics rapides, clavier, fermeture.
-4. Il prévoit une version calme pour les personnes qui réduisent les animations.
+Votre agent :
 
-Le skill contient des recettes prêtes à adapter pour les boutons, les listes, les pages, le défilement, les gestes, les récompenses et les conversations avec une IA.
+1. vérifie d’abord que l’animation est utile ;
+2. choisit la solution la plus simple, souvent quelques lignes de CSS ;
+3. filme l’animation au ralenti et corrige les défauts ;
+4. teste les menus, les fenêtres et les onglets : clics rapides, clavier, fermeture ;
+5. prévoit une version plus calme pour les utilisateurs qui ont réduit les animations sur leur appareil.
 
-Le film au ralenti demande Node.js 20 et [Playwright](https://playwright.dev). Pour une vidéo qui suit le défilement, utilisez [Detach-motion](../detach-motion/README.md#français).
+Le skill comprend aussi des exemples à adapter : boutons, listes, pages, défilement, gestes, récompenses et conversations avec une IA.
+
+Les captures au ralenti nécessitent Node.js 20 et [Playwright](https://playwright.dev). Pour une vidéo qui suit le défilement, utilisez [Detach-motion](../detach-motion/README.md#français).
 
 ### Licence
 
-Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nous avant de le revendre ou d’en publier une version modifiée. Les conditions complètes sont dans la [licence du skill](LICENSE).
+Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en publier une version modifiée, contactez-nous au préalable. Les conditions complètes figurent dans la [licence](LICENSE).
 
 ## English
 

@@ -3,7 +3,7 @@ name: detach-tone
 description: "Write or rewrite text in French or English so it sounds natural, reads easily and stays true to its facts. Use for: an article, a web page, a product page, a bio, a post, an email, a talk or voice-over script, slides; making a text clearer, less stiff or less like AI; tidying up notes or an interview; adapting a text from one language to the other. Not for looking up facts, or for code changes that touch no text. — FR : Écrire ou reprendre un texte en français ou en anglais pour qu’il sonne naturel, se lise facilement et reste fidèle aux faits : article, page web, bio, post, e-mail, discours, diapositives, texte trop raide ou qui sent l’IA, notes à mettre au propre, adaptation d’une langue à l’autre."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Detach-tone
@@ -86,7 +86,7 @@ Each of these can be right once. A text where they pile up sounds like nobody.
 
 1. **Read only the titles and first sentences.** The story should still hold, with nobody appearing unannounced.
 2. **Check every fact** against the material: names, numbers, dates, quotes, and how certain each claim is.
-3. **Read it in full at speaking speed.** Rework any sentence you would have to read twice, or would never say.
+3. **Read it in full at speaking speed.** Rework any sentence you would have to read twice, or would never say. In French, follow the [last pass](references/french.md#last-pass-without-the-source): a sentence can be correct and still sound translated.
 4. **After a local change, reread its surroundings**: title, summary, captions, the example that depended on it.
 5. **For a text saved in a file**, and if Node.js is available, run the checker:
 

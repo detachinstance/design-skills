@@ -8,6 +8,46 @@
 - « Je » for what the author did or thinks. « Nous » for a team. « On » is natural in speech and in a relaxed text; do not mix « on » and « nous » for the same people in one paragraph.
 - Do not guess someone's gender. Use their own wording, or turn the sentence: « responsable de l’atelier » rather than « le directeur » or « la directrice ».
 
+## Choose the register, then hold it
+
+Natural does not mean spoken. For a public page, a product or a client, write everyday written French: neither office French nor chat between friends. Slang and chat belong in a quote, a dialogue or a brand that already talks that way.
+
+| Too casual | Everyday written French | Too stiff |
+| --- | --- | --- |
+| les gens (on a site) | les utilisateurs, les visiteurs, les clients | les usagers de la plateforme |
+| arrange ça | corrige ça | procède à la correction |
+| ce qui cloche | le défaut, le problème | le dysfonctionnement constaté |
+| pour de vrai | réellement | de manière effective |
+| c’est quoi | qu’est-ce que | en quoi consiste |
+
+Use the word the reader's trade uses. A designer says « concept », « parcours », « rendu ». « Idée visuelle » or « chemin » only paraphrases it.
+
+## Use the phrase French already has
+
+A sentence can be correct and still sound foreign, because each word was chosen alone. French has set pairs and set turns. Look for the one a native reader expects.
+
+| Odd or wrong | Expected |
+| --- | --- |
+| quand il en a besoin (a tool, a method) | quand le besoin se fait sentir |
+| on ne sent pas que le bouton a réagi | on ne dirait pas que le bouton a réagi |
+| faire une décision | prendre une décision |
+| donner une réponse à un problème | apporter une réponse à un problème |
+| avoir une bonne connaissance de | bien connaître |
+| un prix cher | un prix élevé |
+| il commence par se demander si c’est utile | il vérifie d’abord que c’est utile |
+
+To find it, forget the sentence. Ask what you would say to a French colleague in that exact situation, and write that down.
+
+## Build the sentence the French way
+
+- **Too many « il ».** English repeats its subject; French avoids it. For a series of actions, introduce the subject once, then list the verbs: « Votre agent : – lit vos notes ; – garde l’essentiel. » In a paragraph, join two actions: « il repère le défaut et le corrige ».
+- **The machine is not a person.** Software does not feel, wonder or need. Give it actions: « vérifie », « signale », « propose ».
+- **Two short sentences are often one in French.** « The page is long. It needs a menu. » becomes « La page est longue : il lui faut un menu. » Link with a colon, « mais », « car », « puis » or a relative when the link is real.
+- **The noun is sometimes the natural choice.** « Vérifier son utilité » reads better than « vérifier qu’il est utile ». Too many nouns weigh a text down; none at all makes it childish.
+- **« Ne… que » and « sans » are everyday tools**: « n’installez que ceux dont vous avez besoin », « sans rien modifier ».
+- **« On » or the pronominal verb often replaces an English passive**: « the page is opened » becomes « la page s’ouvre » or « on ouvre la page ».
+- **« Avec ce skill, il… », « En tant que… », « Basé sur… » at the start of a sentence** usually come from English. Start with who acts.
+
 ## What makes French stiff
 
 | Stiff | Natural |
@@ -47,6 +87,14 @@ Also watch for pairs of adjectives (« simple et efficace »), dashes in every p
 - Numbers: « 1 200 € », « 12,5 % », « 14 h 30 », « 1er mars », with non-breaking spaces.
 - Figures for prices, dates, durations and measurements. In running text, small counts can be in words: « six personnes ». Keep one choice within a text.
 - « Etc. » and « … » are never used together.
+
+## Last pass, without the source
+
+1. Close the English version, the notes and the previous draft.
+2. Read the French aloud. Mark every sentence you understand but would not have said that way.
+3. For each one, name the cause: register, wrong pair of words, English order, repeated « il ».
+4. Rewrite the whole sentence from its meaning. Replacing one word in a foreign sentence leaves it foreign.
+5. When a French reader corrects a sentence, look for the same cause in the rest of the text.
 
 ## One example
 

@@ -6,33 +6,33 @@
 
 ## Français
 
-Voici neuf skills pour les agents de code comme Claude Code et Codex. Ils les aident à construire une page web, à écrire ses textes, à dessiner ses icônes et à régler ses animations.
+Neuf skills pour concevoir des sites avec un agent de code, comme Claude Code ou Codex : mise en page, textes, icônes, animations.
 
-Un skill est un dossier de consignes que votre agent lit quand il en a besoin. Installez seulement celui qui vous sert. Les consignes sont en anglais, et votre agent vous répond dans votre langue.
+Un skill est un dossier d’instructions que l’agent consulte au moment voulu. Chacun s’installe séparément : ne prenez que ceux dont vous avez besoin. Les instructions sont en anglais, mais votre agent vous répond dans votre langue.
 
-| Skill | Pour |
+| Skill | Utilité |
 | --- | --- |
-| [Detach-frontend](skills/detach-frontend/README.md#français) | Réparer ou construire une page, un formulaire ou un menu |
-| [Detach-tone](skills/detach-tone/README.md#français) | Écrire ou reprendre un texte, en français ou en anglais |
-| [Detach-ux](skills/detach-ux/README.md#français) | Vérifier qu’une personne arrive au bout d’un parcours |
-| [Detach-ui](skills/detach-ui/README.md#français) | Choisir une direction visuelle et la tenir sur tous les écrans |
-| [Detach-icon](skills/detach-icon/README.md#français) | Dessiner des icônes qui vont ensemble |
-| [Detach-html](skills/detach-html/README.md#français) | Présenter une idée ou une offre sur une page à envoyer |
-| [Detach-motion-effect](skills/detach-motion-effect/README.md#français) | Régler les animations d’un menu, d’une fenêtre ou d’un bouton |
-| [Detach-motion](skills/detach-motion/README.md#français) | Faire avancer une vidéo quand on défile ou qu’on glisse le doigt |
-| [Detach-skill-creator](skills/detach-skill-creator/README.md#français) | Écrire un skill et vérifier qu’il sert |
+| [Detach-frontend](skills/detach-frontend/README.md#français) | Créer ou corriger une page, un formulaire ou un menu |
+| [Detach-tone](skills/detach-tone/README.md#français) | Rédiger ou réécrire un texte, en français ou en anglais |
+| [Detach-ux](skills/detach-ux/README.md#français) | Repérer où les utilisateurs se perdent et simplifier leur parcours |
+| [Detach-ui](skills/detach-ui/README.md#français) | Définir un style visuel et l’appliquer à toutes les pages |
+| [Detach-icon](skills/detach-icon/README.md#français) | Créer une série d’icônes cohérente |
+| [Detach-html](skills/detach-html/README.md#français) | Présenter une idée ou une offre sur une page facile à envoyer |
+| [Detach-motion-effect](skills/detach-motion-effect/README.md#français) | Soigner les animations des menus, des fenêtres et des boutons |
+| [Detach-motion](skills/detach-motion/README.md#français) | Animer une page avec une vidéo qui réagit au défilement ou au doigt |
+| [Detach-skill-creator](skills/detach-skill-creator/README.md#français) | Créer un skill et vérifier son utilité |
 
-Lancez cette commande dans le dossier de votre projet, avec le nom du skill choisi :
+Pour installer un skill, lancez cette commande dans le dossier de votre projet, en remplaçant `detach-frontend` par le nom de votre choix :
 
 ```sh
 npx skills add detachinstance/skills --skill detach-frontend
 ```
 
-Décrivez ensuite votre problème à votre agent, comme d’habitude.
+Formulez ensuite vos demandes à votre agent comme d’habitude.
 
 ### Licence
 
-Créé par [Detach Instance](https://detach-instance.com). Gratuit pour vos projets, même commerciaux. Écrivez-nous avant de revendre un skill ou d’en publier une version modifiée : tout est dans la [licence Detach Instance](LICENSE).
+Ces skills sont réalisés par [Detach Instance](https://detach-instance.com). Ils sont gratuits, y compris pour un usage commercial. Pour en revendre un ou en publier une version modifiée, contactez-nous au préalable. Les conditions complètes figurent dans la [licence Detach Instance](LICENSE).
 
 ## English
 

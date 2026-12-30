@@ -6,43 +6,47 @@
 
 ## Français
 
-Montrez vos icônes ou votre marque à votre agent. Avec ce skill, il choisit un style avec vous, puis fixe les règles de la famille et les essaie sur trois icônes. Il dessine ensuite les autres en SVG ou les prépare avec votre outil d’images.
+Votre agent crée une série d’icônes cohérente à partir de votre logo, de vos dessins ou d’un style de votre choix. Il les dessine en SVG ou les fait générer par votre outil d’images.
 
 ### Exemples de demandes
 
 - « Dessine huit icônes pour nos rubriques, dans le style du logo. »
 - « Ajoute trois autocollants à cette série. »
-- « Vérifie que ces icônes vont ensemble. »
-- « Fais seize icônes en 3D douce pour nos pages d’accueil. »
+- « Vérifie que ces icônes vont bien ensemble. »
+- « Crée seize icônes en 3D douce pour nos pages d’accueil. »
 - « Découpe cette planche en images transparentes. »
 
-### Installer le skill
+### Installation
 
-Lancez cette commande dans le dossier de votre projet :
+Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
 npx skills add detachinstance/skills --skill detach-icon
 ```
 
-Votre agent l’utilise quand votre demande s’y prête. Pour le choisir vous-même, tapez `/detach-icon` dans Claude Code ou `$detach-icon` dans Codex.
+Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-icon` dans Claude Code ou `$detach-icon` dans Codex.
 
-### Ce que fait votre agent
+### Déroulement
 
-1. Il regarde vos dessins ou votre site et note leurs règles : trait, couleurs, angles. Si vous n’avez pas de marque, il part de l’un des neuf styles prévus, du simple trait à la photo.
-2. Il vous montre la liste des objets avant de dessiner.
-3. Il fait trois icônes d’essai et attend votre accord.
-4. Il dessine en SVG, ou fait créer jusqu’à seize icônes par image, puis les découpe et enlève le fond.
-5. Il compare toute la série à la fin.
+Votre agent :
 
-Créer des images avec un outil extérieur peut être payant : votre agent vous demande votre accord avant. Si le service demande une clé d’accès, enregistrez-la vous-même sur votre ordinateur et ne la collez jamais dans la conversation.
+1. relève le trait, les couleurs et les angles de vos dessins existants ;
+2. vous soumet la liste des objets avant de dessiner ;
+3. réalise trois icônes d’essai et attend votre accord ;
+4. dessine les autres en SVG, ou en fait générer jusqu’à seize par image, puis les découpe et retire le fond ;
+5. compare l’ensemble de la série.
 
-### Ce qu’il faut sur votre ordinateur
+Si vous partez de zéro, vous avez le choix entre neuf styles, du simple trait à la photo.
 
-Le contrôle des fichiers SVG demande Node.js 20, et la découpe des planches demande Python et [uv](https://docs.astral.sh/uv/). Pour les images aux bords doux, la découpe télécharge un outil et un modèle d’environ 180 Mo à la première utilisation.
+Certains outils d’images sont payants : votre agent vous demande votre accord avant de les utiliser. Si une clé d’accès est nécessaire, enregistrez-la vous-même sur votre ordinateur et ne la collez jamais dans la conversation.
+
+### Prérequis
+
+Le contrôle des fichiers SVG nécessite Node.js 20. La découpe des planches nécessite Python et [uv](https://docs.astral.sh/uv/). Pour les images aux contours doux, un outil et un modèle d’environ 180 Mo sont téléchargés à la première utilisation.
 
 ### Licence
 
-Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nous avant de le revendre ou d’en publier une version modifiée. Les conditions complètes sont dans la [licence du skill](LICENSE).
+Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en publier une version modifiée, contactez-nous au préalable. Les conditions complètes figurent dans la [licence](LICENSE).
 
 ## English
 

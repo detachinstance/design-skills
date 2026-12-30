@@ -6,39 +6,43 @@
 
 ## Français
 
-Donnez vos notes à votre agent. Avec ce skill, il en fait une page web qui tient dans un seul fichier. Vous l’envoyez par e-mail, et elle s’ouvre sur ordinateur ou sur téléphone, même sans connexion.
+À partir de vos notes, votre agent crée une page web prête à envoyer par e-mail. Elle tient dans un seul fichier et s’ouvre sur ordinateur comme sur téléphone, même hors connexion.
 
 ### Exemples de demandes
 
-- « Fais une page à envoyer au client à partir de ces notes. »
-- « Présente notre nouvelle fonction en une page. »
-- « Compare ces trois offres sur une page que je peux imprimer. »
-- « Fais le bilan du projet, avec les chiffres. »
+- « Transforme ces notes en une page à envoyer au client. »
+- « Présente notre nouvelle fonctionnalité en une page. »
+- « Compare ces trois offres sur une page à imprimer. »
+- « Fais le bilan du projet, chiffres à l’appui. »
 
-### Installer le skill
+### Installation
 
-Lancez cette commande dans le dossier de votre projet :
+Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
 npx skills add detachinstance/skills --skill detach-html
 ```
 
-Votre agent l’utilise quand votre demande s’y prête. Pour le choisir vous-même, tapez `/detach-html` dans Claude Code ou `$detach-html` dans Codex.
+Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-html` dans Claude Code ou `$detach-html` dans Codex.
 
-### Ce que fait votre agent
+### Déroulement
 
-1. Il garde ce dont votre lecteur a besoin, sur deux ou trois écrans.
-2. Il montre un écran, une conversation, des étapes ou un tableau quand c’est plus clair qu’un texte.
-3. Il met tout dans un seul fichier.
-4. Il vous signale ce qui manque, sans l’inventer.
+Votre agent :
 
-Donnez-lui les couleurs de votre marque, il les applique à toute la page.
+1. retient l’essentiel de vos notes, sur deux ou trois écrans ;
+2. remplace le texte par un tableau, des étapes ou un aperçu d’écran quand c’est plus parlant ;
+3. réunit le tout dans un seul fichier ;
+4. signale les informations manquantes sans les inventer.
 
-Un premier script vérifie que la page ne dépend d’aucun autre fichier. Un second l’ouvre dans un navigateur et la photographie sur ordinateur, sur téléphone et à l’impression. Il faut Node.js 20, et [Playwright](https://playwright.dev) pour le second. Pour un site complet ou des diapositives, choisissez un autre outil.
+Indiquez-lui les couleurs de votre marque : il les applique à toute la page.
+
+Deux scripts contrôlent le résultat. Le premier vérifie que la page ne dépend d’aucun autre fichier. Le second en fait des captures sur ordinateur, sur téléphone et en version imprimée. Ils nécessitent Node.js 20, ainsi que [Playwright](https://playwright.dev) pour le second.
+
+Pour un site complet ou des diapositives, tournez-vous vers un autre outil.
 
 ### Licence
 
-Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nous avant de le revendre ou d’en publier une version modifiée. Les conditions complètes sont dans la [licence du skill](LICENSE).
+Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en publier une version modifiée, contactez-nous au préalable. Les conditions complètes figurent dans la [licence](LICENSE).
 
 ## English
 

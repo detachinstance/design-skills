@@ -6,42 +6,44 @@
 
 ## Français
 
-Décrivez ce qui ne va pas dans votre interface. Votre agent cherche la cause, la corrige et vérifie le résultat à l’écran.
+Page qui déborde, formulaire en panne, accueil trop lent : décrivez le problème à votre agent. Il en cherche la cause, la corrige, puis vérifie le résultat à l’écran.
 
 ### Exemples de demandes
 
-- « Ce formulaire perd des inscriptions. Trouve pourquoi et répare-le. »
-- « La page déborde sur mon téléphone. »
-- « Ajoute une fenêtre de confirmation avant la suppression. »
-- « L’accueil met trop de temps à s’afficher. »
-- « Relis ce code et dis-moi ce qui peut casser, sans rien modifier. »
+- « Ce formulaire nous fait perdre des inscriptions. Trouve pourquoi et corrige-le. »
+- « La page déborde sur mon téléphone. »
+- « Ajoute une confirmation avant la suppression. »
+- « La page d’accueil met trop de temps à s’afficher. »
+- « Relis ce code et dis-moi ce qui risque de poser problème, sans rien modifier. »
 
-### Installer le skill
+### Installation
 
-Lancez cette commande dans le dossier de votre projet :
+Dans le dossier de votre projet, lancez cette commande :
 
 ```sh
 npx skills add detachinstance/skills --skill detach-frontend
 ```
 
-Votre agent l’utilise quand votre demande s’y prête. Pour le choisir vous-même, tapez `/detach-frontend` dans Claude Code ou `$detach-frontend` dans Codex.
+Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au skill quand le besoin se fait sentir. Pour le lancer vous-même, tapez `/detach-frontend` dans Claude Code ou `$detach-frontend` dans Codex.
 
-### Ce que fait votre agent
+### Déroulement
 
-1. Il reproduit le problème avant de toucher au code.
-2. Il corrige la cause, sans modifier le reste.
-3. Il vérifie la page à plusieurs tailles d’écran.
-4. Il vous dit ce qu’il n’a pas pu vérifier.
+Votre agent :
 
-Il soigne aussi les détails du français : prix, dates, pluriels, accents et espaces.
+1. reproduit le problème avant de toucher au code ;
+2. corrige la cause sans modifier le reste ;
+3. contrôle la page sur plusieurs tailles d’écran ;
+4. vous signale ce qu’il n’a pas pu vérifier.
 
-Pour créer une identité visuelle ou régler un serveur, choisissez un autre outil.
+Les règles d’écriture du français sont prises en compte : prix, dates, pluriels, accents et espaces.
+
+Pour créer une identité visuelle ou configurer un serveur, tournez-vous vers un autre outil.
 
 ### Contrôler une page vous-même
 
-Le skill contient un script qui cherche les défauts visibles. Il faut Node.js 20 et [Playwright](https://playwright.dev), l’outil qui ouvre le navigateur. Les messages du script sont en anglais.
+Le skill comprend un script qui repère les défauts visibles d’une page. Il nécessite Node.js 20 et [Playwright](https://playwright.dev), l’outil qui pilote le navigateur. Ses messages sont en anglais.
 
-Dans Claude Code, lancez depuis votre projet :
+Avec Claude Code, lancez cette commande depuis votre projet :
 
 ```sh
 node .claude/skills/detach-frontend/scripts/check.mjs https://exemple.fr
@@ -49,26 +51,26 @@ node .claude/skills/detach-frontend/scripts/check.mjs https://exemple.fr
 
 Avec un autre agent, remplacez le début du chemin par le dossier où le skill est installé.
 
-Le script signale :
+Le script signale :
 
-- les blocs et les textes qui débordent, se coupent ou se superposent ;
-- les boutons recouverts, trop petits ou sans nom ;
-- les images absentes et les erreurs JavaScript ;
-- les espaces insécables oubliées en français.
+- les blocs et les textes qui débordent, sont coupés ou se chevauchent ;
+- les boutons masqués, trop petits ou sans nom ;
+- les images manquantes et les erreurs JavaScript ;
+- les espaces insécables oubliées.
 
-Ajoutez une option pour aller plus loin :
+Trois options permettent d’aller plus loin :
 
 | Option | Effet |
 | --- | --- |
-| `--long-text` | Essaie la page avec des textes plus longs |
-| `--large-text` | Essaie la page avec un texte deux fois plus grand |
-| `--screenshots images` | Enregistre une image de chaque écran dans le dossier `images` |
+| `--long-text` | Teste la page avec des textes plus longs |
+| `--large-text` | Teste la page avec des caractères deux fois plus grands |
+| `--screenshots images` | Enregistre une capture de chaque écran dans le dossier `images` |
 
-Le script ne modifie pas vos fichiers et n’envoie aucun formulaire. Regardez quand même la page : il ne voit pas tous les défauts.
+Le script ne modifie aucun fichier et n’envoie aucun formulaire. Certains défauts peuvent lui échapper : jetez toujours un œil à la page.
 
 ### Licence
 
-Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nous avant de le revendre ou d’en publier une version modifiée. Les conditions complètes sont dans la [licence du skill](LICENSE).
+Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en publier une version modifiée, contactez-nous au préalable. Les conditions complètes figurent dans la [licence](LICENSE).
 
 ## English
 
