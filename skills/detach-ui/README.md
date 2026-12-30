@@ -8,7 +8,7 @@
 
 Votre agent cherche un concept adapté à votre sujet, puis choisit les couleurs, les polices et la mise en page qui en découlent. Il contrôle le rendu sur ordinateur et sur téléphone, et corrige les défauts.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-ui.jpg"><img src="../../assets/exemples/detach-ui.webp" alt="Un formulaire tassé trouve ses tailles, ses espaces, sa couleur et un vrai bouton." width="600"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-ui.jpg"><img src="../../assets/exemples/detach-ui.webp" alt="Un formulaire tassé devient lisible : titre plus grand, espaces, couleur et vrai bouton." width="600"></picture>
 
 ### Exemples de demandes
 

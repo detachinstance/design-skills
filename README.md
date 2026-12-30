@@ -29,7 +29,7 @@ Un skill est un dossier d’instructions que l’agent consulte au moment voulu.
 <td colspan="2" valign="top"><a href="skills/detach-motion-effect/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-motion-effect.jpg"><img src="assets/exemples/detach-motion-effect.webp" alt="La flèche du logo saute d’une touche à l’autre. La touche s’enfonce, la barre s’incline et la lumière gagne tout le décor." width="100%"></picture></a><br><b>Detach-motion-effect</b></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="skills/detach-ui/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-ui.jpg"><img src="assets/exemples/detach-ui.webp" alt="Un formulaire tassé trouve ses tailles, ses espaces, sa couleur et un vrai bouton." width="100%"></picture></a><br><b>Detach-ui</b></td>
+<td width="50%" valign="top"><a href="skills/detach-ui/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-ui.jpg"><img src="assets/exemples/detach-ui.webp" alt="Un formulaire tassé devient lisible : titre plus grand, espaces, couleur et vrai bouton." width="100%"></picture></a><br><b>Detach-ui</b></td>
 <td width="50%" valign="top"><a href="skills/detach-ux/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-ux.jpg"><img src="assets/exemples/detach-ux.webp" alt="La réservation passe de cinq étapes à deux." width="100%"></picture></a><br><b>Detach-ux</b></td>
 </tr>
 <tr>
