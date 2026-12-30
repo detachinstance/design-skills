@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Phone</title>
+<!-- Upright film. Put the real screen in .screen. Leave the bottom sixth and the right edge without text: social apps cover them. -->
+<style>
+  body{margin:0;overflow:hidden;background:#ffe04a}
+  #film{background:#ffe04a;color:#10233f;font:700 44px/1.15 "Avenir Next","Segoe UI",system-ui,sans-serif}
+  #world{width:1080px;height:1920px}
+  #sun{position:absolute;left:-60px;top:560px;width:1200px;height:1200px;border-radius:50%;background:#ff8f3f}
+  .phone{position:absolute;left:220px;top:430px;width:640px;height:1300px;border-radius:104px;background:#10233f;padding:22px;box-sizing:border-box;box-shadow:0 60px 90px #7a350066}
+  .screen{position:relative;height:100%;border-radius:84px;overflow:hidden;background:#fffdf4}
+  .screen>*{position:absolute;box-sizing:border-box}
+  .hello{left:44px;right:44px;top:92px;font-size:66px;letter-spacing:-.03em;line-height:1}
+  .row{left:36px;right:36px;height:172px;border-radius:44px;background:#eef0ff;padding:0 36px;display:flex;align-items:center;gap:28px;font-size:42px}
+  .row i{width:88px;height:88px;border-radius:30px;background:var(--c)}
+  #ok{left:36px;right:36px;bottom:40px;height:136px;border-radius:68px;background:#10233f;color:#fff;display:grid;place-items:center;font-size:46px}
+  #done{inset:0;background:#1fbf75;color:#fff;display:grid;place-items:center;align-content:center;font-size:88px;letter-spacing:-.03em;clip-path:circle(calc(var(--r,0)*1%) at 50% 91%)}
+  .cap{position:absolute;left:0;width:1080px;margin:0;text-align:center;top:180px;font-size:150px;line-height:.95;letter-spacing:-.055em}
+</style>
+<div id="film"><div id="world">
+  <div id="sun"></div>
+  <div class="phone" id="phone"><div class="screen">
+    <div class="hello">Tonight,<br>with whom?</div>
+    <div class="row" style="top:290px;--c:#ff8f3f"><i></i>Two friends</div><div class="row" style="top:486px;--c:#7c8cff"><i></i>The neighbours</div><div class="row" style="top:682px;--c:#1fbf75"><i></i>Everyone</div>
+    <div id="ok">Invite</div><div id="done">Sent!</div>
+  </div></div>
+  <p class="cap" id="one" data-read>One tap.</p><p class="cap" id="two" data-read>That’s it.</p>
+</div></div>
+<script src="film.js"></script><script>
+const film = Film({ width: 1080, height: 1920, seconds: 7 })
+film.scene('The choice', 0, 2.9, { look: 2.2, note: 'The phone rises like the sun behind it.' })
+film.scene('Sent', 2.9, 7, { look: 5, note: 'One tap, and the answer fills the screen.' })
+
+film.move('#sun', { at: 0, for: 1.2, from: { y: 900 } })
+film.move('#phone', { at: .15, for: 1, from: { y: 1500, rotate: 10 } })
+film.move('.row', { at: .8, for: .6, ease: 'over', gap: .1, from: { x: 640 } })
+film.text('#one', { at: .5, until: 3 })
+film.cursor([{ at: 2, to: { x: 820, y: 1500 } }, { at: 2.8, to: '#ok', shift: [150, 6], click: true }], { touch: true, size: 1.4, hideAt: 3.1 })
+film.move('#done', { at: 2.9, for: .7, ease: 'both', from: { '--r': 0 }, to: { '--r': 130 } })
+film.text('#two', { at: 3.4 })
+film.look({ x: 0, y: 0, w: 1080, h: 1920 }, { fill: 1 }); film.look({ x: 90, y: 60, w: 900, h: 1600 }, { at: 3.2, for: 3, ease: 'out', fill: 1 })
+film.sound('whoosh', .15, { volume: .6 }); film.sound('chime', 3, { volume: .9 })
+film.start()
+</script></html>

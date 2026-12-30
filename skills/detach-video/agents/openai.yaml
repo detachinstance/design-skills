@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detach-video"
+  short_description: "Make a short animated video with sound"
+  default_prompt: "Use $detach-video to make a 15-second announcement video for our new feature, and show me three directions first."

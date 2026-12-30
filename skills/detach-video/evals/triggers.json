@@ -1,0 +1,12 @@
+[
+  {"query": "Fais-moi une vidéo de 15 secondes pour annoncer notre appli", "should_trigger": true},
+  {"query": "short product demo mp4 for linkedin, with sound", "should_trigger": true},
+  {"query": "Je veux une vidéo verticale animée qui explique le compostage", "should_trigger": true},
+  {"query": "Turn these screenshots into a 20s animated promo", "should_trigger": true},
+  {"query": "can you check this mp4 before I post it? is the text readable on a phone", "should_trigger": true},
+  {"query": "Fais avancer cette vidéo quand je scrolle sur la page d’accueil", "should_trigger": false},
+  {"query": "Animate the menu opening", "should_trigger": false},
+  {"query": "Ajoute des sous-titres à mon interview", "should_trigger": false},
+  {"query": "Coupe les silences de cette vidéo", "should_trigger": false},
+  {"query": "Make a looping GIF of the title for my README", "should_trigger": true}
+]

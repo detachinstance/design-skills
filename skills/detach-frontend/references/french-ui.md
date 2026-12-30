@@ -2,7 +2,7 @@
 
 > Read when the task touches text, dates, prices, numbers, sorted lists, search or input in French.
 
-Tone and word choice follow the product's rules. This page covers what breaks in the code.
+Tone and word choice follow the product's rules, or `detach-ux-writing` if there are none. This page covers what breaks in the code.
 
 ## Length
 

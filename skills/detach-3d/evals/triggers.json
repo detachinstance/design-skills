@@ -1,0 +1,13 @@
+[
+  {"query": "Fais-moi un petit film en pâte à modeler, 5 secondes, une tasse qui s’étire", "should_trigger": true},
+  {"query": "render our bottle in blender on a pink set, vertical", "should_trigger": true},
+  {"query": "J’ai un .glb de notre lampe, tu peux la filmer sous un joli éclairage ?", "should_trigger": true},
+  {"query": "tiny world on a desk, a train goes round, 3d", "should_trigger": true},
+  {"query": "Une image 3D d’un gâteau tricoté pour la couverture", "should_trigger": true},
+  {"query": "Anime ces trois icônes en 3D, en boucle, fond transparent", "should_trigger": true},
+  {"query": "Draw me a set of flat line icons for the menu", "should_trigger": false},
+  {"query": "Ajoute une musique et un titre à cette vidéo", "should_trigger": false},
+  {"query": "Let visitors rotate the shoe on our product page", "should_trigger": false},
+  {"query": "Fais avancer ce clip quand on fait défiler la page", "should_trigger": false},
+  {"query": "Prepare this part for 3D printing", "should_trigger": false}
+]

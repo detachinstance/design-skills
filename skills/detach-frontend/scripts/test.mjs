@@ -1,6 +1,6 @@
-// Tries the checker on pages with known faults. Usage: node test.mjs [--playwright <folder>]
+// Tries both scripts on pages with known faults, and on healthy ones. Usage: node test.mjs [--playwright <folder>]
 import { spawn } from 'node:child_process'
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -43,10 +43,32 @@ const cases = [
   ['correct French spaces', '<p>Prêt\u202f? «\u00a0Oui\u00a0» 45\u00a0€</p>', []],
 ]
 
+// For jumps.mjs: [name, page, steps where something moves by itself, steps where it moves right after the action, clue, options]
+const rest = '<h1>Opening hours</h1><p>Open every day of the week.</p><button>Book</button>'
+const wait = (ms, code) => `<script>setTimeout(() => { ${code} }, ${ms})</script>`
+const jumps = [
+  ['image without a size', `<img src="photo.svg" alt="">${rest}`, ['loading'], [], /image loaded, no width and height: photo\.svg/],
+  ['late banner', `<div id="b"></div>${rest}${wait(900, "b.innerHTML = '<p>Closed on Monday</p>'")}`, ['loading'], [], /added: p "Closed on Monday"/],
+  ['placeholder too short', `<div id="b" style="min-height:40px"></div>${rest}${wait(900, "b.innerHTML = '<div style=height:200px>Result</div>'")}`, ['loading'], [], /added: div/],
+  ['number that widens', `<p style="display:flex;gap:8px;font-size:40px"><b id="n">9</b><span>places</span></p>${wait(900, "n.textContent = '1000'")}`, ['loading'], [], /text changed: b#n/],
+  ['moved with top', `<div style="position:relative" id="b">${rest}</div>${wait(900, "b.style.top = '60px'")}`, ['loading'], [], /style changed: div#b/],
+  ['image met on the way down', `<div style="height:4000px"></div><p>Our workshop</p><img loading="lazy" src="heavy.svg" alt="">${rest}<div style="height:300px"></div>`, ['scrolling'], [], /no width and height: heavy/],
+  ['answer long after the click', `<button id="a" onclick="setTimeout(() => { b.innerHTML = '<p>Sent</p>' }, 900)">Send</button><div id="b"></div>${rest}`, ['click #a'], [], /added: p "Sent"/, ['--do', 'click #a']],
+  ['answer unfolded by the click', `<details><summary id="a">Price</summary><p>45 euros</p></details>${rest}`, [], ['click #a'], /open changed/, ['--do', 'click #a']],
+  ['page behind a window', `<button id="a" onclick="document.body.style.overflow='hidden'">Open</button><div style="text-align:right">${rest}</div><div style="height:2000px"></div>`, [], ['click #a'], /style changed: body/, ['--do', 'click #a', '--sizes', 'desktop']],
+  // Healthy pages
+  ['page behind a window, gutter kept', `<style>html{scrollbar-gutter:stable}</style><button id="a" onclick="document.body.style.overflow='hidden'">Open</button><div style="text-align:right">${rest}</div><div style="height:2000px"></div>`, [], [], /^/, ['--do', 'click #a', '--sizes', 'desktop']],
+  ['image with a size', `<img src="photo.svg" width="300" height="200" alt="">${rest}`, []],
+  ['reserved banner', `<div id="b" style="min-height:80px;display:flow-root"></div>${rest}${wait(900, "b.innerHTML = '<p>Closed on Monday</p>'")}`, []],
+  ['number in a reserved width', `<p style="display:flex;gap:8px;font-size:40px"><b id="n" style="min-width:4ch;font-variant-numeric:tabular-nums">9</b><span>places</span></p>${wait(900, "n.textContent = '1000'")}`, []],
+  ['moved with transform', `<div id="b">${rest}</div>${wait(900, "b.style.transform = 'translateY(60px)'")}`, []],
+  ['banner added at the bottom', `${rest}<div id="b"></div>${wait(900, "b.innerHTML = '<p>Closed on Monday</p>'")}`, []],
+]
+
 let failed = 0
 const verdict = (ok, name, detail = '') => { if (!ok) failed++; console.log(`${ok ? 'OK  ' : 'FAIL'} ${name}${ok ? '' : ': ' + detail}`) }
-const run = (args) => new Promise((done) => {
-  const p = spawn(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), 'check.mjs'), ...args, ...process.argv.slice(2)])
+const run = (args, script = 'check.mjs') => new Promise((done) => {
+  const p = spawn(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), script), ...args, ...process.argv.slice(2)])
   const r = { stdout: '', stderr: '' }
   p.stdout.on('data', (d) => { r.stdout += d }); p.stderr.on('data', (d) => { r.stderr += d })
   p.on('close', (status) => done({ ...r, status }))
@@ -60,10 +82,22 @@ const attempt = async ([i, [name, body, problems, notes = [], options = []]]) =>
   const ok = types('problems') === [...problems].sort().join(' + ') && types('notes') === [...notes].sort().join(' + ') && r.status === (problems.length ? 1 : 0)
   verdict(ok, name, `[${types('problems')}] notes [${types('notes')}] code ${r.status}`)
 }
+const attemptJump = async ([i, [name, body, alone, after = [], clue = /^/, options = []]]) => {
+  const f = join(dir, `jump-${i}.html`); writeFileSync(f, page(body))
+  const r = await run([f, '--json', '--sizes', 'phone', '--pause', '1500', ...options], 'jumps.mjs')
+  let got
+  try { got = JSON.parse(r.stdout).results[0].shifts } catch { return verdict(false, name, r.stderr.trim()) }
+  const steps = (expected) => [...new Set(got.filter((s) => s.expected === expected).map((s) => s.step))].join(' + ')
+  const clues = got.map((s) => s.justBefore.join('; ')).join('; ')
+  const ok = steps(false) === alone.join(' + ') && steps(true) === after.join(' + ') && clue.test(clues) && r.status === (alone.length ? 1 : 0)
+  verdict(ok, name, `alone [${steps(false)}] after [${steps(true)}] clues [${clues}] code ${r.status}`)
+}
 
 try {
-  const queue = [...cases.entries()]
-  await Promise.all([1, 2, 3, 4].map(async () => { while (queue.length) await attempt(queue.shift()) })) // four browsers at a time
+  writeFileSync(join(dir, 'photo.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="300" height="200" fill="teal"/></svg>')
+  writeFileSync(join(dir, 'heavy.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><!--${'x'.repeat(4e5)}--></svg>`)
+  const queue = [...[...cases.entries()].map((c) => () => attempt(c)), ...[...jumps.entries()].map((c) => () => attemptJump(c))]
+  await Promise.all([1, 2, 3, 4].map(async () => { while (queue.length) await queue.shift()() })) // four browsers at a time
   const wide = join(dir, '0.html'), sending = join(dir, 'sending.html')
   writeFileSync(sending, page('<p>Hello</p><script>fetch("http://127.0.0.1:9/signup", { method: "POST" }).catch(() => {})</script>'))
   const [absent, size, ignored, posted] = await Promise.all([run(['nowhere.html']), run([wide, '--sizes', 'big']), run([wide, '--sizes', '360x640', '--ignore', 'body > div']), run([sending, '--sizes', '360x640'])])
@@ -71,6 +105,22 @@ try {
   verdict(size.status === 2, 'unreadable size, code 2')
   verdict(ignored.status === 0, 'ignored element', ignored.stdout)
   verdict(/Requests blocked.*POST http:\/\/127/.test(posted.stdout), 'write blocked and reported', posted.stdout)
+
+  const form = join(dir, 'form.html'), secret = join(dir, 'secret.html'), images = join(dir, 'images')
+  writeFileSync(form, page(`<div id="b"></div>${rest}<form action="gone.html"><button id="s">Pay</button></form><a id="l" href="gone.html">Next</a><button id="j" onclick="document.forms[0].submit()">Jump</button>${wait(900, "b.innerHTML = '<p>Closed on Monday</p>'")}`))
+  writeFileSync(join(dir, 'gone.html'), page('<p>Left</p>')); writeFileSync(join(dir, '.hidden.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"/>')
+  writeFileSync(secret, page(`<img src=".hidden.svg" alt="">${rest}`))
+  const quick = ['--sizes', 'phone', '--pause', '1200']
+  const [stays, pictured, hidden, typo, lost] = await Promise.all([
+    run([form, ...quick, '--do', 'click #s', '--do', 'click #l', '--do', 'click #j', '--do', 'hover #s'], 'jumps.mjs'),
+    run([form, ...quick, '--images', images, '--json'], 'jumps.mjs'), run([secret, ...quick, '--json'], 'jumps.mjs'),
+    run([form, '--do', 'press #s'], 'jumps.mjs'), run([form, ...quick, '--do', 'click #nothing'], 'jumps.mjs')])
+  verdict(stays.status === 1 && (stays.stdout.match(/Requests blocked: GET \S+gone\.html$/m)), 'form not sent, link not followed', stays.stdout + stays.stderr)
+  verdict(existsSync(join(images, 'phone-1.png')) && /phone-1\.png/.test(pictured.stdout), 'before and after image', pictured.stderr)
+  verdict(hidden.status === 0, 'hidden file not served', hidden.stdout)
+  verdict(typo.status === 2 && lost.status === 2, 'unreadable or impossible action, code 2', typo.stderr + lost.stderr)
+  const again = await run([form, ...quick, '--images', images], 'jumps.mjs')
+  verdict(again.status === 2 && /already exists/.test(again.stderr), 'image never overwritten', again.stderr)
 } finally { rmSync(dir, { recursive: true, force: true }) }
 console.log(failed ? `\n${failed} failed` : '\nAll good')
 process.exitCode = failed ? 1 : 0

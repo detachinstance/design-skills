@@ -40,7 +40,7 @@ async function send(url, data) {
 | The server refused | The reason, and what the person can change |
 | No answer | "We couldn't confirm your request", and how to check |
 
-The third ending is the one most often forgotten. The server may have saved the request, so "failed" would be untrue. Only say "it's safe to try again" if the server recognises duplicates.
+The third ending is the one most often forgotten. The server may have saved the request, so "failed" would be untrue. Only say "it's safe to try again" if the server recognises duplicates. For the wording, use `detach-ux-writing` if it is installed.
 
 Keep what the person typed in the last two cases.
 

@@ -1,0 +1,13 @@
+{
+  "color": {
+    "$type": "color",
+    "blue": { "$value": "#1d4ed8" },
+    "action": { "$value": "{color.blue}" },
+    "danger": { "$value": "{color.red.600}" },
+    "surface": { "$value": "#ffffff" }
+  },
+  "space": {
+    "$type": "dimension",
+    "m": { "$value": { "value": 16, "unit": "px" } }
+  }
+}

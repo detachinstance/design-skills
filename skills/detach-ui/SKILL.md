@@ -1,9 +1,9 @@
 ---
 name: detach-ui
-description: "Choose the look of a website, app or component and hold it from the first screen to the last. Use for: designing a new page or component, giving a dull interface some character, comparing visual directions side by side, redesigning or tidying an existing screen, adapting it to phones, copying a design faithfully, reviewing a design from screenshots, bringing scattered screens back together. Not for deciding the steps of a journey, for a small change already described exactly, or for bugs. — FR : Choisir l’apparence d’un site, d’une application ou d’un composant et la tenir sur tous les écrans : nouvelle page, interface sans caractère, directions à comparer, refonte, version téléphone, reproduction d’une maquette, avis sur un design, écrans à harmoniser."
+description: "Choose the look of a website, app or component and hold it from the first screen to the last. Use for: designing a new page or component, giving a dull interface some character, comparing visual directions side by side, trying several versions of one component in the real app, redesigning or tidying an existing screen, adapting it to phones, copying a design faithfully, reviewing a design from screenshots, bringing scattered screens back together. Not for deciding the steps of a journey, for a small change already described exactly, or for bugs. — FR : Choisir l’apparence d’un site, d’une application ou d’un composant et la tenir sur tous les écrans : nouvelle page, interface sans caractère, directions à comparer, versions d’un composant à essayer, refonte, version téléphone, reproduction d’une maquette, avis sur un design, écrans à harmoniser."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Detach-ui
@@ -31,6 +31,8 @@ Settle this first. It decides the rest.
 - A single word such as "simplify", "polish" or "phone", or only the name of this skill: [Short requests](references/goals.md).
 
 **Everything.** A new page, a new interface, a full redesign: follow the path below. For one component to make remarkable, follow it at that scale: one lead, one colour taken from it, the effort on the moment of the main action. If the user wants to compare, add [Directions](references/directions.md): their number, or three.
+
+**One piece, still undecided.** "A window or a small panel?", "try three versions of this form": the look is settled and the behaviour is open. Build versions people can use in the product and switch with a key: [Versions to try](references/versions.md).
 
 If the steps of the task are still undecided, settle the journey before the look, with the `detach-ux` skill if it is installed, then come back here.
 

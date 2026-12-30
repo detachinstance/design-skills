@@ -4,6 +4,27 @@
 
 Read the version in `package.json` before copying a name: libraries rename things. On a phone application there is no `film.mjs`: record the screen and go through it image by image.
 
+## Is a library needed?
+
+If the project already has one, stay with it: two engines on one page fight over the same properties. If it has none, start with CSS and add a library for a need you can name.
+
+| The need | Take | Not for |
+| --- | --- | --- |
+| Press, menu, fade, a list that closes its gap | CSS, or the [kit](kit.md) | |
+| In React or Vue: exits, elements that change place, gestures | [Motion](https://motion.dev/docs) | One hover effect |
+| Several scenes tied to scrolling | GSAP, with ScrollTrigger | A form or a dashboard |
+| Many elements in a rhythm, a line being drawn, letters, without a framework | [Anime.js](https://animejs.com/documentation) | A page that already has GSAP or Motion |
+| A drawing that a designer animated in After Effects | [Lottie](https://airbnb.io/lottie/) | Anything the designer has not supplied; text that must be translated or read aloud |
+| An editor: shapes to select, move, resize, by the hundred | [Konva](https://konvajs.org/docs/) | Text and buttons, which a canvas hides from screen readers |
+| Generated drawings, shapes calculated by code | [Two.js](https://two.js.org/docs/), or plain SVG if there are few | Interface controls |
+| Equations and geometry for a lesson | [Manim](https://docs.manim.community/), which produces a video | Anything to click |
+
+**With a Lottie file**, check four things: its weight, compared with an SVG or a short video; the effects of After Effects that the player does not know, by watching the whole file in the browser; the colours in dark mode; and `prefers-reduced-motion`, which it ignores until you call `goToAndStop` on a well-chosen picture. Destroy the player when the component disappears, and pause it off screen.
+
+**With a canvas**, everything a person can do must also exist in the page: a list of the objects, buttons, the keyboard.
+
+Before adding one, say what it costs in kilobytes and what the page could not do without it.
+
 ## Where the values come from
 
 `node scripts/spring.mjs --all --format <name>` prints them for `css`, `tailwind`, `motion`, `react-spring`, `reanimated`, `gsap`, `swiftui`, `uikit`, `compose` and `flutter`. Put them in one file of the project. A spring described by stiffness and damping is the same everywhere; "duration" and "bounce" are not calculated in the same way by every library, so copy the numbers that the script gives for that library.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detach-readme"
+  short_description: "Make a GitHub README clear and good-looking"
+  default_prompt: "Use $detach-readme to make this repository's README clearer and better looking."

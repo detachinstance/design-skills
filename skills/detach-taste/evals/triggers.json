@@ -1,0 +1,11 @@
+[
+  {"query": "on a fini, retiens mes corrections pour la prochaine fois", "should_trigger": true},
+  {"query": "je te l'ai déjà dit trois fois, note-le quelque part pour ne plus le refaire", "should_trigger": true},
+  {"query": "What did I correct today? Turn it into rules for this project.", "should_trigger": true},
+  {"query": "i changed a bunch of your css by hand, learn from it", "should_trigger": true},
+  {"query": "Our CLAUDE.md is full of rules that contradict each other, clean it up", "should_trigger": true},
+  {"query": "Corrige les fautes de cette page", "should_trigger": false},
+  {"query": "Write a design system for my shop", "should_trigger": false},
+  {"query": "Résume ce qu'on a fait aujourd'hui pour mon équipe", "should_trigger": false},
+  {"query": "Turn my weekly report into a skill", "should_trigger": false}
+]

@@ -1,0 +1,3 @@
+.link-button { display: inline-block; padding: 8px 16px; border-radius: 10px; background: #1d4ed8; color: var(--color-on-action); }
+.link-button:focus-visible { outline: none; }
+.link-button--quiet { color: var(--color-link, #1d4ed8); background: none; }

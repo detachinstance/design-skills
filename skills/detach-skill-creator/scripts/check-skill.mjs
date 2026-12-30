@@ -59,7 +59,7 @@ export function check(folder, { pub = false } = {}) {
   for (const f of files) {
     const at = relative(folder, f)
     if (!/^(references|scripts|assets)\//.test(at) || named.has(f) || /(^|\/)test/.test(at)) continue
-    if (![...texts].some(([g, t]) => g !== f && !/README/i.test(g) && t.includes(basename(f)))) note(at, 'no other file mentions it: will the agent know when to use it?')
+    if (![...texts].some(([g, t]) => g !== f && !/^README/i.test(basename(g)) && t.includes(basename(f)))) note(at, 'no other file mentions it: will the agent know when to use it?')
   }
   for (const f of files) if (/^\.env|\.pem$|credentials.*\.json$/i.test(basename(f))) problem(relative(folder, f), 'must not be shared')
   if (pub) for (const f of ['README.md', 'LICENSE']) if (!existsSync(join(folder, f))) problem(f, 'missing for publication')

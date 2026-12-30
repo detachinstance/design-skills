@@ -1,0 +1,13 @@
+.button {
+  padding: var(--space-s) var(--space-m);
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-size: var(--font-size-m);
+}
+.button:hover { background: var(--color-action-strong); }
+.button:focus { outline: none; }
+.button:focus-visible { box-shadow: 0 0 0 3px var(--color-text); }
+.button:disabled { background: #e3e6ec; color: #a9b0bd; }
+.button--ghost { background: transparent; color: #1d4fd7; }

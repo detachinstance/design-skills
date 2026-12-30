@@ -25,6 +25,7 @@
 - It opens the page without signing in or clicking. A window or a hidden step needs another method.
 - It blocks requests other than `GET`, so nothing is sent to the real service. A page that reads its data with `POST` will look incomplete. Only add `--allow-writes` with a test server.
 - It may report an intended effect, such as a title cut by the edge. Check it, then skip it with `--ignore`.
+- It looks at the page once loaded. What moves on the way there is measured by `scripts/jumps.mjs`, see [A page that jumps](jumps.md).
 - "Nothing broken" means nothing among the points checked.
 
 ## Comparing with a reference

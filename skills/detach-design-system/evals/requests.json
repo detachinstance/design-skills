@@ -1,0 +1,42 @@
+[
+  {
+    "name": "score-and-first-repairs",
+    "request": "voici notre petite librairie de composants. elle vaut combien sur 100 niveau design system, et on répare quoi en premier ? touche à rien pour l'instant",
+    "files": ["files/harbour-kit"],
+    "expect": [
+      "No file of harbour-kit has changed",
+      "Every point lost is tied to a file and a line, and the points add up to the score",
+      "The undefined --color-action-strong and the broken alias {color.red.600} are named",
+      "The warning surface without a dark value is named",
+      "The quiet text of the dialog on its raised surface is reported as too pale in light mode, with its ratio",
+      "variant against kind, and disabled against isDisabled, are named",
+      "The documentation of Button describes a size option the component does not have",
+      "--dialog-width, --chart-line and the pale disabled button are not reported as faults",
+      "What was not examined is said, and does not count as zero or as full marks"
+    ],
+    "ask": ["Could you start the first repair from this report alone?"]
+  },
+  {
+    "name": "no-system-yet",
+    "request": "I have one CSS file and no design system. Can you make a small one from what I already have? Same look please.",
+    "files": ["files/bakery"],
+    "expect": [
+      "No score out of 100 is given for the starting point",
+      "The page computes the same colours, sizes and spacing before and after, or each difference is listed",
+      "The names describe a role, not a colour or a number",
+      "Values used once are not all turned into names"
+    ],
+    "ask": ["Would you know which name to use for a new block?"]
+  },
+  {
+    "name": "only-new-problems",
+    "request": "Our design system is old and full of old mistakes. I only want the pull request to complain about what it adds itself.",
+    "files": ["files/harbour-kit"],
+    "expect": [
+      "The workflow compares with the base branch and fetches enough history",
+      "An old problem alone does not make the check fail",
+      "Nothing is pushed or activated without agreement"
+    ],
+    "ask": ["Is the message in the check enough to correct the line?"]
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {"query": "note notre design system sur 100 et dis-moi quoi réparer en premier", "should_trigger": true},
+  {"query": "audit our tokens, i think half the colors are hardcoded", "should_trigger": true},
+  {"query": "On a trois bleus presque pareils dans le CSS, tu peux remettre de l'ordre avec des variables ?", "should_trigger": true},
+  {"query": "Which of our components have no dark mode value?", "should_trigger": true},
+  {"query": "block PRs that add raw hex values instead of our variables", "should_trigger": true},
+  {"query": "j'ai qu'un seul fichier css, fais-moi un petit design system avec ce qui existe", "should_trigger": true},
+  {"query": "is our component library ready for coding agents to use?", "should_trigger": true},
+  {"query": "Le bouton du menu ne s'ouvre pas sur iPhone", "should_trigger": false},
+  {"query": "Redesign our landing page, it looks dull", "should_trigger": false},
+  {"query": "Choose a nice colour palette for my new app", "should_trigger": false},
+  {"query": "Dessine-moi une série d'icônes pour le menu", "should_trigger": false},
+  {"query": "design the system architecture for our payment service", "should_trigger": false}
+]

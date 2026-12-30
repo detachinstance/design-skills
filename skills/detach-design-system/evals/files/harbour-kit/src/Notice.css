@@ -1,0 +1,2 @@
+.notice { padding: var(--space-m); border-radius: var(--radius-m); background: var(--color-warning-surface); color: var(--color-warning-text); }
+.notice strong { font-size: 28px; }

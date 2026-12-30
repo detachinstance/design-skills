@@ -3,6 +3,8 @@
   {"query": "Design the flow for cancelling a booking", "should_trigger": true},
   {"query": "what happens if someone closes the tab halfway thru the form", "should_trigger": true},
   {"query": "Relis cette maquette et dis-moi où les gens vont se perdre", "should_trigger": true},
+  {"query": "How do good booking apps let you change a date? Look before we design ours", "should_trigger": true},
+  {"query": "Regarde comment font les autres pour l’annulation d’un abonnement", "should_trigger": true},
   {"query": "Passe ce bouton en vert", "should_trigger": false},
   {"query": "The menu overflows on iPhone, fix it", "should_trigger": false},
   {"query": "Écris le texte de la page d’accueil", "should_trigger": false}

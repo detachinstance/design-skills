@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detach-write"
+  short_description: "Interview an author, then write with their words"
+  default_prompt: "Use $detach-write to interview me and turn my answers into an article."

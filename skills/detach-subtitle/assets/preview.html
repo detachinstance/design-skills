@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtitles</title>
+<style>
+:root { color-scheme: light dark; --paper: light-dark(#fff, #141815); --soft: light-dark(#f2f4f0, #1e2420); --line: light-dark(#d5dad1, #343c36); --edge: light-dark(#7b857d, #7f8a82); --ink: light-dark(#16201a, #eef2ee); --quiet: light-dark(#536057, #a9b5ac); --accent: light-dark(#1d6b45, #7fd3a6); --on-accent: light-dark(#fff, #10261a); --warn: light-dark(#8a4b00, #f0b668); --bad: light-dark(#b3261e, #ff9c92) }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif }
+button, input, textarea { font: inherit; color: inherit }
+button { min-height: 40px; padding: 6px 14px; border: 1px solid var(--edge); border-radius: 8px; background: var(--paper); cursor: pointer; white-space: nowrap }
+button:hover { background: var(--soft) }
+button:disabled { opacity: .45; cursor: default }
+button.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600 }
+button.main:hover { filter: brightness(1.1) }
+input[type=text], input[type=number] { min-height: 40px; padding: 6px 10px; border: 1px solid var(--edge); border-radius: 8px; background: var(--paper); min-width: 0 }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+[hidden] { display: none !important }
+header { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 20px; background: var(--paper); border-bottom: 1px solid var(--line) }
+h1 { font-size: 1.0625rem; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#state { color: var(--quiet); margin-right: auto }
+#state.bad { color: var(--bad) }
+main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; padding: 20px; max-width: 1500px; margin: auto; align-items: start }
+aside { position: sticky; top: 82px }
+.stage { position: relative; background: #000; border-radius: 10px; overflow: hidden; container-type: inline-size; min-height: 200px; display: grid; place-items: center }
+video { display: block; width: 100%; max-height: calc(100vh - 320px); min-height: 200px }
+#shown { position: absolute; inset-inline: 4%; bottom: 60px; text-align: center; pointer-events: none }
+#shown span { display: inline-block; padding: .2em .5em; border-radius: 4px; background: #000c; color: #fff; font: 600 clamp(16px, 3.6cqi, 30px)/1.3 Arial, sans-serif; white-space: pre-line }
+#shown span:empty { display: none }
+.tools { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 16px }
+.tools label { display: grid; font-size: .9375rem; color: var(--quiet) }
+.tools input { color: var(--ink); font-size: 1rem; width: 100% }
+.tools button { align-self: end }
+.tools .wide { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center }
+.tools .wide label { display: flex; gap: 8px; align-items: center; min-height: 32px }
+.tools input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent) }
+.hint { color: var(--quiet); font-size: .9375rem; margin: 14px 0 0 }
+#none { color: var(--quiet) }
+ol { list-style: none; margin: 0; padding: 0 }
+li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 2px 10px; padding: 10px; border-bottom: 1px solid var(--line); border-radius: 8px; scroll-margin: 150px; content-visibility: auto; contain-intrinsic-size: auto 90px }
+li.now { background: var(--soft) }
+li .at { border-color: transparent; background: none; padding: 4px 8px; font-variant-numeric: tabular-nums; color: var(--accent); align-self: start }
+li .at:hover { border-color: var(--edge) }
+textarea { width: 100%; resize: none; field-sizing: content; min-height: 60px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); line-height: 1.45 }
+textarea:hover { border-color: var(--edge) }
+li .notes { grid-column: 2; margin: 0; font-size: .9375rem; color: var(--warn) }
+li .notes.serious { color: var(--bad) }
+li .more { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; align-items: end; padding-top: 4px }
+li .more label { display: grid; font-size: .875rem; color: var(--quiet) }
+li .more input { width: 92px; color: var(--ink); font-size: 1rem }
+#end { display: grid; place-content: center; min-height: 70vh; text-align: center; padding: 20px }
+@media (max-width: 860px) { header { position: static } main { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 12px } aside { top: 0; z-index: 2; background: var(--paper); padding-bottom: 8px } video { max-height: 34vh; min-height: 120px } .stage { min-height: 120px } li { scroll-margin: 45vh 0 20px } #keys { display: none } .tools { grid-template-columns: 1fr 1fr } #replace { grid-column: 1 / -1 } h1 { max-width: 60vw } aside details { margin-top: 8px } }
+summary { cursor: pointer; margin-top: 14px; min-height: 32px }
+</style>
+</head>
+<body>
+<header><h1 id="name"></h1><span id="state" role="status"></span><button id="undo" disabled></button><button id="save"></button><button id="finish" class="main"></button></header>
+<main>
+  <aside>
+    <div class="stage"><video id="video" controls playsinline preload="metadata" src="media"></video><div id="shown"><span></span></div></div>
+    <p id="broken" class="hint" hidden></p>
+    <details id="find" open><summary></summary><div class="tools">
+      <label><span id="l-what"></span><input type="text" id="what" autocomplete="off"></label><label><span id="l-with"></span><input type="text" id="with" autocomplete="off"></label><button id="replace" disabled></button>
+      <div class="wide"><label><input type="checkbox" id="word" checked><span id="l-word"></span></label><label><input type="checkbox" id="case"><span id="l-case"></span></label><span id="count" role="status"></span></div>
+    </div></details>
+    <p class="hint" id="keys"></p>
+  </aside>
+  <section><div class="tools" style="margin: 0 0 8px"><div class="wide"><label><input type="checkbox" id="only"><span id="l-only"></span></label></div></div><p id="none" hidden></p><ol id="list"></ol></section>
+</main>
+<div id="end" hidden><h1 id="bye" tabindex="-1"></h1><p id="bye2"></p></div>
+<script type="module" nonce="NONCE">
+import { layOut, lint, plain, shortClock, tidy } from './cues.mjs'
+const FR = navigator.language.startsWith('fr'), $ = (id) => document.getElementById(id), make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e }
+const T = FR ? {
+  undo: 'Annuler', save: 'Enregistrer', finish: 'Terminer', find: 'Rechercher et remplacer', what: 'Rechercher', with: 'Remplacer par', replace: 'Tout remplacer', word: 'Mots entiers', case: 'Respecter les majuscules',
+  count: (n) => n > 1 ? `${n} résultats` : `${n} résultat`, only: (n) => `N’afficher que les lignes à revoir (${n})`, none: 'Aucune ligne à revoir.', keys: 'Alt + Entrée : réécouter la ligne. Échap : lecture ou pause.',
+  start: 'Début (s)', end: 'Fin (s)', split: 'Couper au curseur', merge: 'Joindre à la suivante', drop: 'Supprimer', play: (t) => `Lire à partir de ${t}`, text: (n) => `Sous-titre ${n}`,
+  dirty: 'Modifications non enregistrées', saved: 'Enregistré', saving: 'Enregistrement…', lost: 'Enregistrement impossible : ', gone: 'la page ne répond plus. Copiez vos corrections avant de fermer.', first: 'Corrigez d’abord cette ligne', bye: 'C’est terminé', bye2: (f) => `Vos corrections sont dans « ${f} ». Vous pouvez fermer cette page.`,
+  broken: 'Votre navigateur ne peut pas lire ce fichier. Vous pouvez corriger le texte ; pour l’image et le son, demandez à votre agent une copie en MP4.',
+  notes: { empty: () => 'Texte vide', times: () => 'La fin précède le début', overlap: () => 'Chevauche le précédent', gap: () => 'Trop proche du précédent', lines: (v, l) => `${v} lignes, ${l} au maximum`, chars: (v, l) => `Ligne de ${v} caractères, ${l} au maximum`, speed: (v, l) => `Rapide à lire : ${v} caractères par seconde, ${l} conseillés`, short: (v) => `Affiché ${v} s seulement`, long: (v) => `Affiché ${v} s, c’est long`, ending: (v) => `« ${v} » va avec la suite`, space: () => 'Espace insécable manquante' },
+} : {
+  undo: 'Undo', save: 'Save', finish: 'Finish', find: 'Find and replace', what: 'Find', with: 'Replace with', replace: 'Replace all', word: 'Whole words', case: 'Match case',
+  count: (n) => n === 1 ? '1 match' : `${n} matches`, only: (n) => `Show only the lines to review (${n})`, none: 'No line to review.', keys: 'Alt + Enter: play the line again. Esc: play or pause.',
+  start: 'Start (s)', end: 'End (s)', split: 'Split at cursor', merge: 'Join with next', drop: 'Delete', play: (t) => `Play from ${t}`, text: (n) => `Subtitle ${n}`,
+  dirty: 'Unsaved changes', saved: 'Saved', saving: 'Saving…', lost: 'Could not save: ', gone: 'the page no longer answers. Copy your corrections before closing.', first: 'Correct this line first', bye: 'All done', bye2: (f) => `Your corrections are in "${f}". You can close this page.`,
+  broken: 'Your browser can’t play this file. You can still correct the text. For picture and sound, ask your agent for an MP4 copy.',
+  notes: { empty: () => 'No text', times: () => 'Ends before it starts', overlap: () => 'Overlaps the previous one', gap: () => 'Too close to the previous one', lines: (v, l) => `${v} lines, ${l} at most`, chars: (v, l) => `Line of ${v} characters, ${l} at most`, speed: (v, l) => `Fast to read: ${v} characters per second, ${l} advised`, short: (v) => `Only ${v} s on screen`, long: (v) => `${v} s on screen is long`, ending: (v) => `"${v}" belongs with what follows`, space: () => 'Non-breaking space missing' },
+}
+document.documentElement.lang = FR ? 'fr' : 'en'
+for (const id of ['undo', 'save', 'finish', 'replace']) $(id).textContent = T[id]
+for (const id of ['what', 'with', 'word', 'case']) $(`l-${id}`).textContent = T[id]
+$('find').firstChild.textContent = T.find; $('keys').textContent = T.keys; $('none').textContent = T.none; $('broken').textContent = T.broken
+if (innerWidth <= 860) $('find').open = false
+
+const data = await (await fetch('data')).json(), video = $('video'), list = $('list'), past = []
+let cues = data.cues, dirty = false, active = -1, notes = [], typing = null, over = false
+$('name').textContent = document.title = data.name
+
+const say = (text, bad) => { $('state').textContent = text; $('state').className = bad ? 'bad' : '' }
+const say1 = (v) => typeof v === 'number' ? v.toLocaleString(document.documentElement.lang) : v
+const neat = (t) => t.split('\n').map((l) => tidy(l, data.language)).join('\n').trim() // non-breaking spaces are put in for the person
+const remember = () => { past.push(JSON.stringify(cues)); if (past.length > 200) past.shift(); $('undo').disabled = false }
+const changed = () => { dirty = true; say(T.dirty); review() }
+$('undo').onclick = () => { cues = JSON.parse(past.pop()); typing = null; $('undo').disabled = !past.length; changed(); draw() }
+
+function review() {
+  notes = cues.map(() => [])
+  for (const f of lint(cues, data.language, data.limits)) notes[f.i].push(f)
+  const n = notes.filter((x) => x.length).length
+  $('l-only').textContent = T.only(n); $('none').hidden = !$('only').checked || n > 0
+  for (const [i, li] of [...list.children].entries()) if (cues[i]) mark(li, i)
+  count(); show()
+}
+function mark(li, i) {
+  const p = li.querySelector('.notes')
+  p.textContent = notes[i].map((f) => T.notes[f.type](say1(f.value), f.limit)).join(' · '); p.hidden = !notes[i].length; p.classList.toggle('serious', notes[i].some((f) => f.serious))
+  li.hidden = $('only').checked && !notes[i].length && !li.contains(document.activeElement)
+}
+function row(c, i) {
+  const at = shortClock(c.start), text = make('textarea', { value: c.text, rows: 2, spellcheck: true, lang: data.language })
+  text.setAttribute('aria-label', T.text(i + 1))
+  text.onfocus = () => { pick(i); if (video.paused && !(video.currentTime >= c.start && video.currentTime < c.end)) video.currentTime = c.start + 0.01 }
+  text.oninput = () => { if (typing !== i) { remember(); typing = i } c.text = text.value; changed() }
+  text.onblur = () => { typing = null; const t = neat(c.text); if (t !== c.text) { c.text = text.value = t; review() } }
+  const go = make('button', { className: 'at', textContent: at, onclick: () => { pick(i); play(c.start) } })
+  go.setAttribute('aria-label', T.play(at))
+  return make('li', {}, go, text, make('p', { className: 'notes' }))
+}
+function draw(focus) {
+  active = -1; list.replaceChildren(...cues.map(row)); review()
+  if (focus !== undefined) list.children[Math.min(focus, cues.length - 1)]?.querySelector('textarea').focus()
+}
+// The tools appear only on the line being corrected.
+function pick(i) {
+  if (active === i) return
+  list.querySelector('.more')?.remove(); list.querySelector('.now')?.classList.remove('now'); active = i
+  const li = list.children[i], c = cues[i], text = li.querySelector('textarea')
+  li.classList.add('now')
+  const time = (name) => { const input = make('input', { type: 'number', step: 0.1, min: 0, value: c[name] }); input.onchange = () => { if (!Number.isFinite(input.valueAsNumber) || input.valueAsNumber < 0) { input.value = c[name]; return } remember(); c[name] = input.valueAsNumber; li.querySelector('.at').textContent = shortClock(c.start); changed() }; return make('label', {}, T[name], input) }
+  const button = (name, act, off) => { const b = make('button', { textContent: T[name], disabled: off }); b.onpointerdown = (e) => e.preventDefault(); b.onclick = act; return b }
+  li.append(make('div', { className: 'more' }, time('start'), time('end'),
+    button('split', () => {
+      const k = text.selectionStart, a = c.text.slice(0, k).trim(), b = c.text.slice(k).trim()
+      if (!a || !b) return
+      remember(); const middle = Math.round((c.start + (c.end - c.start) * a.length / (a.length + b.length)) * 1000) / 1000
+      cues.splice(i, 1, { ...c, text: a, end: middle - data.limits.gap > c.start ? middle - data.limits.gap : middle }, { ...c, text: b, start: middle }); changed(); draw(i)
+    }),
+    button('merge', () => { remember(); const d = cues[i + 1]; const one = neat(`${c.text} ${d.text}`.replace(/[ \t\n]+/g, ' ')); cues.splice(i, 2, { start: c.start, end: d.end, text: layOut(one, data.limits, data.language)?.text ?? one }); changed(); draw(i) }, i === cues.length - 1),
+    button('drop', () => { remember(); cues.splice(i, 1); changed(); draw(i) }, cues.length === 1)))
+}
+const play = (t) => { video.currentTime = t + 0.01; video.play().catch(() => {}) }
+let current = -1
+function show() {
+  const t = video.currentTime, i = cues.findIndex((c) => t >= c.start && t < c.end)
+  $('shown').firstChild.textContent = i < 0 ? '' : plain(cues[i].text)
+  if (i !== current && i >= 0 && !video.paused && !list.contains(document.activeElement) && !$('find').contains(document.activeElement)) { pick(i); list.children[i].scrollIntoView({ block: 'nearest' }) }
+  current = i
+}
+;(function loop() { if (!video.paused) show(); requestAnimationFrame(loop) })()
+video.onseeked = video.onpause = show
+video.onerror = () => { $('broken').hidden = false }
+if (video.error) video.onerror()
+
+const wanted = () => { const s = $('what').value; if (!s.trim()) return null; const safe = s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+').replace(/['’]/g, "['’]"); return new RegExp($('word').checked ? `(?<![\\p{L}\\p{N}])${safe}(?![\\p{L}\\p{N}])` : safe, $('case').checked ? 'gu' : 'giu') }
+function count() { const r = wanted(), n = r ? cues.reduce((x, c) => x + (c.text.match(r)?.length ?? 0), 0) : 0; $('count').textContent = r ? T.count(n) : ''; $('replace').disabled = !n }
+for (const id of ['what', 'word', 'case']) $(id).oninput = count
+$('replace').onclick = () => { const r = wanted(); remember(); for (const c of cues) c.text = neat(c.text.replace(r, () => $('with').value)); changed(); draw() }
+$('only').onchange = review
+
+async function send(where) {
+  const bad = notes.findIndex((n) => n.some((f) => f.type === 'empty' || f.type === 'times'))
+  if (bad >= 0) { $('only').checked = false; review(); say(T.first, true); list.children[bad].querySelector('textarea').focus(); return false }
+  say(T.saving); const sent = JSON.stringify({ cues })
+  try {
+    const r = await fetch(where, { method: 'POST', headers: { 'content-type': 'application/json' }, body: sent })
+    if (!r.ok) { say(T.lost + await r.text(), true); return false }
+  } catch { say(T.lost + T.gone, true); return false }
+  dirty = sent !== JSON.stringify({ cues }); say(dirty ? T.dirty : T.saved); return true
+}
+$('save').onclick = () => send('save')
+$('finish').onclick = async () => {
+  $('finish').disabled = true
+  if (!await send('finish')) { $('finish').disabled = false; return }
+  over = true; dirty = false; video.pause(); video.removeAttribute('src'); video.load()
+  document.querySelector('header').hidden = document.querySelector('main').hidden = true
+  $('end').hidden = false; $('bye').textContent = T.bye; $('bye2').textContent = T.bye2(data.out); $('bye').focus()
+}
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { e.preventDefault(); if (video.paused) video.play().catch(() => {}); else video.pause() }
+  if (e.key === 'Enter' && e.altKey && cues[active]) { e.preventDefault(); play(cues[active].start) }
+  if (e.key === 's' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send('save') }
+})
+addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault() })
+setInterval(() => { if (!over) fetch('here', { method: 'POST' }).catch(() => say(T.lost + T.gone, true)) }, 60000)
+draw()
+</script>
+</body>
+</html>

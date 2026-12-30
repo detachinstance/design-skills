@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Canvas</title>
+<!-- A place larger than the picture. The camera follows a thread from stop to stop, then leaves and shows what the stops make together.
+     Replace the stops, the words and the final reveal. Keep one thread that carries the eye. -->
+<style>
+  body{margin:0;overflow:hidden;background:#0f5c4a}
+  #film{--ground:#0f5c4a;--ink:#fdf3dc;--hot:#ff7a45;--cool:#8fd9ff;background:var(--ground);color:var(--ink);font:800 200px/1 Futura,"Avenir Next Condensed","Arial Narrow",sans-serif;font-stretch:condensed}
+  #world{width:7200px;height:4050px}
+  #world>*{position:absolute;margin:0}
+  svg{left:0;top:0;overflow:visible}
+  .go{transform-box:fill-box;transform-origin:center} /* on what moves; its place is given by a parent <g> */
+  .say{font-size:190px}
+</style>
+<div id="film"><div id="world">
+  <svg width="7200" height="4050" viewBox="0 0 7200 4050">
+    <path id="thread" d="M900 2900C1500 1300 2500 1100 2900 2100S4300 3300 4700 2100 5700 900 6400 1500" fill="none" stroke="#fdf3dc" stroke-width="34" stroke-linecap="round"/>
+    <g transform="translate(900 2900)"><circle class="go stop" r="250" fill="#ff7a45"/></g>
+    <g transform="translate(3000 2310)"><rect class="go stop" x="-230" y="-230" width="460" height="460" rx="60" fill="#8fd9ff"/></g>
+    <g transform="translate(6400 1500)"><path class="go stop" d="M0-300 90-95 310-70 145 80 190 300 0 190-190 300-145 80-310-70-90-95z" fill="#ffd23f"/></g>
+  </svg>
+  <p class="say" id="one" data-read style="left:1260px;top:2800px">Something<br>starts.</p>
+  <p class="say" id="two" data-read style="left:3350px;top:1700px">It changes<br>on the way.</p>
+  <p id="name" data-read style="left:0;width:7200px;top:260px;text-align:center;font-size:640px">Your name</p>
+</div></div>
+<script src="film.js"></script><script>
+const film = Film({ width: 1920, height: 1080, seconds: 9 })
+film.scene('Start', 0, 2, { look: 1.5, note: 'One shape, close. The thread leaves it.' })
+film.scene('On the way', 2, 5, { look: 4, note: 'The camera follows the thread to the second stop.' })
+film.scene('All of it', 5, 9, { look: 8, note: 'The camera leaves: three stops, one line.' })
+
+const thread = document.querySelector('#thread'), long = thread.getTotalLength(), p = film.part
+const drawn = (t) => .38 * p(t, 1.2, 3) + .62 * p(t, 4.7, 6.4)   // how far the thread has gone, 0 to 1
+thread.setAttribute('pathLength', 1)
+film.each((t) => { thread.style.strokeDasharray = '1 2'; thread.style.strokeDashoffset = 1 - drawn(t); thread.style.opacity = drawn(t) > .002 ? 1 : 0 })
+film.move('.stop', { at: .1, for: .7, ease: 'spring', gap: (i) => [0, 2.6, 6][i], from: { scale: 0, rotate: -60 } })
+film.text('#one', { at: .35, until: 2.4 }); film.text('#two', { at: 2.8, until: 5.2 }); film.text('#name', { at: 6.3, by: 'letter', gap: .04 })
+
+film.look({ x: 560, y: 2200, w: 2000, h: 1125 }, { fill: 1, drift: .01 })
+film.look((t) => { const c = thread.getPointAtLength(long * drawn(t)); return { x: c.x - 700, y: c.y - 700, w: 2200, h: 1238 } }, { at: 1.5, for: 1, fill: 1 })
+film.look({ x: 0, y: 0, w: 7200, h: 4050 }, { at: 4.9, for: 1.5, fill: 1 })
+film.sound('pop', .1); film.sound('whoosh', 1.5, { volume: .5 }); film.sound('pop', 2.7); film.sound('whoosh', 5, { volume: .7 }); film.sound('bell', 6.3, { volume: .8 })
+film.start()
+</script></html>

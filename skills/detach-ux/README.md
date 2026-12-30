@@ -15,6 +15,7 @@ Lorsque des utilisateurs abandonnent une inscription ou se perdent avant de paye
 - « Trop d’utilisateurs abandonnent l’inscription. Où est-ce que ça bloque ? »
 - « Conçois le parcours de réservation d’une salle. »
 - « Que se passe-t-il si le paiement échoue ? »
+- « Comment font les autres sites pour l’annulation ? Regarde avant de concevoir la nôtre. »
 - « Vérifie que les trois problèmes de la dernière fois sont résolus. »
 
 ### Installation
@@ -37,6 +38,8 @@ Votre agent :
 4. distingue ce qu’il a testé de ce qu’il a seulement lu ;
 5. décrit le nouveau parcours, avec les textes exacts et les conditions à remplir avant d’afficher « enregistré » ou « envoyé ».
 
+Il peut aussi étudier la façon dont quatre à six autres produits traitent le même besoin. Il en tire une recommandation adaptée au vôtre, et précise ce qu’il a essayé lui-même.
+
 Si votre site est déjà en ligne, fournissez-lui un compte de test. Il s’arrête avant de valider un paiement, un envoi ou une suppression.
 
 Ce skill ne dessine pas les écrans et n’écrit pas le code. Pour cela, utilisez [Detach-ui](../detach-ui/README.md#français) et [Detach-frontend](../detach-frontend/README.md#français).
@@ -56,6 +59,7 @@ When users drop out of a sign-up or get lost before they pay, your agent goes th
 - "Too many users drop out of our sign-up. Where do they get stuck?"
 - "Design the flow for booking a room."
 - "What happens if the payment fails?"
+- "How do other sites handle cancellations? Take a look before we design ours."
 - "Check that the three problems from last time are fixed."
 
 ### Install
@@ -77,6 +81,8 @@ Your agent:
 3. plans for errors, waiting and going back;
 4. separates what it tested from what it only read;
 5. describes the new flow, with the exact wording and what must be true before the page says "saved" or "sent".
+
+It can also look at how four to six other products handle the same need. You get one recommendation for your product, and it says which ones it tried itself.
 
 If your site is already live, give it a test account. It stops before confirming a payment, sending a message or deleting anything.
 

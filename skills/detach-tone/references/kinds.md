@@ -10,7 +10,7 @@
 - Put the price, the duration, the conditions and the limits where people look for them. Hiding one costs more trust than it saves.
 - If the claim would fit a competitor's page unchanged, it says nothing yet.
 
-For the words inside an interface, such as errors, fields and empty screens, follow the product's own writing guide if it has one.
+For the words inside an interface, such as errors, fields and empty screens, follow the product's own writing guide if it has one, or use `detach-ux-writing`.
 
 ## Article or tutorial
 

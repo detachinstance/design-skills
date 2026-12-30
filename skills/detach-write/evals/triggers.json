@@ -1,0 +1,11 @@
+[
+  {"query": "Pose-moi des questions pour écrire un article sur notre première formation.", "should_trigger": true},
+  {"query": "J’ai dicté mes idées en marchant, voici la transcription. Aide-moi à en faire un article.", "should_trigger": true},
+  {"query": "Je voudrais raconter comment on a raté notre lancement, je ne sais pas par où commencer.", "should_trigger": true},
+  {"query": "Interview me and write a blog post about how I run my studio.", "should_trigger": true},
+  {"query": "Help me find the main idea and an outline in these notes for a tutorial.", "should_trigger": true},
+  {"query": "Corrige les fautes dans cet article terminé.", "should_trigger": false},
+  {"query": "Translate this blog post into English.", "should_trigger": false},
+  {"query": "Écris le texte du bouton de réservation.", "should_trigger": false},
+  {"query": "Summarise this PDF in ten lines.", "should_trigger": false}
+]

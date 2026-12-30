@@ -1,9 +1,9 @@
 ---
 name: detach-ux
-description: "Find the simplest way for people to finish a task in a website or app, before the screens are built or when a journey goes wrong. Use for: designing a new flow, shortening a sign-up or a checkout, finding where people get stuck, mistaken actions, lost work, errors and interruptions, reviewing a prototype, checking that a past problem is solved. Not for colours, layout or code fixes that are already decided. — FR : Trouver le chemin le plus simple pour accomplir une tâche sur un site ou dans une application : nouveau parcours, inscription ou commande à raccourcir, blocages, erreurs de manipulation, travail perdu, relecture d’une maquette."
+description: "Find the simplest way for people to finish a task in a website or app, before the screens are built or when a journey goes wrong. Use for: designing a new flow, shortening a sign-up or a checkout, finding where people get stuck, mistaken actions, lost work, errors and interruptions, reviewing a prototype, studying how other products handle the same task, checking that a past problem is solved. Not for colours, layout or code fixes that are already decided. — FR : Trouver le chemin le plus simple pour accomplir une tâche sur un site ou dans une application : nouveau parcours, inscription ou commande à raccourcir, blocages, erreurs de manipulation, travail perdu, relecture d’une maquette, étude de ce que font d’autres produits."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Detach-ux
@@ -19,6 +19,7 @@ This skill decides what happens and in which order. It does not draw the screens
 | A new feature or a simpler journey | [The last scene](#1-write-the-last-scene), then [today's path](#2-look-at-todays-path) | One recommended journey, ready to build |
 | "What's wrong with this?" | [Walk through it](references/walkthrough.md) from the real entrance | Up to three problems with evidence, nothing changed |
 | "Is it fixed?" | [Walk through it](references/walkthrough.md) with the same start, data and actions | A verdict for each earlier problem |
+| "How do others do it?" | [See how others do it](references/study-others.md) | One answer for this product, with its sources |
 | Screens that work | Settle the journey first, with one of the rows above | A [hand-over](references/hand-over.md) to whoever builds |
 | One small decision | The part of this page it touches | The answer and its effect on the next step |
 
@@ -39,7 +40,7 @@ Separate what the product can do today from what your idea needs. Name each miss
 ### 2. Look at today's path
 
 - **The product exists**: follow the path yourself from the real entrance before you change it. Note where you hesitate, what you expected, and what it cost. [Walk through a journey](references/walkthrough.md) explains how.
-- **The feature is new**: look at how people manage today, with a message, a spreadsheet or a phone call, and at the habits the neighbouring screens have already given them.
+- **The feature is new**: look at how people manage today, with a message, a spreadsheet or a phone call, and at the habits the neighbouring screens have already given them. If the user wants examples, or if people do this elsewhere every day, [see how others do it](references/study-others.md).
 - **Something is missing**: write the assumption that would change your answer if it were wrong, and continue.
 
 ### 3. List the decisions

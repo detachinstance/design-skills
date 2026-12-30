@@ -15,6 +15,7 @@ Votre agent cherche un concept adapté à votre sujet, puis choisit les couleurs
 - « Conçois la page d’accueil de notre atelier. »
 - « Cette page est fade, donne-lui du caractère. »
 - « Montre-moi trois pistes côte à côte. »
+- « Fenêtre ou panneau latéral ? Fais-moi essayer les deux. »
 - « Simplifie la page des réglages en gardant tous les boutons. »
 - « Cette page est illisible sur téléphone. »
 - « Que penses-tu de cet écran ? Ne modifie rien. »
@@ -41,6 +42,8 @@ Votre agent :
 
 Si vous souhaitez comparer, il réunit plusieurs pistes sur une même page et vous laisse choisir.
 
+Quand vous hésitez sur un menu ou un formulaire, il en construit plusieurs versions dans votre application. Vous passez de l’une à l’autre avec les touches 1, 2 et 3. Une fois votre choix fait, il intègre la version retenue et supprime les autres.
+
 Lorsque des images payantes sont nécessaires, il vous indique leur nombre, ainsi que leur prix s’il le connaît, et attend votre accord.
 
 ### Prérequis
@@ -64,6 +67,7 @@ Your agent finds a concept that fits your subject, then chooses the colours, fon
 - "Design the home page for our workshop."
 - "This page is bland. Give it some character."
 - "Show me three directions side by side."
+- "Window or side panel? Let me try both."
 - "Simplify the settings page, but keep every button."
 - "This page is unreadable on a phone."
 - "What do you think of this screen? Don't change anything."
@@ -89,6 +93,8 @@ Your agent:
 5. for a new page, gets a second opinion from an agent that wasn't involved.
 
 If you'd like to compare, it puts several directions on one page and lets you choose.
+
+Can't decide how a menu or a form should work? It builds several versions inside your app, and you switch between them with the 1, 2 and 3 keys. Once you've picked one, it builds that version in for real and removes the rest.
 
 If it needs paid images, it tells you how many, and the price if it knows it, then asks before going ahead.
 

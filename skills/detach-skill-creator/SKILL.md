@@ -3,7 +3,7 @@ name: detach-skill-creator
 description: "Create, review, repair, publish or sell a skill for coding agents, and find out whether it really helps. Use when someone wants to turn a repeated task into a skill, asks why a skill does not trigger or gives poor results, wants an existing skill reviewed, or prepares one for sharing or sale. Not for doing the task the skill is about, or for a one-off prompt. — FR : Créer, relire, réparer, publier ou vendre un skill pour agent de code, et vérifier qu’il aide vraiment : tâche répétée à transformer en skill, skill qui ne se déclenche pas, préparation au partage. Pas pour faire la tâche elle-même."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Detach-skill-creator

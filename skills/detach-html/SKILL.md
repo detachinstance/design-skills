@@ -3,7 +3,7 @@ name: detach-html
 description: "Present a subject in a single HTML file that opens anywhere and is easy to send: a product or feature introduction, a demonstration, a project report, a comparison, a guide, a proposal. The page scrolls, reads well on phones and prints cleanly. Use when someone asks for a page to share, a one-page document or an HTML summary. Not for a full website, an app with live data or forms, technical reference documentation, or slides. — FR : Présenter un sujet dans une seule page HTML, facile à envoyer : présentation de produit, démonstration, bilan de projet, comparaison, guide, proposition."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Detach-html

@@ -1,6 +1,6 @@
 # Loading a page
 
-> Read when a page is slow to appear, jumps, or responds badly at first.
+> Read when a page is slow to appear or responds badly at first.
 
 ## Measure the right wait
 
@@ -23,9 +23,7 @@ Measure before and after under the same conditions: production build, slowed net
 
 ## What makes the page jump
 
-- Give images, videos and frames a `width` and `height`, or an `aspect-ratio`.
-- Reserve space for a banner or block that arrives later, or lay it over the page.
-- Limit fonts and weights. Choose a fallback font of similar width.
+Anything that arrives without its place reserved: an image, a banner, a font. [A page that jumps](jumps.md) explains how to measure it and find the cause.
 
 ## Scripts
 

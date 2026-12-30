@@ -80,7 +80,29 @@ new ResizeObserver(() => { if (follow_) box.scrollTop = box.scrollHeight }).obse
 
 **What comes in a frame.** Code: at the opening fence, the frame arrives at once at its place (6 px, .985, 400 ms) and lines enter it; no hesitation between paragraph and frame while the fence is incomplete. "Copy" and "Copied" share one cell, so the bar does not move. A tool: one line per call, with its name, its state and a chevron; what it received and answered stays in a closed fold ([Something opens](open.md)).
 
+**A long task.** One list, in the order things happen. A step has four states: to come, running, done, failed. Only the running one is alive. When it ends, its mark is replaced in the same cell (180 ms) and the next one starts to breathe 80 ms later. A finished group folds into one line, "6 files read", unless the reader opened it: what a hand opened, only a hand closes. A failed step stays open with its reason. Show a duration that is measured; never a percentage nobody calculated.
+
 **Sources.** After the last word: at most 300 ms for all of them, 45 ms apart, 4 px. The number in the text opens a small card at its own place, in 200 ms, from .96 ([menu](open.md)). Not from the centre of the page.
+
+### What waits for a person
+
+The model asks before it sends, pays, deletes or publishes. That moment must be calm, because the answer matters more than the movement.
+
+```html
+<section class="ask" data-state="waiting" aria-labelledby="ask-7">
+  <h3 id="ask-7">Send this e-mail to 214 members?</h3>
+  <details><summary>Read the e-mail</summary>…</details>
+  <p class="end"><button>Send to 214 members</button> <button>Don’t send</button></p>
+</section>
+```
+
+- **It arrives** where the conversation is, once: 8 px and a fade, in 200 ms. Everything else that moves stops, and the running step says "Waiting for you". It does not shake, blink or cover the page. Leave the focus where the person is typing, and announce the request in the status line.
+- **The buttons do not move** under the finger. If the request changes while someone reads it, show a new request; never swap the text of a button already on screen.
+- **No countdown** that accepts by itself, and no pre-pressed "yes". If the request expires, it closes as refused and says so.
+- **The answer stays.** The two buttons give way, in the same height, to "Sent at 14:05" or "Not sent" (180 ms), then the section folds to one line that can be reopened. Only show "Sent" when the server has confirmed it; until then, "Sending…".
+- **Several requests** make a list, not a pile of windows. The one answered folds and the others move up in 220 ms. The next one never lands under a pointer about to click: wait for the movement to end before accepting a click on it.
+
+### Around the text
 
 **Something listens or speaks.** A shape that follows the level of the sound says "I hear you", never "I am 60 % done". Without sound it rests; no invented trembling.
 
@@ -88,4 +110,4 @@ new ResizeObserver(() => { if (follow_) box.scrollTop = box.scrollHeight }).obse
 
 ## Check
 
-`film.mjs page.html --click ".send" --timeline 3000@".answer"`: in every image, the text already there is at the same place. Then stop in the middle, twice, and compare the text one second later.
+`film.mjs page.html --click ".send" --timeline 3000@".answer"`: in every image, the text already there is at the same place. Then stop in the middle, twice, and compare the text one second later. For a request, press its button twice quickly: the action must happen once.

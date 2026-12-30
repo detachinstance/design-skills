@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detach-design-system"
+  short_description: "Score a design system and repair it"
+  default_prompt: "Use $detach-design-system to score our design system out of 100 and tell me what to repair first."

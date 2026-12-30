@@ -12,7 +12,7 @@ Ask two questions: how much does a mistake cost, and can it be undone?
 | **Large effect** | Do it, with a visible Undo | Show who, what and how much, then a button that names the action |
 
 - A confirmation that appears every time stops being read. Keep it for the last box.
-- "Are you sure?" does not help. "Delete 14 photos? They can't be recovered" does.
+- "Are you sure?" does not help. "Delete 14 photos? They can't be recovered" does. For the final wording, use `detach-ux-writing` if it is installed.
 - For the rare action that destroys a lot, require something that cannot be done by reflex, such as typing the name.
 - When an action concerns several items, say how many, including those not visible.
 - Say when it takes effect: now, tonight, or once someone has approved it.

@@ -1,5 +1,6 @@
 // Tries the scripts on small pages with known faults. Usage: node test.mjs [--playwright <folder>]
 import { spawnSync } from 'node:child_process'
+import { createServer } from 'node:http'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -100,6 +101,20 @@ try {
     await p.getByRole('button', { name: 'Choisir' }).click()
     const said = await p.locator('#said').textContent()
     check('compare: page works', !errors.length && text.startsWith('A. The drawer|B. ') && one.length === 1 && one[0].startsWith('B.') && /Round 1\s: je choisis la direction B/.test(said), [errors, text, one, said])
+
+    // The switcher needs a server: browsers refuse modules opened as files
+    const server = createServer((q, a) => { const js = q.url.startsWith('/switcher.js'); a.setHeader('content-type', js ? 'text/javascript' : 'text/html'); a.end(js ? readFileSync(join(here, '../assets/switcher.js')) : page('<section data-version="Panel"><h1>One</h1></section><section data-version="Menu"><h1>Two</h1><input></section><script type="module">import { switcher } from "./switcher.js"; window.seen = []; window.stop = switcher({ onChange: (v) => seen.push(v.name + v.turn) })</script>', '', 'fr')) })
+    await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
+    try {
+      const p3 = await browser.newPage({ viewport: { width: 360, height: 700 } }), at = `http://127.0.0.1:${server.address().port}/`, shown = () => p3.locator('h1:visible').allTextContents().then((x) => x.join())
+      await p3.goto(at + '?version=2'); const first = await shown()
+      await p3.keyboard.press('1'); const second = [await shown(), new URL(p3.url()).search].join()
+      await p3.keyboard.press('r'); await p3.getByRole('button', { name: '2. Menu' }).click(); await p3.locator('input').fill(''); await p3.locator('input').press('1')
+      const typing = await shown(), seen = await p3.evaluate(() => window.seen.join()), wide = await p3.evaluate(() => document.documentElement.scrollWidth)
+      await p3.locator('h1:visible').click(); await p3.keyboard.press('h'); const folded = await p3.getByRole('button').allTextContents()
+      const left = await p3.evaluate(() => { stop(); return document.body.lastElementChild.tagName })
+      check('switcher: address, keys, replay, typing, fold, removal', first === 'Two' && second === 'One,?version=1' && typing === 'Two' && seen === 'Menu0,Panel0,Panel1,Menu0' && wide <= 360 && folded.join() === 'Versions' && left !== 'DIV', [first, second, typing, seen, wide, folded, left])
+    } finally { server.close() }
 
     // Images
     const p2 = await browser.newPage({ viewport: { width: 800, height: 400 } })

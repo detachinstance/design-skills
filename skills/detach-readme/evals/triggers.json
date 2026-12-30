@@ -1,0 +1,11 @@
+[
+  {"query": "Notre page GitHub est confuse, remets le README au clair.", "should_trigger": true},
+  {"query": "Fais une image de titre pour le README, sans toucher au texte.", "should_trigger": true},
+  {"query": "Relis ce README et dis-moi ce qui manque, sans rien modifier.", "should_trigger": true},
+  {"query": "Rewrite the README so people understand what the tool does.", "should_trigger": true},
+  {"query": "Make a short GIF of the command for our GitHub page.", "should_trigger": true},
+  {"query": "Refais la page d’accueil de notre site.", "should_trigger": false},
+  {"query": "Document every endpoint of this API.", "should_trigger": false},
+  {"query": "Open a pull request with these changes.", "should_trigger": false},
+  {"query": "Dessine huit icônes pour l’application.", "should_trigger": false}
+]

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detach-3d"
+  short_description: "Make 3D pictures and short films with Blender"
+  default_prompt: "Use $detach-3d to make a short film of an object in clay, and show me a contact sheet first."

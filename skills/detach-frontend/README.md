@@ -16,6 +16,8 @@ Page qui déborde, formulaire en panne, accueil trop lent : décrivez le probl�
 - « La page déborde sur mon téléphone. »
 - « Ajoute une confirmation avant la suppression. »
 - « La page d’accueil met trop de temps à s’afficher. »
+- « Le bouton se décale juste au moment où je clique. »
+- « Essaie cet écran avec des noms très longs, des photos manquantes et une liste vide. »
 - « Relis ce code et dis-moi ce qui risque de poser problème, sans rien modifier. »
 
 ### Installation
@@ -38,6 +40,8 @@ Votre agent :
 4. vous signale ce qu’il n’a pas pu vérifier.
 
 Les règles d’écriture du français sont prises en compte : prix, dates, pluriels, accents et espaces.
+
+Avant une mise en ligne, il peut aussi remplir un écran avec des données difficiles, mais réalistes : nom interminable, montant négatif, image absente, prénom arabe ou chinois. Vous passez des données normales aux données difficiles pendant le développement, jamais sur le site en ligne.
 
 Pour créer une identité visuelle ou configurer un serveur, tournez-vous vers un autre outil.
 
@@ -68,7 +72,15 @@ Trois options permettent d’aller plus loin :
 | `--large-text` | Teste la page avec des caractères deux fois plus grands |
 | `--screenshots images` | Enregistre une capture de chaque écran dans le dossier `images` |
 
-Le script ne modifie aucun fichier et n’envoie aucun formulaire. Certains défauts peuvent lui échapper : jetez toujours un œil à la page.
+Un second script, `jumps.mjs`, mesure ce qui bouge tout seul sur une page. Il l’ouvre avec une connexion lente, sur téléphone et sur ordinateur, puis indique les éléments déplacés et de combien de pixels :
+
+```sh
+node .claude/skills/detach-frontend/scripts/jumps.mjs https://exemple.fr --images avant
+```
+
+Le dossier `avant` reçoit des images de la page avant et après chaque grand décalage. Pour tester aussi un clic, ajoutez par exemple `--do "click #menu"`. La mesure se fait dans Chrome : Safari et Firefox ne fournissent pas cette information.
+
+Les scripts ne modifient aucun fichier et n’envoient aucun formulaire. Certains défauts peuvent leur échapper : jetez toujours un œil à la page.
 
 ### Licence
 
@@ -86,6 +98,8 @@ Tell your agent what's wrong: a page that overflows, a broken form, a slow home 
 - "The page overflows on my phone."
 - "Ask for confirmation before deleting."
 - "The home page takes too long to load."
+- "The button moves just as I'm about to press it."
+- "Try this screen with very long names, missing photos and an empty list."
 - "Review this code and tell me what could break. Don't change anything."
 
 ### Install
@@ -108,6 +122,8 @@ Your agent:
 4. tells you what it couldn't check.
 
 It also knows how French is written: prices, dates, plurals, accents and spacing.
+
+Before a release, it can also fill a screen with awkward but realistic data: an endless name, a negative amount, a missing image, a name in Arabic or Chinese. You switch between normal and difficult data during development, never on the live site.
 
 To create a visual identity or set up a server, use a different tool.
 
@@ -138,7 +154,15 @@ Three options go further:
 | `--large-text` | Tests the page with text twice the size |
 | `--screenshots images` | Saves a screenshot of each screen in the `images` folder |
 
-The script never changes your files or submits a form. It can miss things, so always look at the page too.
+A second script, `jumps.mjs`, measures what moves by itself on a page. It opens the page on a slow connection, on mobile and desktop, then tells you which elements moved and by how many pixels:
+
+```sh
+node .claude/skills/detach-frontend/scripts/jumps.mjs https://example.com --images before
+```
+
+The `before` folder gets pictures of the page before and after each of the biggest jumps. To test a click as well, add something like `--do "click #menu"`. It measures in Chrome, because Safari and Firefox don't report this information.
+
+The scripts never change your files or submit a form. They can miss things, so always look at the page too.
 
 ### Licence
 

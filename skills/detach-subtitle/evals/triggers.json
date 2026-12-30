@@ -1,0 +1,12 @@
+[
+  {"query": "Sous-titre cette vidéo de formation", "should_trigger": true},
+  {"query": "add captions to my reel, burned in pls", "should_trigger": true},
+  {"query": "Transcris l’épisode 4 du podcast, sans l’envoyer en ligne", "should_trigger": true},
+  {"query": "The names are all wrong in this .srt, can you fix them?", "should_trigger": true},
+  {"query": "Il me faut les sous-titres en anglais avec les mêmes timings", "should_trigger": true},
+  {"query": "convert lesson.srt to vtt", "should_trigger": true},
+  {"query": "Coupe les silences de cette vidéo", "should_trigger": false},
+  {"query": "Write the subtitle under the title of my landing page", "should_trigger": false},
+  {"query": "Résume cette réunion en dix lignes", "should_trigger": false},
+  {"query": "Écris le texte de la voix off", "should_trigger": false}
+]

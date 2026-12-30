@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Koi</title>
+<style>body{margin:0;overflow:hidden;background:#1c3154}#world{width:1080px;height:1920px}canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}</style>
+<div id="film"><div id="world"><canvas id="c" width="2160" height="3840"></canvas></div></div>
+<script src="film.js"></script><script>
+const film = Film({ width: 1080, height: 1920, seconds: 8.5 }), p = film.part
+film.scene('A thread', 0, 1.6, { look: .9, note: 'Very close. A needle lays the first stitches of something.' })
+film.scene('A koi', 1.6, 4.3, { look: 4, note: 'The camera steps back: the stitches are a fish.' })
+film.scene('It breathes', 4.3, 5.4, { look: 5.1, note: 'The needle is put down. A fin moves.' })
+film.scene('It leaves', 5.4, 7.2, { look: 6.2, note: 'The fish lifts off the cloth and swims away.' })
+film.scene('The thread', 7.2, 8.5, { look: 8.3, note: 'The thread goes tight and takes the needle with it. Holes are left.' })
+
+// ---- one place for all times and all paths
+const T = { sewn: 4.2, wake: 4.75, go: 5.35, taut: 6.85 }, L = 930, TAU = Math.PI * 2
+const rnd = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) }
+const mix = (a, b, k) => a + (b - a) * k, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+const sm = (x) => { x = cl(x); return x * x * (3 - 2 * x) }
+const route = (s) => [545 + 95 * Math.sin(s / 235 - .7) - 60 * Math.sin(s / 610), 1440 - s * .985]
+const gone = (t) => { const x = Math.max(0, t - T.go); return -26 * Math.sin(Math.PI * cl((t - T.wake) / (T.go - T.wake + .12))) + 330 * x * x + 260 * x * sm(x) }
+const lift = (t) => sm((t - T.go + .15) / .5)
+function place(u, v, t) { // u along the fish, 0 head to 1 tail; v across, in pixels
+  const s = gone(t) + L * (1 - u), [x, y] = route(s), [a, b] = route(s + 2), d = Math.hypot(a - x, b - y), nx = -(b - y) / d, ny = (a - x) / d
+  const live = sm((t - T.wake) / .7), wave = live * 34 * Math.max(0, u - .12) ** 1.4 * Math.sin(u * 5.2 - t * 8.4)
+  return [x + nx * (v + wave), y + ny * (v + wave)]
+}
+const girth = (u) => u < 0 || u > .9 ? 0 : 158 * Math.sin(Math.PI * cl(u / .97) ** .56) ** .72 + 3
+
+// ---- colours
+const CREAM = ['#fbf1dc', '#f1e2c4', '#fff9ea'], RED = ['#f2552c', '#e2431f', '#ff6d3a'], INK = ['#14182b', '#1d2338', '#0f1322'], FIN = ['#f7dfae', '#efcf92', '#ffe9c0']
+const SPOTS = [[.075, 6, .075, 74], [.3, -45, .1, 98], [.36, 62, .075, 78], [.6, 30, .095, 84], [.79, -8, .05, 56]], DARK = [[.235, 84, .03, 34], [.475, -70, .035, 36], [.51, 12, .02, 26], [.69, -44, .025, 26]]
+const inside = (list, u, v, e) => list.some(([a, b, c, d]) => ((u - a) / c) ** 2 + ((v - b) / d) ** 2 < 1 + e)
+
+// ---- the stitches: two ends each, in the fish's own coordinates
+const sew = []
+const add = (a, b, colour, order, wide = 10, part = null) => sew.push({ a, b, colour, order, wide, part, n: sew.length })
+for (let i = 0; i < 9; i++) for (const side of [-1, 1]) for (let j = 0; j < 4; j++) { // side fins, under the body
+  const spread = i / 8, len = 58 + 14 * Math.sin(spread * 3), r = j * 50
+  const at = (q) => { const g = 1.02 + spread * 1.0 + q * .0007; return [.285 + spread * .055 + Math.sin(g) * q / L * .85, side * (112 + Math.cos(g - .5) * q * .9)] }
+  add(at(r), at(r + len), FIN[(i + j) % 3], .3 + j * .012 + spread * .03, 9, { side, r: r / 200 })
+}
+for (let i = 0; i < 17; i++) for (let j = 0; j < 5; j++) { // tail
+  const k = i / 8 - 1, q = j * 47, at = (q) => [.86 + q / L * (.72 + .34 * Math.abs(k)), k * (16 + q * .74)]
+  add(at(q), at(q + 55), FIN[(i * 2 + j) % 3], .9 + j * .02 + Math.abs(k) * .01, 9)
+}
+const reach = (v, from, step) => { let u = from; while (girth(u) < v && u > -.01 && u < .92) u += step; return u } // where a lane meets the outline
+for (let l = -19; l <= 19; l++) { // body: every lane starts and ends on the outline, joins are scattered
+  const v = l * 8.6, a = reach(Math.abs(v), 0, .001), b = reach(Math.abs(v), .899, -.001); let u = a, k = 0
+  while (u < b - .01) { const u2 = Math.min(b, u + (k ? .05 + rnd(l * 31 + k * 7) * .012 : .022 + rnd(l * 3) * .034)), m = (u + u2) / 2, e = (rnd(k * 3 + l * 57) - .5) * .5
+    const c = inside(DARK, m, v, e) ? INK : inside(SPOTS, m, v, e) ? RED : CREAM
+    add([u, v], [u2, v], c[Math.floor(rnd(k * 17 + l * 5) * 3)], u + rnd(k + l * 9) * .02, 10.5); u = u2 - .004; k++ }
+}
+for (const side of [-1, 1]) for (let u = 0, d; u < .9; u += d) d = .004 + .024 * sm(u * 7), add([u - .002, side * (girth(u) + 1)], [u + d * 1.15, side * (girth(u + d * 1.15) + 2)], '#e3c793', u + .03, 7) // outline
+for (const side of [-1, 1]) { // eyes, whiskers
+  for (let i = -2; i <= 2; i++) add([.092 + Math.abs(i) * .003, side * (82 + i * 6)], [.118 - Math.abs(i) * .003, side * (84 + i * 6)], INK[1], .13, 9)
+  add([.098, side * 80], [.103, side * 82], '#ffffff', .15, 6)
+  for (let i = 0; i < 4; i++) { const w = (i) => [.012 - .034 * Math.sin(i * .62), side * (44 + i * 17)]; add(w(i), w(i + 1), FIN[2], .08 + i * .01, 6.5 - i * .7) }
+}
+for (let i = 0; i < 13; i++) add([.2 + i * .045, Math.sin(i) * 2], [.232 + i * .045, Math.sin(i + 1) * 2], '#d9a441', .3 + i * .045, 8) // gold line of the back
+const born = (s) => -.55 + (T.sewn + .4) * cl(s.order / 1.0) ** 1.12
+const front = (t) => cl((t + .55) / (T.sewn + .4)) ** (1 / 1.12)
+
+// ---- water: running stitches in rings
+const water = []
+for (let k = 0; k < 13; k++) { const r = 330 + k * 92, n = Math.round(r * TAU / 62); for (let i = 0; i < n; i++) water.push([i / n * TAU + k * .7, r, .56 / n * TAU, k]) }
+
+// ---- drawing
+const g = document.getElementById('c').getContext('2d'), cloth = document.createElement('canvas'); cloth.width = 1500; cloth.height = 2400
+{ const c = cloth.getContext('2d'); c.fillStyle = '#1b3157'; c.fillRect(0, 0, 1500, 2400); let n = 0 // weave: over, under, over
+  const row = Array.from({ length: 600 }, (_, i) => rnd(i * 3.3)), col = Array.from({ length: 380 }, (_, i) => rnd(i * 5.1 + 9))
+  for (let y = 0; y < 600; y++) for (let x = 0; x < 375; x++) { const over = (x + y) & 1, l = (over ? row[y] : col[x]) * .55 + rnd(++n) * .45
+    c.fillStyle = `hsl(${216 + l * 8} ${50 - l * 8}% ${16 + l * 13 + (over ? 3 : 0)}%)`; over ? c.fillRect(x * 4 - .6, y * 4 + .4, 5.2, 3) : c.fillRect(x * 4 + .4, y * 4 - .6, 3, 5.2) } }
+const line = (x, y, a, b) => { g.beginPath(); g.moveTo(x, y); g.lineTo(a, b); g.stroke() }
+const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = (v) => Math.round(cl(k < 0 ? v * (1 + k) : v + (255 - v) * k, 0, 255)); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})` }
+function thread(x, y, a, b, colour, w) { // the one mark: a short twisted thread, lit from the top left
+  const d = Math.hypot(a - x, b - y); if (d < 1) return; const ux = (a - x) / d, uy = (b - y) / d, side = (-uy * -.6 + ux * -.8) > 0 ? 1 : -1
+  g.lineCap = 'round'; g.strokeStyle = shade(colour, -.42); g.lineWidth = w; line(x, y, a, b)
+  g.strokeStyle = colour; g.lineWidth = w * .74; line(x - uy * side * w * .1, y + ux * side * w * .1, a - uy * side * w * .1, b + ux * side * w * .1)
+  g.strokeStyle = shade(colour, -.24); g.lineWidth = w * .13; for (let q = w * .5; q < d - w * .2; q += w * .72) line(x + ux * q - uy * w * .3, y + uy * q + ux * w * .3, x + ux * (q + w * .42) + uy * w * .3, y + uy * (q + w * .42) - ux * w * .3)
+  g.strokeStyle = shade(colour, .55); g.globalAlpha = .7; g.lineWidth = w * .15; line(x + ux * d * .18 - uy * side * w * .24, y + uy * d * .18 + ux * side * w * .24, x + ux * d * .8 - uy * side * w * .24, y + uy * d * .8 + ux * side * w * .24); g.globalAlpha = 1
+}
+const ends = (s, t) => { // side fins beat a little after the body
+  let { a, b } = s; if (s.part) { const beat = sm((t - T.wake + .35) / .3), f = (q, r) => { const k = beat * Math.sin(t * 7.2 - r * 1.1) * (.35 + r) ; return [q[0] + k * .022, q[1] * (1 - k * .1)] }; a = f(a, s.part.r); b = f(b, s.part.r + .25) }
+  return [...place(a[0], a[1], t), ...place(b[0], b[1], t)]
+}
+const rest = sew.map((s) => ends(s, 0))
+function needle(x, y, angle, up) {
+  const shape = (c) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(60, -5, 150, -8, 214, -7.5); g.quadraticCurveTo(236, -6, 238, 0); g.quadraticCurveTo(236, 6, 214, 7.5); g.bezierCurveTo(150, 8, 60, 5, 0, 0); g.fill() }
+  g.save(); g.translate(x + 7 + up * 16, y + 9 + up * 24); g.rotate(angle); g.globalAlpha = .42 - up * .12; shape('#050a18'); g.restore()
+  g.save(); g.translate(x, y); g.rotate(angle); const m = g.createLinearGradient(0, -8, 0, 8); m.addColorStop(0, '#fff'); m.addColorStop(.35, '#dfe5ee'); m.addColorStop(.6, '#7e8aa0'); m.addColorStop(1, '#c9d1de'); shape(m)
+  g.fillStyle = '#26324d'; g.beginPath(); g.ellipse(212, 0, 15, 2.8, 0, 0, TAU); g.fill(); g.restore()
+  return [x + Math.cos(angle) * 212, y + Math.sin(angle) * 212]
+}
+const curve = (pts, w, colour) => { g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(...pts[0]); g.bezierCurveTo(...pts[1], ...pts[2], ...pts[3]); g.strokeStyle = shade(colour, -.42); g.lineWidth = w; g.stroke(); g.strokeStyle = colour; g.lineWidth = w * .66; g.stroke(); g.strokeStyle = shade(colour, .5); g.lineWidth = w * .16; g.stroke() }
+
+film.each((t) => {
+  const f = front(t), away = sm(p(t, .5, 3.9)), z = mix(2.35, 1, away) * (1 + .012 * (t - 4)), head = place(.07, 0, 0)
+  const cx = mix(head[0] + 10, 540, away), cy = mix(head[1] + 70, 960, away) - 70 * sm((t - T.go) / 1.4) + 70 * sm((t - 7) / 1.6)
+  g.setTransform(2 * z, 0, 0, 2 * z, 1080 - cx * 2 * z, 1920 - cy * 2 * z); g.drawImage(cloth, -210, -240)
+  // water
+  const ring = (t - T.go - .1) * 900
+  for (const [a, r, w, k] of water) { const hit = Math.exp(-(((r - ring) / 130) ** 2)) * sm((t - T.go) / .3), R = r + hit * 34 + Math.sin(t * 1.3 - k * .8) * 4, x = 530 + Math.cos(a) * R * .8, y = 985 + Math.sin(a) * R
+    if (x < -60 || x > 1140 || y < -60 || y > 1990) continue
+    const x2 = 530 + Math.cos(a + w) * R * .8, y2 = 985 + Math.sin(a + w) * R; g.strokeStyle = 'rgba(5,10,26,.4)'; g.lineCap = 'round'; g.lineWidth = 7; line(x + 3, y + 4, x2 + 3, y2 + 4); thread(x, y, x2, y2, hit > .3 ? '#cfe6ee' : '#8fb0c9', 6.5) }
+  const print = sm((t - T.go) / .8); if (print) { g.globalAlpha = .5 * print; g.strokeStyle = '#0c1a3a'; g.lineCap = 'round'; g.lineWidth = 15; g.beginPath(); for (const [x, y, a, b] of rest) { g.moveTo(x, y); g.lineTo(a, b) } g.stroke(); g.globalAlpha = 1 }
+  // holes: what is left when the stitches go
+  const up = lift(t)
+  sew.forEach((s, i) => { if (born(s) > t) return; for (const o of [0, 2]) { const x = rest[i][o], y = rest[i][o + 1]; g.fillStyle = 'rgba(178,205,235,.6)'; g.beginPath(); g.arc(x + 1.2, y + 1.6, 3.6, 0, TAU); g.fill(); g.fillStyle = '#070d1f'; g.beginPath(); g.arc(x, y, 3, 0, TAU); g.fill() } })
+  // shadow, then the fish
+  const live = sew.filter((s) => born(s) <= t).map((s) => { const e = t < T.wake - .4 ? rest[s.n] : ends(s, t), k = sm((t - born(s)) / .13); return [s, e[0], e[1], mix(e[0], e[2], k), mix(e[1], e[3], k)] })
+  g.strokeStyle = `rgba(4,8,22,${.5 - .12 * up})`; g.lineCap = 'round'; g.beginPath(); for (const [, x, y, a, b] of live) { const o = 3 + 26 * up; g.moveTo(x + o, y + o * 1.35); g.lineTo(a + o, b + o * 1.35) } g.lineWidth = 11 + 5 * up; g.stroke()
+  for (const [s, x, y, a, b] of live) thread(x, y, a, b, s.colour, s.wide)
+  // needle and its thread
+  const tail = place(1.02, 26, t), still = [742, 1530], a0 = -.62
+  if (t < T.sewn + .5) {
+    const beat = t * 5.2, u = cl(f, 0, .98), v = Math.sin(beat) * Math.max(24, girth(u) * .8), tip = place(u, v, 0), dive = Math.max(0, Math.sin(beat * 2 + .6)), down = sm((t - T.sewn + .1) / .55)
+    const ang = mix(.5 + .3 * Math.sin(beat + .8), a0, down), x = mix(tip[0] + 6 + dive * 34, still[0], down), y = mix(tip[1] + 6 + dive * 26, still[1], down)
+    const last = place(u - .01, v * .6, 0), from = [mix(last[0], tail[0], down), mix(last[1], tail[1], down)], ex = x + Math.cos(ang) * 212, ey = y + Math.sin(ang) * 212
+    curve([from, [from[0] + 40, from[1] + 120 + 60 * down], [ex + 90, ey + 150 - 40 * down], [ex, ey]], 8, '#f2552c'); needle(x, y, ang, dive * (1 - down))
+  } else {
+    const pull = Math.max(0, t - T.taut), eye0 = [still[0] + Math.cos(a0) * 212, still[1] + Math.sin(a0) * 212], tight = sm((t - T.go - .3) / (T.taut - T.go - .3)), turn = sm(pull / .28)
+    const go = 5200 * pull * pull, ang = mix(a0, -Math.PI / 2 + .06, turn), e = [eye0[0] - 150 * turn, eye0[1] - go], x = e[0] - Math.cos(ang) * 212, y = e[1] - Math.sin(ang) * 212, slack = (1 - tight)
+    curve([tail, [tail[0] + 40 * slack, tail[1] + 180 * slack + (e[1] - tail[1]) * .33 * tight], [e[0] + 90 * slack, e[1] + 110 * slack - (e[1] - tail[1]) * .33 * tight], e], 8, '#f2552c'); needle(x, y, ang, turn)
+  }
+  g.setTransform(2, 0, 0, 2, 0, 0); const v = g.createRadialGradient(420, 700, 300, 540, 960, 1250); v.addColorStop(0, 'rgba(255,236,200,.10)'); v.addColorStop(.5, 'rgba(10,18,40,0)'); v.addColorStop(1, 'rgba(6,10,28,.55)'); g.fillStyle = v; g.fillRect(0, 0, 1080, 1920)
+})
+for (let i = 0; i < 20; i++) film.sound('tick', .1 + i * .205, { volume: .18 + .1 * (i % 3) })
+film.sound('tap', 4.55, { volume: .5 }); film.sound('pop', 4.85, { volume: .35 }); film.sound('whoosh', 5.4, { volume: .8 }); film.sound('whoosh', T.taut - .05, { volume: .6 }); film.sound('click', T.taut, { volume: .6 }); film.sound('chime', 7.5, { volume: .45 })
+film.start()
+</script></html>

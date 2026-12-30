@@ -1,0 +1,12 @@
+[
+  {"query": "Qu’est-ce que je mets sur ce bouton ? « Valider » c’est nul", "should_trigger": true},
+  {"query": "Relis les messages d’erreur du formulaire d’inscription", "should_trigger": true},
+  {"query": "our delete dialog just says are you sure, make it better", "should_trigger": true},
+  {"query": "Write the empty state for the invoices screen", "should_trigger": true},
+  {"query": "fr.json est traduit mot à mot, tu peux reprendre les textes ?", "should_trigger": true},
+  {"query": "Find a wording for the cookie banner in French and English", "should_trigger": true},
+  {"query": "Écris l’article de blog sur notre nouvelle version", "should_trigger": false},
+  {"query": "The submit button does nothing on Safari", "should_trigger": false},
+  {"query": "Design the steps of our checkout", "should_trigger": false},
+  {"query": "Rends cet e-mail aux clients moins raide", "should_trigger": false}
+]

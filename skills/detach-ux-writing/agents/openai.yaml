@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detach-ux-writing"
+  short_description: "Write and review the words of an interface"
+  default_prompt: "Use $detach-ux-writing to review the buttons, errors and messages of this screen."

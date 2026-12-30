@@ -1,0 +1,15 @@
+body { margin: 0; font: 17px/1.5 Georgia, serif; color: #2b1d14; background: #fbf6ee; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid #e2d5c3; }
+.brand { margin: 0; font-size: 22px; color: #a63c12; }
+.order { padding: 12px 20px; border-radius: 8px; background: #a63c12; color: #fff; text-decoration: none; }
+.order:hover { background: #8b300d; }
+main { max-width: 720px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 40px; line-height: 1.1; color: #2b1d14; }
+.lead { font-size: 22px; color: #6b5646; }
+.shelf { display: grid; gap: 16px; padding: 0; list-style: none; }
+.loaf { padding: 16px; border: 1px solid #e2d5c3; border-radius: 8px; background: #fff; }
+.loaf h2 { margin: 0; font-size: 22px; color: #2b1d14; }
+.loaf p { margin: 8px 0; color: #6b5646; }
+.price { color: #a53c13; }
+.note { padding: 16px; border-radius: 8px; background: #f3e4cd; color: #6b5646; }
+.end { padding: 24px; border-top: 1px solid #e2d5c3; color: #b9a48f; }

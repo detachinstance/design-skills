@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detach-subtitle"
+  short_description: "Subtitle a video, from sound to final file"
+  default_prompt: "Use $detach-subtitle to subtitle this video in French, then let me check the text."
