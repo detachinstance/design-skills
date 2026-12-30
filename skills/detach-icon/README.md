@@ -8,9 +8,7 @@
 
 Votre agent crée une série d’icônes cohérente à partir de votre logo, de vos dessins ou d’un style de votre choix. Il les dessine en SVG ou les fait générer par votre outil d’images.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-icon.jpg"><img src="../../assets/exemples/detach-icon.webp" alt="Une série d’icônes, du trait à la couleur" width="600"></picture>
-
-Le dessin est encré, puis colorié. Toute la série suit.
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-icon.jpg"><img src="../../assets/exemples/detach-icon.webp" alt="Le dessin est encré, puis colorié. Toute la série suit." width="600"></picture>
 
 ### Exemples de demandes
 
@@ -56,9 +54,7 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 Your agent creates a matching set of icons from your logo, your drawings or a style you choose. It draws them in SVG or generates them with your image tool.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-icon.jpg"><img src="../../assets/exemples/detach-icon.webp" alt="A set of icons, from line to colour" width="600"></picture>
-
-The drawing is inked, then coloured. The rest of the set follows.
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-icon.jpg"><img src="../../assets/exemples/detach-icon.webp" alt="The drawing is inked, then coloured. The rest of the set follows." width="600"></picture>
 
 ### Things to ask
 

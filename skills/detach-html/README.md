@@ -8,9 +8,7 @@
 
 À partir de vos notes, votre agent crée une page web prête à envoyer par e-mail. Elle tient dans un seul fichier et s’ouvre sur ordinateur comme sur téléphone, même hors connexion.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-html.jpg"><img src="../../assets/exemples/detach-html.webp" alt="Des notes brutes, puis la page qui en est tirée" width="600"></picture>
-
-Un pavé de texte devient une page où l’on fait varier le prix soi-même.
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-html.jpg"><img src="../../assets/exemples/detach-html.webp" alt="Un pavé de texte devient une page où l’on fait varier le prix soi-même." width="600"></picture>
 
 ### Exemples de demandes
 
@@ -52,9 +50,7 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 Your agent turns your notes into a web page you can email. It's a single file that opens on a computer or a phone, even offline.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-html-en.jpg"><img src="../../assets/exemples/detach-html-en.webp" alt="Raw notes, then the page made from them" width="600"></picture>
-
-A wall of text becomes a page where you can try the price for yourself.
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-html-en.jpg"><img src="../../assets/exemples/detach-html-en.webp" alt="A wall of text becomes a page where you can try the price for yourself." width="600"></picture>
 
 ### Things to ask
 

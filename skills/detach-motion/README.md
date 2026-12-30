@@ -8,9 +8,7 @@
 
 Votre agent transforme une courte vidéo en animation qui réagit aux gestes de vos visiteurs : défilement, glissement du doigt, mouvement de la souris ou clic. Si vous n’avez pas de vidéo, il vous aide à la filmer ou à la créer.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-motion.jpg"><img src="../../assets/exemples/detach-motion.webp" alt="Un téléphone et une boîte d’allumettes qui s’ouvre" width="600"></picture>
-
-Le doigt fait défiler la page, et la boîte d’allumettes s’ouvre.
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-motion.jpg"><img src="../../assets/exemples/detach-motion.webp" alt="Le doigt fait défiler la page, et la boîte d’allumettes s’ouvre." width="600"></picture>
 
 ### Exemples de demandes
 
@@ -70,9 +68,7 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 Your agent turns a short video into an animation that responds to your visitors as they scroll, drag, move the mouse or click. If you don't have a video, it helps you film or generate one.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-motion-en.jpg"><img src="../../assets/exemples/detach-motion-en.webp" alt="A phone and a matchbox opening" width="600"></picture>
-
-A finger scrolls the page, and the matchbox opens.
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-motion-en.jpg"><img src="../../assets/exemples/detach-motion-en.webp" alt="A finger scrolls the page, and the matchbox opens." width="600"></picture>
 
 ### Things to ask
 

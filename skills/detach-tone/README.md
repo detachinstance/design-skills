@@ -8,9 +8,7 @@
 
 Confiez à votre agent un texte trop raide ou qui sent l’IA. Il le réécrit en français ou en anglais, en conservant vos chiffres, vos noms et vos citations. Il peut aussi rédiger un texte à partir de vos notes.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-tone.jpg"><img src="../../assets/exemples/detach-tone.webp" alt="Une phrase dont certains mots sont barrés" width="600"></picture>
-
-Les mots creux tombent. Il reste une phrase claire.
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-tone.jpg"><img src="../../assets/exemples/detach-tone.webp" alt="Les mots creux tombent. Il reste une phrase claire." width="600"></picture>
 
 ### Exemples de demandes
 
@@ -63,9 +61,7 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 Give your agent copy that feels stiff or sounds like AI. It rewrites it in French or English and keeps your numbers, names and quotes. It can also turn your notes into a finished text.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-tone-en.jpg"><img src="../../assets/exemples/detach-tone-en.webp" alt="A sentence with some of its words crossed out" width="600"></picture>
-
-The empty words fall away. A clear sentence is left.
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-tone-en.jpg"><img src="../../assets/exemples/detach-tone-en.webp" alt="The empty words fall away. A clear sentence is left." width="600"></picture>
 
 ### Things to ask
 
