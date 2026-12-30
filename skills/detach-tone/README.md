@@ -6,7 +6,7 @@
 
 ## Français
 
-Donnez un texte ou des notes à votre agent. Il écrit un texte clair et naturel, en français ou en anglais, sans changer les faits.
+Votre texte est trop raide, ou sent l’IA ? Donnez-le à votre agent avec ce skill. Il le réécrit en français ou en anglais, et garde vos chiffres, vos noms et vos citations.
 
 ### Exemples de demandes
 
@@ -55,7 +55,7 @@ Utilisez ce skill gratuitement dans vos projets, même commerciaux. Écrivez-nou
 
 ## English
 
-Give your agent a text or some notes. It writes clear, natural text in French or English, without changing the facts.
+Is your text stiff, or does it sound like AI? Give it to your agent with this skill. It rewrites it in French or English and keeps your numbers, names and quotes.
 
 ### Example requests
 

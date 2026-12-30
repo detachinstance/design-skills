@@ -6,7 +6,7 @@
 
 ## Français
 
-Aidez votre agent à réparer une interface et à écrire des textes clairs.
+Nous fabriquons des skills pour les agents de code comme Claude Code et Codex. Il y en a deux pour l’instant : l’un répare les pages web, l’autre réécrit les textes.
 
 Un skill est un dossier de consignes que votre agent lit quand il en a besoin. Installez seulement celui qui vous sert. Les consignes sont en anglais, et votre agent vous répond dans votre langue.
 
@@ -23,11 +23,13 @@ npx skills add detachinstance/skills --skill detach-frontend
 
 Décrivez ensuite votre problème à votre agent, comme d’habitude.
 
-Créé par [Detach Instance](https://detach-instance.com). Gratuit pour vos projets, même commerciaux.
+### Licence
+
+Créé par [Detach Instance](https://detach-instance.com). Gratuit pour vos projets, même commerciaux. Écrivez-nous avant de revendre un skill ou d’en publier une version modifiée : tout est dans la [licence Detach Instance](LICENSE).
 
 ## English
 
-Help your agent fix an interface and write clear text.
+We make skills for coding agents such as Claude Code and Codex. There are two so far: one fixes web pages, the other rewrites text.
 
 A skill is a folder of instructions your agent reads when it needs them. Install only the one you need. The instructions are in English, and your agent answers in your language.
 
@@ -44,4 +46,6 @@ npx skills add detachinstance/skills --skill detach-frontend
 
 Then describe your problem to your agent as usual.
 
-Made by [Detach Instance](https://detach-instance.com). Free for your projects, including commercial ones.
+### Licence
+
+Made by [Detach Instance](https://detach-instance.com). Free for your projects, including commercial ones. Write to us before selling a skill or publishing a modified version: it is all in the [Detach Instance licence](LICENSE).
