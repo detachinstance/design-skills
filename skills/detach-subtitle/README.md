@@ -6,7 +6,7 @@
 
 ## Français
 
-Votre agent sous-titre vos vidéos et vos podcasts, en français ou en anglais. La transcription se fait sur votre ordinateur : l’enregistrement n’est envoyé à aucun service de transcription. Seul le texte est lu par votre agent.
+Votre agent sous-titre vos vidéos et vos podcasts, en français ou en anglais. La transcription se fait sur votre ordinateur : l’enregistrement n’est envoyé à aucun service de transcription. Votre agent ne lit que le texte.
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-subtitle.jpg"><img src="../../assets/exemples/detach-subtitle.webp" alt="« La » se retrouvait séparé de « salle ». La coupure est corrigée." width="600"></picture>
 
@@ -44,7 +44,7 @@ La vidéo d’origine reste intacte, et le son de la copie est identique.
 
 Si vous corrigez un nom, votre agent vous propose de l’ajouter à une liste, réutilisable pour les vidéos suivantes. Il n’y ajoute rien sans votre accord.
 
-Relisez toujours les noms, les chiffres et les dates : même une voix claire donne des erreurs. Les bruits importants pour les personnes sourdes ou malentendantes sont à ajouter à la main.
+Relisez toujours les noms, les chiffres et les dates : la transcription peut se tromper, même quand la voix est claire. Les bruits importants pour les personnes sourdes ou malentendantes sont à ajouter à la main.
 
 ### Prérequis
 
@@ -96,7 +96,7 @@ Your original video stays as it is, and the copy has exactly the same sound.
 
 When you fix a name, your agent offers to add it to a list you can reuse for your next videos. It adds nothing without your approval.
 
-Always check names, numbers and dates, because even a clear voice produces errors. Sounds that matter to deaf and hard-of-hearing viewers have to be added by hand.
+Always check names, numbers and dates, because transcription makes mistakes even when the voice is clear. Sounds that matter to deaf and hard-of-hearing viewers have to be added by hand.
 
 ### Requirements
 

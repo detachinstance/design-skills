@@ -6,7 +6,7 @@
 
 ## Français
 
-Votre agent évalue le design system de votre projet et lui donne une note sur 100, expliquée ligne par ligne. Il propose ensuite les réparations par ordre d’intérêt, et réalise celles que vous choisissez.
+Votre agent évalue le design system de votre projet et lui donne une note sur 100, expliquée ligne par ligne. Il classe ensuite les réparations, en commençant par les plus utiles, et réalise celles que vous choisissez.
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-design-system.jpg"><img src="../../assets/exemples/detach-design-system.webp" alt="On change la couleur une fois, puis l’arrondi. Tous les composants suivent." width="600"></picture>
 
@@ -32,12 +32,12 @@ Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au sk
 Votre agent :
 
 1. lit les fichiers du projet sans les modifier ;
-2. relève les valeurs écrites en dur, les textes trop pâles et les oublis du mode sombre ;
+2. relève les valeurs écrites en dur, les textes trop pâles et les couleurs sans version sombre ;
 3. examine la cohérence des composants, leur usage au clavier et la documentation ;
 4. donne la note, puis les réparations à faire en premier ;
 5. corrige ce que vous avez choisi, et mesure de nouveau.
 
-Chaque point perdu renvoie à un fichier et, s’il existe, à la ligne concernée. Ce qui n’a pas pu être examiné est indiqué, sans compter dans la note.
+Pour chaque point perdu, vous savez quel fichier est en cause, avec le numéro de ligne quand c’est possible. Ce qui n’a pas pu être examiné est signalé et ne compte pas dans la note.
 
 La note porte sur les fichiers lus. Elle ne dit ni si le design est réussi, ni si le produit est entièrement accessible.
 
@@ -82,7 +82,7 @@ Your agent:
 4. gives you the score and what to fix first;
 5. fixes what you choose, then measures again.
 
-Every lost point leads to a file, and to a line when the file exists. Anything it couldn't examine is listed and left out of the score.
+Every lost point names a file, with the line number where possible. Anything it couldn't examine is listed and left out of the score.
 
 The score covers the files it read. It won't tell you whether the design is good, or whether the whole product is accessible.
 

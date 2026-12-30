@@ -40,7 +40,7 @@ Votre agent :
 
 Argile, papier, laine, tissu, bois, métal et verre sont prêts à l’emploi. Vous pouvez aussi fournir votre propre modèle, au format `.glb` ou `.blend` : votre fichier n’est jamais modifié.
 
-Pendant les essais, l’outil mesure aussi le cadrage : l’objet principal est-il coupé, trop petit, caché ou posé dans le vide ? Il signale les défauts, mais ne dit pas si l’image est belle.
+Pendant les essais, l’outil mesure aussi le cadrage : l’objet principal est-il coupé, trop petit, caché ou suspendu dans le vide ? Il signale les défauts, mais ne dit pas si l’image est belle.
 
 Les icônes sont livrées en WebP animé, avec une image fixe en PNG pour les visiteurs qui préfèrent limiter les animations. Nous avons vérifié la lecture dans Chrome, pas dans Safari ni dans Firefox.
 
@@ -62,8 +62,8 @@ Your agent makes 3D pictures, short films and animated icons with Blender, and y
 
 ### Things to ask
 
-- "Make a five-second film of a clay cup having a stretch."
-- "Put our bottle on a pink set, vertical format."
+- "Make a five-second film of a clay cup stretching."
+- "Put our bottle on a pink set, in vertical format."
 - "Make a picture of a knitted cake for the cover."
 - "Here's the 3D model of our lamp. Film it in a bedroom at night."
 - "Animate these three icons in 3D for our home page: looping, transparent background."
@@ -98,7 +98,7 @@ A few seconds of film take anywhere from a few minutes to several hours to rende
 
 You'll need [Blender 5](https://www.blender.org), which is free, Node.js 20 and [ffmpeg](https://ffmpeg.org).
 
-The film is silent. To add music, a voice-over or a title, use [Detach-video](../detach-video/README.md#english). The skill doesn't prepare parts for 3D printing or make objects that visitors can turn on a web page. For flat icons, use [Detach-icon](../detach-icon/README.md#english).
+The film is silent. To add music, a voice-over or a title, use [Detach-video](../detach-video/README.md#english). The skill doesn't prepare parts for 3D printing or make objects that visitors can rotate on a web page. For flat icons, use [Detach-icon](../detach-icon/README.md#english).
 
 ### Licence
 

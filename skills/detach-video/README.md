@@ -6,7 +6,7 @@
 
 ## Français
 
-Votre agent réalise une courte vidéo animée, avec du son : annonce, démonstration de produit ou explication. Vous choisissez l’idée, validez le storyboard, puis recevez un fichier MP4 à publier ou à envoyer.
+Votre agent réalise une courte vidéo animée, avec du son : annonce, démonstration de produit ou explication. Vous choisissez le concept, validez le storyboard, puis recevez un fichier MP4 à publier ou à envoyer.
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-video.jpg"><img src="../../assets/exemples/detach-video.webp" alt="Une carpe brodée point par point, à côté du déroulé de son film." width="600"></picture>
 
@@ -15,7 +15,7 @@ Votre agent réalise une courte vidéo animée, avec du son : annonce, démonst
 - « Annonce notre nouvelle fonctionnalité en 15 secondes. »
 - « Explique le compostage dans une vidéo verticale. »
 - « Fais une démo animée à partir de ces captures. »
-- « Raconte cette anecdote en dix secondes, comme une broderie qui prend vie. »
+- « Raconte cette anecdote en dix secondes, sous la forme d’une broderie qui prend vie. »
 - « Vérifie que cette vidéo reste lisible sur téléphone. »
 
 ### Installation
@@ -32,7 +32,7 @@ Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au sk
 
 Votre agent :
 
-1. propose trois idées différentes, puis résume sur une page celle que vous retenez ;
+1. propose trois concepts différents, puis résume sur une page celui que vous retenez ;
 2. prépare un storyboard, avec une image par scène ;
 3. anime les scènes et place les effets sonores ;
 4. vous montre une version provisoire, déjà sonorisée ;
@@ -42,7 +42,7 @@ Trois points de départ sont fournis : un grand décor que la caméra parcourt,
 
 Vous pouvez aussi demander un rendu fait main : broderie, papier découpé, peinture. Votre agent compose alors l’image point par point, ou trait par trait.
 
-Les dix effets sonores sont générés par le skill : vous n’avez aucun droit à régler. La musique et la voix sont à fournir. Le volume de la musique baisse automatiquement dès que la voix commence.
+Les dix effets sonores sont générés par le skill : vous n’avez aucun droit d’auteur à payer. La musique et la voix sont à fournir. Le volume de la musique baisse automatiquement dès que la voix commence.
 
 Le contrôle fonctionne avec n’importe quel MP4. Il signale les images noires ou figées, les flashs trop rapprochés et les problèmes de son. Pour une vidéo créée avec le skill, il mesure aussi la taille des textes et leur temps d’affichage.
 
@@ -58,7 +58,7 @@ Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en
 
 ## English
 
-Your agent makes a short animated video with sound: an announcement, a product demo or an explainer. You pick the idea and approve the storyboard, and you get an MP4 ready to post or send.
+Your agent makes a short animated video with sound: an announcement, a product demo or an explainer. You pick the concept and approve the storyboard, and you get an MP4 ready to post or send.
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-video-en.jpg"><img src="../../assets/exemples/detach-video-en.webp" alt="A koi embroidered stitch by stitch, next to the timeline of its film." width="600"></picture>
 
@@ -84,21 +84,21 @@ Then talk to your agent as usual. It picks up the skill when your request calls 
 
 Your agent:
 
-1. suggests three different ideas, then sums up your choice on one page;
+1. suggests three different concepts, then sums up your choice on one page;
 2. makes a storyboard, with one picture per scene;
 3. animates the scenes and adds sound effects;
 4. shows you a rough cut, sound included;
 5. records the final video and checks it before handing it over.
 
-There are three starting points: a large canvas the camera travels across, a computer window and a phone. Videos can be landscape, square or vertical, in 1080p or 4K. If one passage needs fixing, only that passage is recorded again.
+There are three starting points: a large canvas the camera travels across, a computer window and a phone. Videos can be landscape, square or vertical, in 1080p or 4K. If one section needs fixing, only that section is recorded again.
 
 You can also ask for a handmade look, such as embroidery, cut paper or paint. Your agent then builds the picture stitch by stitch, or stroke by stroke.
 
-The skill generates its ten sound effects itself, so there are no rights to clear. You supply any music or voice-over, and the music drops automatically when the voice comes in.
+The skill generates its ten sound effects itself, so there are no rights to clear. You supply any music or voice-over, and the music gets quieter automatically when the voice comes in.
 
 The final check works on any MP4. It spots black or frozen passages, rapid flashes and sound problems. For videos made with the skill, it also measures how large the text is and how long it stays on screen.
 
-To illustrate a page or a README, ask for a loop instead: a light animated picture, without sound, that starts again with no visible cut. Your agent can also put the subtitles from an `.srt` file in the picture, or draw a journey on a map.
+For a web page or a README, ask for a loop instead: a small, silent animation that repeats with no visible cut. Your agent can also burn in subtitles from an `.srt` file or trace a route on a map.
 
 You'll need Node.js 20, [ffmpeg](https://ffmpeg.org) and [Playwright](https://playwright.dev).
 

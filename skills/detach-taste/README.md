@@ -40,7 +40,7 @@ Répondez par exemple « garde 1 et 3, change 2 ». Aucune règle n’est insc
 
 Si vous n’avez pas donné de raison, votre agent en suggère une et vous demande si c’est la bonne. Si une correction contredit une règle existante, c’est vous qui tranchez.
 
-**Confidentialité.** Votre agent laisse les noms, les clients et les informations privées en dehors des règles. Il ne consulte vos anciennes conversations qu’à votre demande, et seulement celles que vous désignez.
+**Confidentialité.** Votre agent n’inscrit dans les règles ni nom, ni client, ni information privée. Il ne consulte vos anciennes conversations qu’à votre demande, et seulement celles que vous désignez.
 
 ### Licence
 

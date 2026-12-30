@@ -6,7 +6,7 @@
 
 ## Français
 
-Votre agent vous interviewe, puis rédige l’article avec vos propres mots. Vos idées et vos anecdotes viennent de vous : il n’en invente aucune.
+Votre agent vous interviewe, puis rédige l’article avec vos propres mots. Les idées et les anecdotes viennent de vous : il n’en invente aucune.
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-write.jpg"><img src="../../assets/exemples/detach-write.webp" alt="Les notes sont triées, l’une est écartée, et les autres forment un article." width="600"></picture>
 
