@@ -1,42 +1,42 @@
-# La cause
+# Finding the cause
 
-> À lire quand on voit le problème sans savoir d’où il vient.
+> Read when you can see the problem but not where it comes from.
 
-## Le voir de ses yeux
+## See it happen
 
-Reproduire avant de modifier. Noter la taille d’écran, le navigateur, le contenu et les gestes exacts. Un bug qu’on ne sait pas provoquer est un bug qu’on ne saura pas déclarer réparé.
+Reproduce it before you change anything. Note the screen size, the browser, the content and the exact steps. If you cannot trigger a bug, you cannot say it is fixed.
 
-S’il n’apparaît pas, chercher ce qui diffère : contenu plus long, compte sans données, réseau lent, cache, zoom, police du système, deuxième visite.
+If it does not appear, look for what differs: longer content, an empty account, a slow network, the cache, the zoom level, the system font, a second visit.
 
-## Remonter le fil
+## Follow it back
 
-Partir de l’écran et reculer d’une étape à la fois :
+Start from the screen and go back one step at a time:
 
-1. **Ce qui est affiché** : le texte ou la valeur dans la page est-elle déjà fausse ?
-2. **Ce qui a été calculé** : la règle CSS appliquée, la valeur passée au composant.
-3. **Ce qui a été reçu** : la réponse du serveur, l’adresse, le stockage local.
+1. **What is displayed**: is the text or value in the page already wrong?
+2. **What was calculated**: the CSS rule that applied, the value passed to the component.
+3. **What was received**: the server response, the address, local storage.
 
-S’arrêter à la première étape fausse dont l’entrée est juste. La réparation se fait là.
+Stop at the first step that is wrong while its input is right. Fix it there.
 
-## Tester une idée à la fois
+## Test one idea at a time
 
-Formuler l’idée pour qu’elle puisse échouer : « si c’est la largeur du titre, un titre court supprime le débordement ». Essayer. Si l’idée est fausse, retirer l’essai avant le suivant.
+Word the idea so that it can fail: "if the title width is the cause, a short title removes the overflow". Try it. If you were wrong, undo the attempt before the next one.
 
-Après deux corrections sans effet, arrêter de corriger. Revenir à la mesure : la cause est ailleurs, ou le navigateur montre une ancienne version.
+After two fixes with no effect, stop fixing and go back to measuring. The cause is somewhere else, or the browser is showing an old version.
 
-## Les pansements
+## Plasters
 
-Ces gestes font souvent disparaître le symptôme et laissent la cause :
+These often hide the symptom and leave the cause in place:
 
-- un `setTimeout` pour « laisser le temps » ;
-- un `!important`, ou un `z-index` à 9999 ;
-- `overflow: hidden` pour cacher ce qui dépasse ;
-- un `catch` vide ;
-- une valeur de secours qui masque une donnée absente ;
-- un deuxième état recopié depuis le premier.
+- a `setTimeout` to "give it time";
+- an `!important`, or a `z-index` of 9999;
+- `overflow: hidden` to hide what sticks out;
+- an empty `catch`;
+- a fallback value that hides missing data;
+- a second state copied from the first.
 
-Si l’un d’eux reste nécessaire, dire pourquoi dans le code.
+If you still need one, say why in the code.
 
-## Chercher ses frères
+## Look for its siblings
 
-Une fois la cause trouvée, chercher les autres endroits qui passent par le même code. Une fonction de prix fausse sur une page l’est aussi dans le panier et dans l’e-mail.
+Once you know the cause, search for other places that use the same code. A price function that is wrong on one page is also wrong in the basket and in the email.

@@ -1,61 +1,61 @@
 # Tests
 
-> À lire pour choisir, écrire, réparer ou retirer un test d’interface.
+> Read to choose, write, repair or remove an interface test.
 
-## Ce qui mérite un test
+## What deserves a test
 
-Se demander : si cela casse vendredi soir, qui le verra et quand ? Tester d’abord ce qui ferait du tort sans bruit : un prix, une date, un droit d’accès, un envoi, une donnée effacée.
+Ask: if this breaks on Friday evening, who will notice, and when? Start with what would do harm quietly: a price, a date, an access right, a sent form, erased data.
 
-| À vérifier | Moyen le plus simple |
+| To check | Simplest way |
 | --- | --- |
-| Un calcul, un format, une règle à plusieurs cas | Une fonction testée seule |
-| Un composant qui réagit | Un test dans une page simulée |
-| Focus, défilement, taille, navigation | Un vrai navigateur |
-| Un parcours vital, comme s’inscrire | Un test de bout en bout, en petit nombre |
-| Alignement, couleur, mouvement | Une capture comparée, ou un regard |
+| A calculation, a format, a rule with several cases | A function tested alone |
+| A component that reacts | A test in a simulated page |
+| Focus, scrolling, size, navigation | A real browser |
+| A vital journey, such as signing up | An end-to-end test, in small numbers |
+| Alignment, colour, movement | A compared screenshot, or a look |
 
-Une page simulée ne calcule pas la mise en page : `getBoundingClientRect()` y renvoie des zéros. Un test de position doit tourner dans un navigateur.
+A simulated page does not calculate layout: `getBoundingClientRect()` returns zeros there. A test about position must run in a browser.
 
-## Écrire du côté de la personne
+## Write from the person's side
 
-- Nommer le test par la promesse : « garde la saisie quand le serveur ne répond pas ».
-- Chercher par rôle et nom visible : `getByRole('button', { name: 'Envoyer' })`. Si l’élément est introuvable ainsi, un lecteur d’écran a peut-être le même problème.
-- Vérifier ce qui change à l’écran, pas l’état interne ni le nombre de rendus.
-- Mettre une seule raison d’échouer par test.
+- Name the test after the promise: "keeps the text when the server does not answer".
+- Search by role and visible name: `getByRole('button', { name: 'Send' })`. If you cannot find the element that way, a screen reader may have the same problem.
+- Check what changes on screen, not internal state or the number of renders.
+- Give each test one reason to fail.
 
-## Le bug d’abord
+## The bug first
 
-Pour une réparation, reproduire le bug dans un test et le voir échouer pour la bonne raison. Réparer. Le voir passer. Un test écrit après coup, jamais vu rouge, peut être toujours vert.
+For a fix, reproduce the bug in a test and see it fail for the right reason. Fix it. See it pass. A test written afterwards and never seen failing may always pass.
 
-En cas de doute, casser le code exprès pendant une minute : le test doit le remarquer.
+If in doubt, break the code on purpose for a minute: the test must notice.
 
-## Des tests stables
+## Stable tests
 
-- Attendre un signe visible, jamais une durée.
-- Fixer l’heure, le fuseau, la langue et le hasard.
-- Donner à chaque test ses données et nettoyer derrière lui. L’ordre ne doit rien changer.
-- Remplacer le réseau à la frontière, avec une réponse qui ressemble à la vraie, erreurs comprises. Remplacer ses propres fonctions fait tester le décor.
-- Un test qui échoue une fois sur dix a une cause. Relancer jusqu’au vert la cache, et elle est parfois dans le produit.
+- Wait for a visible sign, never for a duration.
+- Fix the time, the time zone, the language and random values.
+- Give each test its own data and clean up after it. The order must not matter.
+- Replace the network at the edge, with a response that looks like the real one, errors included. Replacing your own functions only tests the scenery.
+- A test that fails one time in ten has a cause. Running it again until it passes hides that cause, and it is sometimes in the product.
 
-## Les captures comparées
+## Compared screenshots
 
-- Les limiter à quelques composants stables et importants.
-- Fixer police, taille, données et animations.
-- Regarder la différence avant d’accepter une nouvelle référence. Tout mettre à jour d’un coup valide aussi les défauts.
+- Limit them to a few stable, important components.
+- Fix the font, size, data and animations.
+- Look at the difference before accepting a new reference. Updating everything at once also approves the faults.
 
-Pour un grand texte généré, préférer deux vérifications précises à une copie complète que personne ne relit.
+For a large generated text, prefer two precise checks to a full copy nobody rereads.
 
-## Quand un test gêne
+## When a test gets in the way
 
-Comprendre ce qu’il protège, puis choisir :
+Understand what it protects, then choose:
 
-- la promesse a changé : modifier le test et dire pourquoi ;
-- il décrit l’intérieur du code : le réécrire du côté de la personne ;
-- un autre couvre le même risque : le retirer ;
-- il a raison : réparer le code.
+- the promise has changed: edit the test and say why;
+- it describes the inside of the code: rewrite it from the person's side;
+- another test covers the same risk: remove it;
+- it is right: fix the code.
 
-Ne jamais l’affaiblir seulement pour obtenir du vert.
+Never weaken it just to make it pass.
 
-## Rendre compte
+## Reporting
 
-Lancer d’abord les tests proches du changement, puis ceux que le projet demande. Dire lesquels ont tourné et leur résultat. Un test non lancé ou déjà rouge avant le changement se signale.
+Run the tests close to the change first, then those the project asks for. Say which ones ran and their result. Mention any test you did not run, or that already failed before the change.

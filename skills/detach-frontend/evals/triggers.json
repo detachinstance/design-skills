@@ -10,5 +10,10 @@
   {"query": "Écris une migration SQL pour ajouter une colonne à la table inscriptions.", "should_trigger": false},
   {"query": "Le déploiement échoue à cause d’une variable d’environnement.", "should_trigger": false},
   {"query": "Corrige les fautes d’orthographe de ce communiqué.", "should_trigger": false},
-  {"query": "Mets à jour les dépendances du serveur Node.", "should_trigger": false}
+  {"query": "Mets à jour les dépendances du serveur Node.", "should_trigger": false},
+  {"query": "Clicking Sign up twice sends two emails. Fix it.", "should_trigger": true},
+  {"query": "The menu slides under the photo on my phone.", "should_trigger": true},
+  {"query": "Review this Vue component and tell me what could break. Don't change anything.", "should_trigger": true},
+  {"query": "Write a SQL migration to add a column.", "should_trigger": false},
+  {"query": "Suggest three visual directions for a new coffee brand.", "should_trigger": false}
 ]

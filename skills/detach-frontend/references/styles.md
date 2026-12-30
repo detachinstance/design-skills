@@ -1,69 +1,69 @@
 # Styles
 
-> À lire pour passer d’une maquette au code, toucher aux couleurs, aux tailles et aux textes, ou comprendre une règle CSS qui ne s’applique pas.
+> Read to turn a design into code, change colours, sizes or text, or understand a CSS rule that does not apply.
 
-## Lire avant d’écrire
+## Read before writing
 
-Trouver comment le projet s’habille : variables CSS, classes utilitaires, modules, bibliothèque. Prendre cette voie, même si on en préfère une autre. Relever les valeurs déjà nommées : couleurs, espaces, rayons, tailles, durées.
+Find how the project handles styles: CSS variables, utility classes, modules, a library. Follow it, even if you prefer another way. Note the values that already have a name: colours, spacing, radii, sizes, durations.
 
-Une valeur écrite à la main n’est pas toujours une faute. Elle le devient quand un nom existe déjà, ou quand elle apparaît pour la deuxième fois.
+A value written by hand is not always a mistake. It becomes one when a name already exists, or when it appears for the second time.
 
-## Nommer
+## Naming
 
-Nommer par l’usage : `--texte-discret`, `--fond-alerte`. Un nom comme `--gris-3` oblige à deviner, et devient faux en thème sombre.
+Name by use: `--text-quiet`, `--surface-alert`. A name like `--grey-3` makes people guess, and becomes wrong in a dark theme.
 
-Deux étages suffisent souvent : les valeurs brutes, puis les rôles qui les emploient. Un composant ne connaît que les rôles.
+Two levels are often enough: raw values, then the roles that use them. A component only knows the roles.
 
-## Une règle qui ne prend pas
+## A rule that has no effect
 
-Ouvrir l’inspecteur et regarder ce qui gagne, dans cet ordre :
+Open the inspector and see what wins, in this order:
 
-1. la règle est-elle chargée, et le sélecteur trouve-t-il l’élément ?
-2. la propriété a-t-elle un sens ici ? `width` ne fait rien sur un élément `inline`, `align-items` rien hors de `flex` ou `grid` ;
-3. une autre couche `@layer` passe-t-elle avant ? Une règle hors couche l’emporte sur toutes celles en couche ;
-4. un sélecteur plus précis, ou un style en ligne ;
-5. à précision égale, l’ordre des règles.
+1. is the rule loaded, and does the selector match the element?
+2. does the property mean anything here? `width` does nothing on an `inline` element, and `align-items` nothing outside `flex` or `grid`;
+3. does another `@layer` come first? A rule outside any layer beats every layered one;
+4. a more specific selector, or an inline style;
+5. at equal specificity, the order of the rules.
 
-Une variable inconnue rend la déclaration invalide sans message. `color: var(--titre)` reprend alors la couleur héritée. Lire la valeur calculée.
+An unknown variable makes the declaration invalid with no message. `color: var(--titel)` then falls back to the inherited colour. Read the computed value.
 
-Corriger le conflit au lieu de monter d’un cran. `:where()` permet d’écrire une base facile à remplacer.
+Fix the conflict instead of going one step higher. `:where()` lets you write a base that is easy to override.
 
-## Suivre une maquette
+## Following a design
 
-- Relever les écarts avant de coder : police, graisse, interligne, espaces, alignements, états montrés.
-- Chercher ce qu’elle ne montre pas : texte long, erreur, vide, téléphone, focus. Proposer la suite logique, et signaler ce choix.
-- Une dimension posée par l’outil de dessin n’est pas une consigne. Un bouton mesuré à 143 px a sans doute une marge interne et un texte, pas une largeur.
-- Comparer à la même taille, avec le même contenu, l’une sur l’autre si possible.
+- Note the details before coding: font, weight, line height, spacing, alignment, states shown.
+- Look for what it does not show: long text, error, empty, phone, focus. Propose the logical extension and mention that choice.
+- A size set by the design tool is not an instruction. A button measured at 143 px probably has padding and text, not a width.
+- Compare at the same size, with the same content, one over the other if you can.
 
-Quand la maquette et le système du projet se contredisent, demander lequel suivre si l’écart se voit.
+When the design and the project's system disagree, ask which to follow if the difference is visible.
 
-## Les textes
+## Text
 
-- Donner à `line-height` un nombre sans unité : il suit la taille de chaque enfant.
-- Resserrer l’interligne des grands titres, pas celui des paragraphes.
-- Limiter la longueur des lignes, vers 60 à 75 caractères.
-- Équilibrer un titre avec `text-wrap: balance`. Vérifier le résultat quand il change de ligne.
-- Couper avec `text-overflow: ellipsis` seulement si le texte entier reste accessible, et si les débuts suffisent à distinguer les lignes.
-- Demander une graisse que la police contient. Sinon, le navigateur l’imite et le texte bave.
-- Utiliser `font-variant-numeric: tabular-nums` pour des chiffres en colonne ou qui changent.
+- Give `line-height` a number without a unit: it follows each child's own size.
+- Tighten the line height of large titles, not of paragraphs.
+- Limit line length to roughly 60 to 75 characters.
+- Balance a title with `text-wrap: balance`. Check the result when its line breaks change.
+- Shorten with `text-overflow: ellipsis` only if the full text stays reachable, and if the beginnings are enough to tell rows apart.
+- Ask for a weight the font contains. Otherwise the browser imitates it and the text looks smudged.
+- Use `font-variant-numeric: tabular-nums` for numbers in columns or numbers that change.
 
-## Les couleurs
+## Colours
 
-- Contraste d’au moins 4,5 pour 1 pour le texte courant, 3 pour 1 pour un grand titre ou le bord d’un champ.
-- Le mesurer sur le vrai fond, y compris au survol et sur une image.
-- Ne pas dire une information par la couleur seule : ajouter un mot, une icône ou un trait.
-- En thème sombre, revoir ombres, images et bordures. Poser `color-scheme` pour que champs et barres de défilement suivent.
+- Contrast of at least 4.5 to 1 for body text, 3 to 1 for a large title or the edge of a field.
+- Measure it on the real background, including on hover and over an image.
+- Do not rely on colour alone: add a word, an icon or a line.
+- In a dark theme, review shadows, images and borders. Set `color-scheme` so fields and scrollbars follow.
 
-## Rien ne doit sauter
+## Nothing should jump
 
-Un contrôle garde sa taille d’un état à l’autre :
+A control keeps its size from one state to the next:
 
-- réserver la bordure dès le repos, transparente s’il le faut ;
-- éviter de passer en gras au survol ou à la sélection : la largeur change ;
-- garder la largeur du bouton quand « Envoyer » devient « Envoi… ».
+- reserve the border from the start, transparent if needed;
+- avoid turning text bold on hover or selection: the width changes;
+- keep the button's width when "Send" becomes "Sending…".
 
-## Espacer
+## Spacing
 
-Préférer `gap` sur le parent. Les marges qui se cumulent ou fusionnent rendent les écarts difficiles à prévoir.
+Prefer `gap` on the parent. Margins that add up or collapse make spacing hard to predict.
 
-Rapprocher ce qui va ensemble : l’espace entre un titre et son texte reste plus petit que celui qui le sépare de la section d’avant.
+Keep related things close: the space between a title and its text stays smaller than the space separating it from the previous section.

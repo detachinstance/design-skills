@@ -1,76 +1,82 @@
 ---
 name: detach-frontend
-description: "Réparer ou construire l’interface d’un site ou d’une application, dans le code, et prouver le résultat à l’écran. À utiliser pour : un bouton, un formulaire ou une page qui marche mal ; un texte qui déborde ; une mise en page cassée sur téléphone ; un message d’erreur qui manque ; des données affichées trop tôt ou périmées ; une page lente ; un menu, une fenêtre ou une animation ; une relecture de code d’interface ; des prix, dates, pluriels ou accents français. Ne pas utiliser pour inventer une identité visuelle, ni pour un travail limité au serveur, à l’hébergement ou aux dépendances."
-license: Licence Detach Instance, voir LICENSE
+description: "Fix or build the interface of a website or app in code, then check the result on screen. Use for: a button, form or page that misbehaves; overflow or a layout broken on phones; missing errors; data shown too early or out of date; slow pages; components, styles, state, tests, menus, dialogs, animation; interface code review; French prices, dates, plurals and accents. Not for inventing a visual identity, or for work limited to servers, hosting or dependencies. — FR : Réparer ou construire l’interface d’un site ou d’une application, puis vérifier le résultat à l’écran : bouton, formulaire, page, menu ou animation qui marche mal, texte qui déborde, affichage cassé sur téléphone, page lente, relecture de code, prix, dates, pluriels et accents."
+license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Detach-frontend
 
-Une interface est réparée quand la personne qui l’utilise peut finir ce qu’elle voulait faire. Un code propre ou un test vert ne suffit pas.
+An interface is fixed when the person using it can finish what they came to do. Clean code or a passing test is not enough.
 
-## Avant de coder
+Answer in the user's language. Write interface text in the product's language.
 
-Écrire pour soi trois lignes :
+## Before coding
 
-- **Ce qui se passe** : l’écran, l’action, le résultat obtenu.
-- **Ce qui devrait se passer** : la demande, la maquette ou l’usage du reste du produit.
-- **Ce qui le prouvera** : l’observation à refaire à la fin.
+Write three lines for yourself:
 
-Si la deuxième ligne dépend d’un choix que seul l’utilisateur peut faire, lui poser une question. Sinon, avancer.
+- **What happens**: the screen, the action, the result.
+- **What should happen**: the request, the design, or how the rest of the product behaves.
+- **What will prove it**: the observation to repeat at the end.
 
-## Choisir sa lecture
+If the second line depends on a choice only the user can make, ask one question. Otherwise, go ahead.
 
-Entrer par le problème ou par le sujet, selon ce que dit la demande. Ouvrir une page par symptôme ou par sujet, pas toutes d’avance.
+## Choose what to read
 
-**Quelque chose ne va pas**
+Enter by problem or by topic, depending on the request. Open one page per symptom or topic, not all of them in advance.
 
-| Le problème | Lire |
+**Something is wrong**
+
+| Problem | Read |
 | --- | --- |
-| On ne sait pas encore d’où il vient | [La cause](references/cause.md) |
-| Un envoi se perd, se double ou laisse sans réponse | [Formulaires](references/formulaires.md) |
-| Des données arrivent tard, manquent ou se contredisent | [Attente](references/attente.md) |
-| Ça déborde, se chevauche ou casse sur téléphone | [Mise en page](references/mise-en-page.md) |
-| Un menu, une fenêtre ou un bouton répond mal | [Gestes](references/gestes.md) |
-| La page est lente ou saute en s’ouvrant | [Ouverture](references/ouverture.md) |
+| You do not know yet where it comes from | [Finding the cause](references/cause.md) |
+| Something sent gets lost, doubled or stays unanswered | [Forms](references/forms.md) |
+| Data arrives late, is missing or contradicts itself | [Waiting for data](references/waiting.md) |
+| It overflows, overlaps or breaks on phones | [Layout](references/layout.md) |
+| A menu, a window or a button responds badly | [Interactions](references/interactions.md) |
+| The page is slow or jumps when it opens | [Loading a page](references/loading.md) |
 
-**On sait ce qu’on veut construire ou changer**
+**You know what to build or change**
 
-| Le sujet | Lire |
+| Topic | Read |
 | --- | --- |
-| Créer, découper, étendre un composant | [Composants](references/composants.md) |
-| Maquette, couleurs, textes, règles CSS | [Styles](references/styles.md) |
-| Ranger une information, l’adresse, le stockage | [État](references/etat.md) |
-| Ajouter ou régler un mouvement | [Animations](references/animations.md) |
-| Écrire, réparer ou retirer un test | [Tests](references/tests.md) |
-| Remplacer du code, relire un changement | [Le changement](references/changement.md) |
-| Textes, prix, dates, tri ou saisie en français | [Interface en français](references/francais.md) |
+| Create, split or extend a component | [Components](references/components.md) |
+| Design, colours, text, CSS rules | [Styles](references/styles.md) |
+| Where information lives, the address, storage | [State](references/state.md) |
+| Add or tune movement | [Animation](references/animation.md) |
+| Write, repair or remove a test | [Tests](references/tests.md) |
+| Replace code, review a change | [Changing existing code](references/change.md) |
+| Text, prices, dates, sorting or input in French | [Interfaces in French](references/french-ui.md) |
 
-Avant d’annoncer un résultat visible, lire [Vérifier à l’écran](references/verifier.md).
+Before announcing a visible result, read [Checking on screen](references/check-on-screen.md).
 
-## Pendant le travail
+## While working
 
-- Suivre les habitudes du projet : ses composants, ses noms, ses couleurs, sa façon de tester.
-- Changer ce que la tâche demande. Signaler le reste sans le corriger.
-- Garder les modifications que l’utilisateur a en cours dans les mêmes fichiers.
-- Pour une relecture, donner les problèmes et leurs preuves, sans modifier les fichiers.
-- Ne pas envoyer d’essai à un vrai service : inscription, paiement, e-mail. Utiliser une fausse réponse.
+- Follow the project's habits: its components, names, colours and way of testing.
+- Change what the task asks for. Mention the rest without fixing it.
+- Keep the user's unfinished changes in the same files.
+- For a review, give the problems and their evidence, without editing files.
+- Never send a trial to a real service: sign-up, payment, email. Use a fake response.
 
-## Contrôler la mise en page
+## Check the layout
 
-Après un changement visible, si Node.js et Playwright sont disponibles, lancer le contrôle depuis le projet :
+After a visible change, if Node.js and Playwright are available, run the check from the project:
 
 ```sh
-node <dossier du skill>/scripts/controler.mjs http://localhost:3000/page --textes-longs --captures <dossier temporaire>
+node <skill folder>/scripts/check.mjs http://localhost:3000/page --long-text --screenshots <temporary folder>
 ```
 
-Il cherche à trois tailles les débordements, textes coupés ou superposés, boutons recouverts ou sans nom et images absentes. `✗` est un problème à regarder, un avis se discute. Ouvrir les captures : il ne juge ni l’alignement ni l’allure. S’il ne peut pas tourner, le dire et regarder autrement ; ne pas installer Playwright sans accord. S’il est ailleurs que dans le projet, donner son dossier avec `--playwright`. Si les données arrivent tard, ajouter `--pause 2000`.
+At three sizes, it looks for overflow, cut or overlapping text, covered or unnamed controls and missing images. `✗` is a problem to look at; a note is open to discussion. Open the screenshots: it does not judge alignment or looks.
 
-## Pour finir
+- If Playwright is outside the project, give its folder with `--playwright`. Do not install it without agreement.
+- If the data arrives late, add `--pause 2000`.
+- If it cannot run, say so and check another way.
 
-Refaire l’observation notée au début. Puis répondre en peu de mots :
+## To finish
 
-1. ce qui marche maintenant ;
-2. comment cela a été vérifié ;
-3. ce qui n’a pas pu l’être, ou ce qui demande une décision.
+Repeat the observation noted at the start. Then answer briefly:
+
+1. what works now;
+2. how it was checked;
+3. what could not be checked, or what needs a decision.
