@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detach-tone"
+  short_description: "Write natural text in French or English"
+  default_prompt: "Use $detach-tone to make this text clearer and more natural without changing its facts."

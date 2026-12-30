@@ -1,0 +1,12 @@
+[
+  {"query": "Ce texte sent l’IA, reprends-le.", "should_trigger": true},
+  {"query": "Écris une bio de cinq lignes pour ma page intervenant.", "should_trigger": true},
+  {"query": "Mets mes notes de réunion au propre.", "should_trigger": true},
+  {"query": "This paragraph is stiff. Make it sound like a person.", "should_trigger": true},
+  {"query": "Adapt our French landing page into English.", "should_trigger": true},
+  {"query": "Write a two-minute voice-over for this product video.", "should_trigger": true},
+  {"query": "Quelle est la capitale de l’Australie ?", "should_trigger": false},
+  {"query": "Le bouton déborde sur mobile, corrige-le.", "should_trigger": false},
+  {"query": "Rename this variable everywhere in the project.", "should_trigger": false},
+  {"query": "Compare the prices of these three hosting providers.", "should_trigger": false}
+]

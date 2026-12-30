@@ -6,15 +6,16 @@
 
 ## Français
 
-Aidez votre agent de code à réparer une interface et à vérifier le résultat à l’écran.
+Aidez votre agent à réparer une interface et à écrire des textes clairs.
 
 Un skill est un dossier de consignes que votre agent lit quand il en a besoin. Installez seulement celui qui vous sert. Les consignes sont en anglais, et votre agent vous répond dans votre langue.
 
 | Skill | Pour |
 | --- | --- |
 | [Detach-frontend](skills/detach-frontend/README.md#français) | Réparer ou construire une page, un formulaire ou un menu |
+| [Detach-tone](skills/detach-tone/README.md#français) | Écrire ou reprendre un texte, en français ou en anglais |
 
-Lancez cette commande dans le dossier de votre projet :
+Lancez cette commande dans le dossier de votre projet, avec le nom du skill choisi :
 
 ```sh
 npx skills add detachinstance/skills --skill detach-frontend
@@ -26,15 +27,16 @@ Créé par [Detach Instance](https://detach-instance.com). Gratuit pour vos proj
 
 ## English
 
-Help your coding agent fix an interface and check the result on screen.
+Help your agent fix an interface and write clear text.
 
 A skill is a folder of instructions your agent reads when it needs them. Install only the one you need. The instructions are in English, and your agent answers in your language.
 
 | Skill | Use it to |
 | --- | --- |
 | [Detach-frontend](skills/detach-frontend/README.md#english) | Fix or build a page, a form or a menu |
+| [Detach-tone](skills/detach-tone/README.md#english) | Write or rewrite a text in French or English |
 
-Run this command in your project folder:
+Run this command in your project folder, with the name of the skill you want:
 
 ```sh
 npx skills add detachinstance/skills --skill detach-frontend
