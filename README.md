@@ -65,7 +65,7 @@ Pour préparer des entretiens, des spécifications ou une feuille de route, voye
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="skills/detach-html/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-html.jpg"><img src="assets/exemples/detach-html.webp" alt="Un pavé de texte devient une page où l’on fait varier le prix soi-même." width="100%"></picture></a><br><b>Detach-html</b></td>
-<td width="50%" valign="top"><a href="skills/detach-icon/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-icon.jpg"><img src="assets/exemples/detach-icon.webp" alt="Le dessin est encré, puis colorié. Toute la série suit." width="100%"></picture></a><br><b>Detach-icon</b></td>
+<td width="50%" valign="top"><a href="skills/detach-icon/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-icon.jpg"><img src="assets/exemples/detach-icon.webp" alt="Le dessin est encré, puis colorié. Toute la série suit. Trois icônes s’animent ensuite au passage du curseur." width="100%"></picture></a><br><b>Detach-icon</b></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="skills/detach-tone/README.md#français"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-tone.jpg"><img src="assets/exemples/detach-tone.webp" alt="Les mots creux tombent. Il reste une phrase claire." width="100%"></picture></a><br><b>Detach-tone</b></td>
@@ -164,7 +164,7 @@ For interviews, specs or a roadmap, see also [Detach-product-skills](https://git
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="skills/detach-html/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-html-en.jpg"><img src="assets/exemples/detach-html-en.webp" alt="A wall of text becomes a page where you can try the price for yourself." width="100%"></picture></a><br><b>Detach-html</b></td>
-<td width="50%" valign="top"><a href="skills/detach-icon/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-icon.jpg"><img src="assets/exemples/detach-icon.webp" alt="The drawing is inked, then coloured. The rest of the set follows." width="100%"></picture></a><br><b>Detach-icon</b></td>
+<td width="50%" valign="top"><a href="skills/detach-icon/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-icon.jpg"><img src="assets/exemples/detach-icon.webp" alt="The drawing is inked, then coloured. The rest of the set follows. Then three icons move as the pointer reaches them." width="100%"></picture></a><br><b>Detach-icon</b></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="skills/detach-tone/README.md#english"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/exemples/detach-tone-en.jpg"><img src="assets/exemples/detach-tone-en.webp" alt="The empty words fall away. A clear sentence is left." width="100%"></picture></a><br><b>Detach-tone</b></td>

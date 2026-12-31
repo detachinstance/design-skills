@@ -1,9 +1,9 @@
 ---
 name: detach-motion-effect
-description: "Give interface actions a quick, clear, natural response in code: buttons, menus, dialogs, page changes, lists, numbers, drag, scroll effects. Use to add a transition, make an animation feel better, or repair one that stutters, flashes, jumps or gets stuck. Not for static layout, or for movement that needs filmed or generated video. — FR : Donner aux gestes d’une interface une réponse rapide et naturelle : bouton, menu, fenêtre, changement de page, liste, glisser, défilement ; ajouter une transition ou réparer une animation saccadée, qui clignote ou se bloque."
+description: "Give interface actions a quick, clear, natural response in code: buttons, menus, dialogs, page changes, lists, numbers, drag, scroll effects. Use to add a transition, make an animation feel better, or repair one that stutters, flashes, jumps or gets stuck. Not for static layout, for a finished drawing or set of icons that should act out what it shows (detach-icon), or for movement that needs filmed or generated video. — FR : Donner aux gestes d’une interface une réponse rapide et naturelle : bouton, menu, fenêtre, changement de page, liste, glisser, défilement ; ajouter une transition ou réparer une animation saccadée, qui clignote ou se bloque."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # Detach-motion-effect

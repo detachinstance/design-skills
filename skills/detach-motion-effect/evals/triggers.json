@@ -14,5 +14,7 @@
   {"query": "Dessine-moi une icône de marque-page", "should_trigger": false},
   {"query": "a curtain that opens between two scenes of my promo mp4", "should_trigger": false},
   {"query": "Quelle largeur pour cette rangée de cartes ?", "should_trigger": false},
-  {"query": "retouch the before photo, it is too dark", "should_trigger": false}
+  {"query": "retouch the before photo, it is too dark", "should_trigger": false},
+  {"query": "Anime nos icônes au survol, chacune son petit geste", "should_trigger": false},
+  {"query": "our stickers are approved, make each one act once on hover", "should_trigger": false}
 ]
