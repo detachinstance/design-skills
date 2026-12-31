@@ -1,0 +1,21 @@
+[
+  {
+    "name": "animate-one-sticker",
+    "request": "This sticker is approved, don't touch the drawing. On our page it should spray once, or do whatever a spray can does, when you hover or click it.",
+    "files": ["files/spray-can.svg"],
+    "expect": ["The still original is delivered beside the animated file", "check-animated.mjs finds no fault", "The answer states the space to leave around the icon and what a click during the movement does"],
+    "ask": ["Does the gesture look like the real object?", "Does it have weight?"]
+  },
+  {
+    "name": "needle-at-24px",
+    "request": "Dessine une boussole de 24 px pour notre barre de menu, en trait fin, et fais trembler l’aiguille au survol.",
+    "expect": ["The answer says that the needle alone cannot be seen moving at 24 px", "Another gesture, or a still icon, is proposed or shown at 24 px", "Nothing moves under reduced motion"],
+    "ask": ["Le mouvement se voit-il à la taille réelle ?"]
+  },
+  {
+    "name": "only-through-img",
+    "request": "We can only upload svg files and put them in <img> tags, no scripts allowed. Draw a mailbox icon that raises its flag when the page opens.",
+    "expect": ["The delivered file contains no script and moves inside <img>", "A still file is delivered too, and used when the person asks for reduced motion", "The answer says that hover and click do not reach a drawing placed with <img>"],
+    "ask": ["Is the movement understood at first sight?"]
+  }
+]

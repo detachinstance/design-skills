@@ -1,9 +1,9 @@
 ---
 name: detach-icon
-description: "Create a set of icons or stickers that clearly belong together, in a ready style or matched to a brand, and deliver them as clean SVG or transparent PNG files. Use for: a custom icon set, section or feature icons with character, line, solid, cartoon, isometric, 3D, sticker, photo or animal badge icons, adding icons to an existing family, cutting an icon sheet or removing its background, checking that a set is consistent. Not for one ordinary interface symbol, which an existing icon library already covers, or for a logo. — FR : Créer une série d’icônes ou d’autocollants de la même famille, dans un style prêt à l’emploi ou accordée à une marque, en SVG ou en PNG transparent ; compléter, découper ou vérifier une série existante."
+description: "Create a set of icons or stickers that clearly belong together, in a ready style or matched to a brand, and deliver them as clean SVG or transparent PNG files. It can also make finished icons move: one short gesture on hover, focus or click, ending on the original drawing. Use for: a custom icon set, section or feature icons with character, line, solid, cartoon, isometric, 3D, sticker, photo or animal badge icons, animated icons, adding to an existing family, cutting an icon sheet or removing its background, checking a set. Not for one ordinary interface symbol, a logo, scroll effects or page transitions. — FR : Créer une série d’icônes ou d’autocollants de la même famille, dans un style prêt à l’emploi ou accordée à une marque, en SVG ou en PNG transparent ; compléter, découper ou vérifier une série ; animer des icônes déjà dessinées, au survol ou au clic. Pas pour les effets de défilement ni les transitions de page."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Detach-icon
@@ -22,6 +22,7 @@ You decide the style, the colours, the objects and the signature. Tools only dra
 | Texture, soft light, photographic volume | Generate images, then clean them |
 | More icons for an existing family | Read the family first, and do not repeat an object it already has |
 | A sheet that already exists | Go to step 6: cut it, then check it |
+| Finished icons that should move | [Icons that move](references/animate.md). The drawings must be approved first |
 
 Generated images suit the places where an icon is seen large: cards, empty screens, a welcome page, a promotion. Below about 32 px, use vector.
 
@@ -112,6 +113,16 @@ It compares frames, colours and stroke widths, and finds text, embedded images a
 Use the family sheet as you look. The first view shows differences of width, corners, viewpoint and light, and an icon with more parts than its neighbours. The second shows an accent that shouts louder than the drawing. The third shows a shared part that was drawn in two ways. For images, add a fourth look at `overview.png`: grey left at an edge or in a hole, a neighbour's piece, something cut off.
 
 Redo the odd one out rather than adjusting the others to it. If one still fails, say which and why.
+
+## 8. Make them move, only if asked
+
+[Icons that move](references/animate.md) explains when it is worth it, how to split a drawing without changing it, and how to start and end the gesture. Animate one icon and have it approved before the others. Then:
+
+```sh
+node <skill folder>/scripts/check-animated.mjs animated.svg original.svg --out film.png --playwright <folder>
+```
+
+It compares the rest and the end with the original, and finds jumps, clipping and movement that ignores the person's settings. It needs Playwright; the page says what to do without it.
 
 ## Deliver
 

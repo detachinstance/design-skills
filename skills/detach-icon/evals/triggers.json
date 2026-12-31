@@ -7,5 +7,14 @@
   {"query": "Une série d’icônes isométriques aux couleurs de notre site", "should_trigger": true},
   {"query": "Mets une loupe dans le champ de recherche", "should_trigger": false},
   {"query": "Design a logo for my bakery", "should_trigger": false},
-  {"query": "Compresse ces photos", "should_trigger": false}
+  {"query": "Compresse ces photos", "should_trigger": false},
+  {"query": "Anime nos icônes au survol, chacune son petit geste", "should_trigger": true},
+  {"query": "make the stickers on our features page do something when you hover them", "should_trigger": true},
+  {"query": "the bell icon should ring once on click but look exactly the same afterwards", "should_trigger": true},
+  {"query": "nos pictos svg sont validés, on peut les faire bouger un peu ?", "should_trigger": true},
+  {"query": "fade the sections in as I scroll", "should_trigger": false},
+  {"query": "Fais glisser la page suivante depuis la droite", "should_trigger": false},
+  {"query": "the heart button needs better feedback when I like a post", "should_trigger": false},
+  {"query": "Turn this illustration into a 10 second animated video", "should_trigger": false},
+  {"query": "our animated banner stutters on Safari, fix it", "should_trigger": false}
 ]
