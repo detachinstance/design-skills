@@ -1,4 +1,8 @@
+#!/usr/bin/env node
 // Colours as text: reading, distance and contrast. Formulas: CSS Color 4 (OKLab) and WCAG 2.2 (relative luminance).
+// Run by itself, it says which status or chart colours look alike to colour-blind people. Usage: see HELP.
+import { realpathSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 const NAMED = { white: 'fff', black: '000', red: 'f00', blue: '00f', green: '008000', yellow: 'ff0', orange: 'ffa500', purple: '800080', gray: '808080', grey: '808080', silver: 'c0c0c0', navy: '000080', teal: '008080', maroon: '800000', olive: '808000', lime: '0f0', aqua: '0ff', cyan: '0ff', fuchsia: 'f0f', magenta: 'f0f', pink: 'ffc0cb', gold: 'ffd700', tomato: 'ff6347', coral: 'ff7f50', crimson: 'dc143c', indigo: '4b0082', beige: 'f5f5dc', ivory: 'fffff0', whitesmoke: 'f5f5f5', lightgray: 'd3d3d3', lightgrey: 'd3d3d3', darkgray: 'a9a9a9', darkgrey: 'a9a9a9', dimgray: '696969', rebeccapurple: '663399' }
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n))
 const toLinear = (c) => (c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
@@ -57,3 +61,58 @@ export function nearestReadable(f, b, need) {
 /** The colours written in a value, once var() is removed. */
 const LITERAL = new RegExp(`#[0-9a-f]{3,8}(?![\\w-])|\\b(?:rgba?|hsla?|oklch|oklab)\\([^()]*\\)|(?<![\\w.#$-])(?:${Object.keys(NAMED).join('|')})(?![\\w(-])`, 'gi')
 export const literals = (value) => [...value.matchAll(LITERAL)].map((m) => ({ ...parseColour(m[0]), text: m[0] })).filter((c) => c.a > 0)
+
+// Machado, Oliveira and Fernandes, "A Physiologically-based Model for Simulation of Color Vision Deficiency", IEEE TVCG 15(6), 2009.
+// Their table at severity 1.0, the complete form, applied to linear sRGB: https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html
+export const VISIONS = {
+  protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+  deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+  tritan: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]],
+}
+export function simulate(c, vision) {
+  const from = [c.r, c.g, c.b].map(toLinear), [r, g, b] = VISIONS[vision].map((row) => toByte(row.reduce((n, k, i) => n + k * from[i], 0)))
+  return { r, g, b, a: c.a }
+}
+/** Every pair of { name, colour }, with its OKLab distance for usual sight and for each vision, the closest pair first. */
+export function comparePairs(list) {
+  const out = []
+  for (const [i, x] of list.entries()) for (const y of list.slice(i + 1)) {
+    const seen = { usual: distance(x.colour, y.colour), ...Object.fromEntries(Object.keys(VISIONS).map((v) => [v, distance(simulate(x.colour, v), simulate(y.colour, v))])) }
+    out.push({ pair: [x.name, y.name], colours: [x.colour, y.colour], seen, least: Math.min(...Object.values(seen)) })
+  }
+  return out.sort((a, b) => a.least - b.least)
+}
+
+const APART = 0.07 // the seven colours of Okabe and Ito, chosen for colour-blind readers, stay 0.076 apart or more; a usual red and green fall to 0.028
+const HELP = `Usage: node colour.mjs name=colour name=colour [more] [--apart ${APART}] [--json]
+  Example: node colour.mjs success=#388e3c error=#d32f2f "warning=oklch(80% 0.16 80)"
+  --apart   distance in OKLab under which a pair is named. ${APART} is a hint, not a rule of a standard
+Exit codes: 0 no close pair, 1 pairs to look at, 2 could not compare.`
+function main(argv) {
+  const list = []
+  let apart = APART, json = false
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i]
+    if (a === '--help' || a === '-h') { console.log(HELP); return 0 }
+    if (a === '--json') json = true
+    else if (a === '--apart') { apart = Number(argv[++i]); if (!(apart > 0 && apart < 1)) throw new Error('--apart needs a number between 0 and 1.') }
+    else if (a.startsWith('--')) throw new Error(`Unknown option: ${a}\n${HELP}`)
+    else {
+      const at = a.indexOf('='), text = a.slice(at + 1), colour = parseColour(text)
+      if (!colour) throw new Error(`Cannot read this colour: ${text}`)
+      if (colour.a < 1) throw new Error(`${text} lets the background through. Give the colour people see, once laid on it.`)
+      list.push({ name: at > 0 ? a.slice(0, at) : text, colour })
+    }
+  }
+  if (list.length < 2) throw new Error(HELP)
+  const all = comparePairs(list), close = all.filter((p) => p.least < apart)
+  if (json) console.log(JSON.stringify({ method: 'Machado, Oliveira, Fernandes 2009, severity 1.0', apart, pairs: all }, null, 2))
+  else {
+    for (const { pair, colours, seen } of close) console.log(`· ${pair.join(' and ')} are close: ${Object.entries(seen).filter(([, d]) => d < apart).map(([v, d]) => `${d.toFixed(3)} ${v === 'usual' ? 'with usual sight' : `in ${v} vision (${colours.map((c) => readable(simulate(c, v))).join(', ')})`}`).join('; ')}`)
+    console.log(close.length ? `\n${close.length} of ${all.length} pairs under ${apart}, a hint. Add a word, a shape or a direct label, or move the lightness of one colour.` : `No pair under ${apart}, a hint. A colour alone still tells nothing to some people.`)
+  }
+  return close.length ? 1 : 0
+}
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try { process.exitCode = main(process.argv.slice(2)) } catch (e) { console.error(e.message); process.exitCode = 2 }
+}

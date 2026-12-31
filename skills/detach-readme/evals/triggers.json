@@ -7,5 +7,6 @@
   {"query": "Refais la page d’accueil de notre site.", "should_trigger": false},
   {"query": "Document every endpoint of this API.", "should_trigger": false},
   {"query": "Open a pull request with these changes.", "should_trigger": false},
-  {"query": "Dessine huit icônes pour l’application.", "should_trigger": false}
+  {"query": "Dessine huit icônes pour l’application.", "should_trigger": false},
+  {"query": "add a diagram to the readme showing what happens when an upload fails", "should_trigger": true}
 ]

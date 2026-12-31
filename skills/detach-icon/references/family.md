@@ -45,13 +45,23 @@ Questions to settle on the sheet, before drawing:
 ## Balance
 
 - **Same visual size, not same measurements.** A circle and a diamond must go a little beyond a square to look as large. A long object may touch two margins and leave the others.
-- **Same amount of ink.** Squint at the whole set: no icon should be a dark spot or a gap.
+- **Same amount of ink.** Squint at the whole set: no icon should be a dark spot or a gap. Compare line icons with line icons and solid ones with solid ones: a full shape always holds more ink. `check-icons.mjs --playwright` gives the figures.
+- **Same line after enlargement.** A part placed in a group with `scale(3)` has a line three times wider, though the file still says 2. Divide its `stroke-width` by the enlargement, or redraw the part at its size.
 - **Same level of detail.** If one icon has fifteen parts and its neighbour three, simplify the first. Same distance from reality too: no photo-like camera beside a stick figure.
 
 ## Drawing in SVG
 
 - One `viewBox` for all: `0 0 24 24` or `0 0 48 48` for symbols, `0 0 800 800` for detailed objects. Margin of about a twelfth.
-- For symbols, straight lines on whole or half values: at small sizes, a line between two pixels looks blurred.
+- For symbols, put the **edge** of a straight line on a whole pixel, not its centre: a line that starts between two pixels is drawn as two grey ones. The centre is therefore a whole pixel plus half the width.
+
+  | Width in pixels | Centre at a whole number plus |
+  | --- | --- |
+  | 1 | .5 |
+  | 1.5 | .75, or .25 |
+  | 1.75 | .875, or .125 |
+  | 2 | nothing |
+
+  With 1.5 or 1.75 only one of the two edges can be sharp. Choose the outer one: .75 or .875 on the left and at the top, .25 or .125 on the right and at the bottom. Count in pixels at the size the icon is shown, not in units: a frame of 48 shown at 24 halves both the width and the position. A set shown at several sizes is sharp only where the rule holds, so choose the most used one. Curves and slanted lines are soft in any case, and so are details of a drawing seen large: leave them alone.
 - `stroke-linecap` and `stroke-linejoin` identical everywhere.
 - Repeat identical parts exactly: the same arrowhead, the same head for every person.
 - Leave between two shapes at least the thickness of the line.

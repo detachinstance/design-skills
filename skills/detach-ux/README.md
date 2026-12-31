@@ -15,6 +15,7 @@ Lorsque des utilisateurs abandonnent une inscription ou se perdent avant de paye
 - « Trop d’utilisateurs abandonnent l’inscription. Où est-ce que ça bloque ? »
 - « Conçois le parcours de réservation d’une salle. »
 - « Que se passe-t-il si le paiement échoue ? »
+- « Est-il aussi simple de résilier que de s’abonner ? »
 - « Comment font les autres sites pour l’annulation ? Regarde avant de concevoir la nôtre. »
 - « Vérifie que les trois problèmes de la dernière fois sont résolus. »
 
@@ -59,6 +60,7 @@ When users drop out of a sign-up or get lost before they pay, your agent goes th
 - "Too many users drop out of our sign-up. Where do they get stuck?"
 - "Design the flow for booking a room."
 - "What happens if the payment fails?"
+- "Is it as easy to cancel as it is to subscribe?"
 - "How do other sites handle cancellations? Take a look before we design ours."
 - "Check that the three problems from last time are fixed."
 

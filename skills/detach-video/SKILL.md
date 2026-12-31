@@ -1,9 +1,9 @@
 ---
 name: detach-video
-description: "Make a short animated video file, 10 to 60 seconds, with sound: announcement, product demo, explainer; landscape, square or upright. The picture is an HTML page animated in code, recorded frame by frame as an MP4, or as a light silent loop for a web page or README, then checked. Also use to review an existing MP4: text too small or too brief, black or frozen passages, flashes, sound. The result is a film to post or send. For filmed footage that follows scrolling on a web page, use Detach-motion; for buttons, menus and page transitions, Detach-motion-effect. Not for cutting or subtitling filmed footage. — FR : Créer une courte vidéo animée avec du son (annonce, démo de produit, explication ; paysage, carré ou vertical) une boucle légère pour une page ou un README, ou contrôler un MP4 existant. Le résultat est un fichier vidéo, pas une animation de site."
+description: "Make a short animated video file, 10 to 60 seconds, with sound: announcement, product demo, explainer, real site or app filmed close; landscape, square or upright. The picture is an HTML page animated in code, recorded frame by frame as an MP4, or as a light silent loop for a web page or README, then checked. Also use to review an existing MP4: text too small or too brief, black or frozen passages, flashes, sound. The result is a film to post or send. For filmed footage that follows scrolling on a web page, use Detach-motion; for buttons, menus and page transitions, Detach-motion-effect. Not for cutting or subtitling filmed footage. — FR : Créer une courte vidéo animée avec du son (annonce, démo de produit, explication, vrai site ou appli filmés de près ; paysage, carré ou vertical) une boucle légère pour une page ou un README, ou contrôler un MP4 existant. Le résultat est un fichier vidéo, pas une animation de site."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.5.1"
+  version: "0.6.0"
 ---
 
 # Detach-video
@@ -45,6 +45,9 @@ cp <skill folder>/assets/canvas.html my-film/index.html
 | `canvas.html` | 1920 × 1080 | A place larger than the picture, which the camera travels through: an explanation, a journey, a before and after |
 | `window.html` | 1920 × 1080 | A program at work: typing, clicking, seeing the answer |
 | `phone.html` | 1080 × 1920 | An app, a message, a film for social networks |
+| `screen.html` | 1920 × 1080 | Real pages, filmed as through a camera |
+
+To film a real website or app, with close-ups and a focus that moves, read [Filming a real site or app](references/real-screen.md) before this step: the pages are captured first.
 
 For a film that should look embroidered, painted or cut out of paper, read [A handmade look](references/materials.md). `stitches.html` is a finished example.
 
@@ -136,7 +139,7 @@ Beside the film, `film.parts` keeps one piece per second, which is what makes a 
 node <skill folder>/scripts/review.mjs my-film/film.mp4 --page my-film
 ```
 
-It reports flashes, black or still passages, missing, silent or clipped sound, and loudness. With `--page`, it also measures every text marked `data-read`: its size on an upright phone, and whether there's time to read it. Mark each sentence the viewer needs, and leave the small words of a screen unmarked.
+It reports flashes, a wrong picture between two good ones, black or still passages, missing, silent or clipped sound, and loudness. With `--page`, it also measures every text marked `data-read`: its size on an upright phone, whether there's time to read it, its contrast, and whether something covers it. It names the missing fonts and lists the numbers written in the page: compare them with the agreed facts. Mark each sentence the viewer needs, and leave the small words of a screen unmarked.
 
 ✗ needs correcting. · needs a look, and may be intended. Then open the three pictures it makes: `sheet.jpg` for the whole film, `phone.jpg` at the real size of a phone, `sound.png` for the sound. Check each thing the user asked for against a precise second of the film, and look at both sides of every change of scene. The script can't tell whether the film is clear or good-looking. You can: [Checking](references/checking.md).
 

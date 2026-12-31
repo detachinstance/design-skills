@@ -49,4 +49,30 @@ When a spacing fix needs yet another exception, find where the space comes from:
 
 ## Try
 
-320 px wide, a common phone size, a large screen, text at 200%, the longest content.
+320 px wide, a common phone size, a large screen, text at 200%, the longest content. The check covers these when you ask:
+
+```sh
+node <skill folder>/scripts/check.mjs http://localhost:3000/page --edges --spacing --large-text --long-text
+```
+
+**320 px** is a 1280 px window zoomed to 400%, not only a small phone. Text must fit there without sliding sideways ([WCAG 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)). Tables, maps and diagrams may scroll in their own box.
+
+**`--edges`** reads the `min-width` and `max-width` of the page's media queries and opens the last width before each change and the first one after. Faults hide there: two rules that both apply, or neither. It tries six changes, the most used first, and names those it skipped: give them with `--sizes`. It does not read container queries.
+
+It adds a phone on its side (812 × 375) and a short zoomed window (320 × 256). Look at those screenshots: a fixed header and a fixed bar can leave two lines to read, and the check does not measure that.
+
+**`--spacing`** gives text the spacing some people set in order to read: lines at 1.5 times the text size, 2 after a paragraph, 0.12 between letters, 0.16 between words. The page does not have to look like this, but nothing may be cut or covered ([WCAG 1.4.12](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html)). The usual cause is a fixed height or a line that cannot wrap.
+
+## Read the alignment notes
+
+The check measures these and never counts them as problems, because each can be a choice. Look at the screenshot, then correct or leave.
+
+| Note | What it measured | Leave it when |
+| --- | --- | --- |
+| Almost aligned | Two left edges, one above the other, 1 to 4 px apart | A drawing was shifted to look right |
+| Uneven gaps | One gap a little different among like items. A much larger one is taken for a new group | The items differ on purpose |
+| Nested corners | A corner that does not follow the one around it. Inner radius = outer radius − distance between the edges | The inner shape has its own character |
+| Groups too close | Less space between two groups than inside them, so the eye joins the wrong things | A line or colour already separates them |
+| Weight missing from the font | A weight that no `@font-face` declares. From 600, the browser thickens a lighter one | Never for long: load the weight, or ask for one you have |
+
+It compares neighbours, not opposite ends of the page. For weights it trusts the declaration: a file that does not contain what its `@font-face` announces goes unseen.

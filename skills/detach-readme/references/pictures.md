@@ -24,6 +24,18 @@ Then fix a few things and keep them for every picture: three to five colours wit
 - **Name alone**: for a small project with nothing to show. Honest, and quick to load.
 - **Name, then the proof below at full width**: when the screenshot would be unreadable next to a title.
 
+## A diagram that tells the truth
+
+A diagram is believed more easily than a paragraph, and checked less often. So it needs more care.
+
+- **One question each.** Write it down first: "What happens to a file after I send it?" What does not answer it goes out. Two questions make two diagrams, or one diagram and a sentence.
+- **Show where it turns.** Boxes in a row teach little. The useful part is the condition that decides, written on the arrow ("over 5 MB"), or what happens when it fails ("no answer: three tries, then an email"). If everything always goes straight on, a sentence is enough.
+- **Check each arrow.** For every one, find the line of code, the setting or the document that proves it, in the direction drawn. Keep the list for the hand-over. An arrow you cannot prove is removed, or asked about. Never draw what is planned as if it existed.
+- **Read it at its real size**, in the width of the README and on a phone, as [Size](#size) explains. Over eight boxes or so, cut before you shrink.
+- **Say what is left out**, in the sentence below it: "Sign-in and logs are not shown." Otherwise readers take the diagram for the whole.
+
+Use the names of the project, spelled as in the code. When the code changes, the diagram becomes false without anyone noticing: a small one is easier to keep true.
+
 ## Which format
 
 | Picture | Format |

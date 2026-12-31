@@ -17,5 +17,11 @@
     "request": "We can only upload svg files and put them in <img> tags, no scripts allowed. Draw a mailbox icon that raises its flag when the page opens.",
     "expect": ["The delivered file contains no script and moves inside <img>", "A still file is delivered too, and used when the person asks for reduced motion", "The answer says that hover and click do not reach a drawing placed with <img>"],
     "ask": ["Is the movement understood at first sight?"]
+  },
+  {
+    "name": "five-line-icons-at-24px",
+    "request": "Draw 5 line icons for our side menu: home, orders, customers, invoices, settings. Line of 1.5, shown at 24 px. The last designer's ones looked blurry on normal screens",
+    "expect": ["At 24 px on an ordinary screen, each straight horizontal or vertical line has one edge on a whole pixel", "check-icons.mjs with --playwright finds one stroke width for the five icons, measured as drawn", "The five files share one viewBox and one kind of line end"],
+    "ask": ["Do the five look like one family, with none darker than the others?"]
   }
 ]

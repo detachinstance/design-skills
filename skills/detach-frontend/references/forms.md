@@ -57,7 +57,34 @@ Keep what the person typed in the last two cases.
 - Set the right `type`, `autocomplete` and `inputmode`, so the phone offers the right keyboard and values.
 - Use a text size of at least 16 px: below that, Safari zooms in on iPhone.
 - Enter sends the form, except in a long text field.
+- Enter also presses the **first** submit button of the form. A `<button>` without a type is one: put `type="button"` on "Remove", "Show password" and every other button that does not send.
+- `maxlength` cuts pasted text without a word, and the field stays valid. For anything people paste, accept it all, show the count and what is over, and refuse on sending.
+
+## Enter while composing
+
+In Japanese, Chinese or Korean, Enter often confirms the word being composed. A `keydown` written by hand that sends on Enter then sends half a sentence. Check first:
+
+```js
+field.addEventListener('keydown', (e) => {
+  if (e.isComposing || e.keyCode === 229) return
+  if (e.key === 'Enter' && !e.shiftKey) sendMessage()
+})
+```
+
+`keyCode` is old but still needed: [at the end of a composition, `isComposing` can already be false](https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event). The same goes for Escape, and for the arrows in a list of suggestions.
+
+## Leaving before sending
+
+**Warn** when a form has changed and is not saved. Add the `beforeunload` listener at the first change and remove it once saved.
+
+- The browser chooses the words, and shows nothing if the person has not touched the page.
+- It does not see a change of page inside an app: use the router's own guard.
+- [It is not reliable on phones](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event). It does not replace a draft.
+
+**Keep long text as a draft**, saved shortly after typing pauses and when the page is hidden (`visibilitychange`). `sessionStorage` survives a reload and stays in its tab. `localStorage` also survives closing, on a computer that may be shared. Say that a draft was restored, offer to erase it, and delete it once the server confirms.
+
+Never store passwords, one-time codes, card or bank details, identity numbers, health information or files in it: any script on the page can read it. If in doubt, leave the field out. [State](state.md) covers what can go wrong with storage.
 
 ## Try
 
-Server down, answer after thirty seconds, refusal, double click, missing script, Back button. Always against a fake response.
+Server down, answer after thirty seconds, refusal, double click, missing script, Back button, a reload halfway, a paste longer than the limit. Always against a fake response.

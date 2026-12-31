@@ -1,0 +1,8 @@
+:root { --text: #1a2233; --page: #f7f8fa; --card: #ffffff; --panel: #ffffff; }
+[data-theme="dark"] { --text: #e8ecf5; --page: #10151f; --card: #1a2130; --panel: transparent; }
+
+body { color: var(--text); background: var(--page); }
+.card { background: var(--card); }
+.panel { background: var(--panel); }
+.dashboard { --panel: #eef2f8; }
+[data-theme="dark"] .dashboard { --panel: #222b3d; }

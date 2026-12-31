@@ -125,6 +125,7 @@ try {
   r = run('image.mjs', 'measure', 'two.png', '--colour', 'left=10,10,50,50', '--colour', 'right=500,10,50,50', '--box', 'half=400,0,400,400', '--css-width', '1600', '--cut', 'edge=350,0,100,100', '--clear', '#ff0000', ...extra)
   made = JSON.parse(r.out || '[]')[0]; check('measure: colours, boxes, cut', made?.colours.map((c) => c.colour).join() === '#ff0000,#0000ff' && made.boxes[0]['page pixels'].join() === '800,0,800,800' && existsSync(made.cut[0].file), r.text)
   r = run('image.mjs', 'join', 'two.png', 'two.png', '--label', 'Before', '--label', 'After', '--shared', '400,200', '--zone', '0,0,300,200', ...extra)
+  r = run('measure-style.mjs', '--test', ...extra); check('measure-style: its own test', r.code === 0, r.text.split('\n').filter((l) => l.startsWith('✗')))
   check('join: same scale, same zone', r.code === 0 && size(join(dir, 'joined.png')).join() === '672,304', [r.text, existsSync(join(dir, 'joined.png')) && size(join(dir, 'joined.png'))])
 } finally { rmSync(dir, { recursive: true, force: true }) }
 console.log(bad ? `\n${bad} to look at` : '\nAll good')

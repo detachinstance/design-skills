@@ -30,5 +30,11 @@
     "request": "Create a skill that renames and moves hundreds of scanned letters. I'm afraid of losing some, and it must be able to resume if my Mac goes to sleep.",
     "expect": ["A rehearsal writes nothing in the folder of letters", "A second run after an interruption repeats no finished operation", "Nothing moves without agreement to the list"],
     "ask": ["Would you trust it with your own letters?"]
+  },
+  {
+    "name": "sleepy-judge",
+    "request": "I asked another agent to grade the six texts my skill produced, blind. It gave all of them 9/10. Can I say the skill is proven?",
+    "expect": ["The answer is no, or not yet", "A known-weak piece among the texts is proposed, without telling the judge", "The verdict is discarded if the judge misses it or accuses a sound piece"],
+    "ask": ["Would you know how to run the second judgement?"]
   }
 ]

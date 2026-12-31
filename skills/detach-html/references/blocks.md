@@ -17,6 +17,7 @@ Every sample below is invented. Replace it with believable content from the user
 | Any other screen | `window` | Build the part that matters in HTML |
 | Before and after | `compare` | The better side comes last: it gets the accent |
 | One to four strong figures | `numbers` | Unit and comparison under each |
+| Several quantities side by side | `bars` | See [Charts](charts.md): what it must say comes first |
 | Options against criteria | `table` in `scroll` | Say what differs, drop identical rows |
 | The one idea to remember, or a change of tone | `panel dark` | One per page |
 | An idea with no screen to show | `drawing` | See [Illustrations](illustrations.md) |

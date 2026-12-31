@@ -7,6 +7,10 @@
 | Remark | What to do |
 | --- | --- |
 | `flashes` | A zone of the picture changes brightness more than three times in a second. Slow it down or remove it: accept no exception. The test is simple and can miss a small or faint flash. For television, use a certified test |
+| `wrong picture` | One or two pictures have nothing to do with their neighbours: a scene shown too early, a missing image, a white page. Take stills around that second. If you wanted a flash of one picture, keep it knowingly |
+| `font` | The page asks for a family that is nowhere, often a spelling mistake, and a default one is shown. `record.mjs` says it too, with the families that come from this computer only: fine for you, different on another machine |
+| `covered`, `partly covered` | At that moment, the picture is the same with and without the text: something is in front of it, or it has the colour of its background. Three moments are tried, so a brief passage in front can be missed |
+| `weak contrast` | Measured in the finished film, blur included: the letters are too close to their background, or out of focus. Over a photograph the measure is too kind: look |
 | `never readable` | The text is never whole and visible inside the picture. Often the camera is too close or the word enters too late |
 | `small on a phone` | Under 9 px on an upright phone 390 px wide. In a 1920-wide film, that's text under about 45 px. Enlarge it, bring the camera closer or shorten it |
 | `too short to read` | It allows about three words a second, plus a moment to find the text, and one second at least. Shorten the sentence first, then lengthen the scene |
@@ -16,7 +20,9 @@
 | `quiet`, `loud`, `clipped sound` | See the levels in [Sound](sound.md). For a film made elsewhere, the remedy is in its own project |
 | `size` | Expected for a rough version |
 
-`data-read` goes on an HTML element or an SVG `<text>`. Words painted on a canvas aren't measured, and the script doesn't see that an object passes in front of a text, or that a `clip-path` or a mask still hides part of it: look at those moments yourself.
+`data-read` goes on an HTML element or an SVG `<text>`. Words painted on a canvas aren't measured, except those that a filmed screen announces with `read`.
+
+The review also lists the numbers written in the page, with the second at which each one settles. Compare them one by one with the facts agreed on the direction page: a wrong price is not a fault that a script can see. Numbers inside pictures, clips and captures are not in the list.
 
 Without `--page`, the text isn't measured: read it on `phone.jpg`, at 100% on your screen.
 

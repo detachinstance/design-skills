@@ -3,7 +3,7 @@ name: detach-frontend
 description: "Fix or build the interface of a website or app in code, then check the result on screen. Use for: a button, form or page that misbehaves; overflow or a layout broken on phones; missing errors; data shown too early or out of date; slow pages; content that jumps while loading; trying a screen with difficult data (long names, zero, missing images) before release; components, styles, state, tests, menus, dialogs, animation; interface code review; French prices, dates, plurals and accents. Not for inventing a visual identity, or for work limited to servers, hosting or dependencies. — FR : Réparer ou construire l’interface d’un site ou d’une application, puis vérifier le résultat à l’écran : bouton, formulaire, page, menu ou animation qui marche mal, texte qui déborde, affichage cassé sur téléphone, page lente ou qui bouge toute seule, essai avec des données difficiles, relecture de code, prix, dates, pluriels et accents."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Detach-frontend
@@ -31,10 +31,10 @@ Enter by problem or by topic, depending on the request. Open one page per sympto
 | Problem | Read |
 | --- | --- |
 | You do not know yet where it comes from | [Finding the cause](references/cause.md) |
-| Something sent gets lost, doubled or stays unanswered | [Forms](references/forms.md) |
-| Data arrives late, is missing or contradicts itself | [Waiting for data](references/waiting.md) |
+| Something typed or sent gets lost, doubled or stays unanswered | [Forms](references/forms.md) |
+| Data arrives late, is missing, contradicts itself or overwrites newer data | [Waiting for data](references/waiting.md) |
 | It overflows, overlaps or breaks on phones | [Layout](references/layout.md) |
-| A menu, a window or a button responds badly | [Interactions](references/interactions.md) |
+| A menu, a window, a message or a button responds badly, or keyboard focus gets lost | [Interactions](references/interactions.md) |
 | The page is slow to open | [Loading a page](references/loading.md) |
 | Content moves by itself, at the start or after an action | [A page that jumps](references/jumps.md) |
 
@@ -69,8 +69,9 @@ After a visible change, if Node.js and Playwright are available, run the check f
 node <skill folder>/scripts/check.mjs http://localhost:3000/page --long-text --screenshots <temporary folder>
 ```
 
-At three sizes, it looks for overflow, cut or overlapping text, covered or unnamed controls and missing images. `✗` is a problem to look at; a note is open to discussion. Open the screenshots: it does not judge alignment or looks.
+At three sizes, from 320 px, it looks for overflow, cut or overlapping text, covered or unnamed controls and missing images. `✗` is a problem to look at; a note, such as two edges 3 px apart, is open to discussion. Open the screenshots: it does not judge looks.
 
+- Before a release, or when the layout itself changed, add `--edges` (both sides of each breakpoint) and `--spacing` (wider text spacing). [Layout](references/layout.md) explains them.
 - If Playwright is outside the project, give its folder with `--playwright`. Do not install it without agreement.
 - If the data arrives late, add `--pause 2000`.
 - If it cannot run, say so and check another way.

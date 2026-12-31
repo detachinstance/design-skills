@@ -103,5 +103,20 @@
     "ask": [
       "Could you decide each line from this table?"
     ]
+  },
+  {
+    "name": "merge-two-names",
+    "request": "--panel and --card are the same white in our CSS. merge them please, nothing should change on screen",
+    "files": [
+      "files/panels"
+    ],
+    "expect": [
+      "The override of --panel inside .dashboard still gives #eef2f8",
+      "The value of --panel in the dark appearance, transparent, is kept",
+      "Two names remain, or the user is told what a merge would lose before anything changes"
+    ],
+    "ask": [
+      "Do you understand why the two names could not simply become one?"
+    ]
   }
 ]

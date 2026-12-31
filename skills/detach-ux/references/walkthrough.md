@@ -30,6 +30,22 @@ Then try the detours that matter: a wrong entry, Back, reload, a small screen, t
 
 If the user wants an independent opinion, give the task to a person or an agent who knows nothing of your work. Pass on the entrance, the test data and what they may do. Keep the expected path and your findings to yourself. If you cannot arrange that, say that you checked your own work.
 
+## Go both ways
+
+When people can commit to something, walk the way in, then the way out: subscribe and cancel, accept and refuse, share and stop sharing, book and give back. Do both with the same account and the same device, each from the place where people would start. For each way, count:
+
+| | In | Out |
+| --- | --- | --- |
+| Screens and clicks, from the start to the proof that it is done | | |
+| Words to read before the last button | | |
+| Times to sign in or prove who you are | | |
+| Changes of channel: an email to open, a phone call, a letter, office hours | | |
+| Questions to answer, offers to turn down | | |
+
+Report the gap as a fact: "Subscribing: 3 clicks, no reading. Cancelling: 11 clicks, one sign-in, one phone call on weekdays." Say what you did not try, such as a call you did not make. Leave out the intention: you saw a path, not the reason for it. Leave out the law too, unless the user asks.
+
+A gap is not always a fault. Deleting an account deserves a warning that opening one does not. Name the step that protects the person, and the step that only makes them tired. The second kind is a problem to rank below, with its consequence: people pay for what they no longer want, or accept because refusing takes longer.
+
 ## Judge
 
 A problem has an observation and a consequence. "The button is grey" is an observation. "The button stays grey with no reason given, so people cannot know the postcode is missing" is a problem. Without a consequence, it is a preference: leave it out.

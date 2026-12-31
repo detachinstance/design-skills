@@ -5,7 +5,7 @@ import { once } from 'node:events'
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import { openBrowser, openFilm, pageFile, run } from './common.mjs'
+import { fontRemarks, openBrowser, openFilm, pageFile, run } from './common.mjs'
 import { mix } from './sound.mjs'
 
 const HELP = `Usage: node record.mjs <folder or page.html> --out film.mp4 [options]
@@ -42,9 +42,11 @@ async function loop(film, page, out, fps) {
   const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(fps), '-i', '-', '-c:v', 'libwebp_anim', '-q:v', '65', '-loop', '0', '-an', tmp], { stdio: ['pipe', 'ignore', 'pipe'] })
   let log = ''; ff.stderr.on('data', (d) => { log += d }); ff.stdin.on('error', () => {})
   const done = new Promise((ok, no) => { ff.on('error', no); ff.on('close', (c) => (c ? no(new Error(`ffmpeg: ${log.trim()}`)) : ok())) }); done.catch(() => {})
-  try { for (let i = 0; i < total; i++) { await film.draw(page, i / fps); if (!ff.stdin.write(await shoot(page, film))) await Promise.race([once(ff.stdin, 'drain'), done]) } } finally { ff.stdin.end() }
+  let begin, moves = false
+  try { for (let i = 0; i < total; i++) { await film.draw(page, i / fps); const png = await shoot(page, film); begin ??= png; moves ||= !png.equals(begin); if (!ff.stdin.write(png)) await Promise.race([once(ff.stdin, 'drain'), done]) } } finally { ff.stdin.end() }
   await done; renameSync(tmp, out)
   const last = (total - 1) / fps, seam = await gap(film, page, last, 0), usual = await gap(film, page, last - 1 / fps, last), mb = statSync(out).size / 1e6
+  if (!moves) film.trouble.push('nothing moves in this loop: every picture is the same')
   if (seam > 0.02 && seam > usual * 2) film.trouble.push('the last picture does not meet the first: the loop will jump')
   if (mb > 3) film.trouble.push('heavy for a page: try a smaller --size, fewer --fps or a shorter film')
   console.log(`${out}\n${film.width} × ${film.height}, ${film.info.seconds} s in a loop, ${fps} pictures per second, ${mb.toFixed(1)} MB. No sound.`)
@@ -82,6 +84,7 @@ try {
 
   browser = await openBrowser(o.playwright)
   const film = await openFilm(browser, file, { short, seconds: o.seconds && +o.seconds }), { info, page } = film
+  const fonts = fontRemarks(film.fonts); film.trouble.push(...fonts.faults)
   if (pictures) {
     let scenes
     if (o.board) {
@@ -128,6 +131,7 @@ try {
     renameSync(ready, out)
     console.log(`${out}\n${film.width} × ${film.height}, ${info.seconds} s, ${fps} frames per second, ${(statSync(out).size / 1e6).toFixed(1)} MB. ${amount} of ${all.length} seconds recorded in ${Math.round((Date.now() - began) / 1000)} s.${level ? ` Sound: ${level.loudness} LUFS.` : ' No sound.'}`)
   }
+  if (fonts.notes.length) console.log(`Fonts: ${fonts.notes.join('; ')}.`)
   for (const t of new Set(film.trouble)) console.log(`· ${t}`)
   process.exitCode = film.trouble.length ? 1 : 0
 } catch (e) { console.error(e.message); process.exitCode = 2 } finally { await browser?.close() }

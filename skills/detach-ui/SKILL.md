@@ -1,9 +1,9 @@
 ---
 name: detach-ui
-description: "Choose the look of a website, app or component and hold it from the first screen to the last. Use for: designing a new page or component, giving a dull interface some character, comparing visual directions side by side, trying several versions of one component in the real app, redesigning or tidying an existing screen, adapting it to phones, copying a design faithfully, reviewing a design from screenshots, bringing scattered screens back together. Not for deciding the steps of a journey, for a small change already described exactly, or for bugs. — FR : Choisir l’apparence d’un site, d’une application ou d’un composant et la tenir sur tous les écrans : nouvelle page, interface sans caractère, directions à comparer, versions d’un composant à essayer, refonte, version téléphone, reproduction d’une maquette, avis sur un design, écrans à harmoniser."
+description: "Choose the look of a website, app or component and hold it from the first screen to the last. Use for: designing a new page or component, giving a dull interface some character, comparing visual directions side by side, trying several versions of one component in the real app, redesigning or tidying an existing screen, adapting it to phones, copying a design faithfully, studying a style they like and applying its spirit, reviewing a design from screenshots, bringing scattered screens back together. Not for deciding the steps of a journey, for a small change already described exactly, or for bugs. — FR : Choisir l’apparence d’un site, d’une application ou d’un composant et la tenir sur tous les écrans : nouvelle page, interface sans caractère, directions à comparer, versions d’un composant à essayer, refonte, version téléphone, reproduction d’une maquette, style aimé à étudier, avis sur un design, écrans à harmoniser."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Detach-ui
@@ -26,7 +26,8 @@ Settle this first. It decides the rest.
 - An existing product to improve: brand assets stay, accidental habits may go. Photograph it first, find the shared components, and correct at the source.
 - A new function in an existing product: the present look stays.
 - An agreed direction to continue: check only what you touch.
-- A screenshot to copy: your taste is not requested. "Copy exactly" in [Layout and screens](references/layout.md), then build.
+- Something they like, "in that spirit": a site, a poster, a film. Measure it, keep a few principles, and prove them on their subject without copying: [Studying a style](references/study-style.md). It also covers "copy this brand's site for my shop".
+- A screenshot of their own design to copy: your taste is not requested. "Copy exactly" in [Layout and screens](references/layout.md), then build.
 - An approved prototype to turn into the product: it sets the look, not the code. Rebuild it with the project's components and variables. Do not embed it, paste its styles or add a second library for the same job.
 - A single word such as "simplify", "polish" or "phone", or only the name of this skill: [Short requests](references/goals.md).
 

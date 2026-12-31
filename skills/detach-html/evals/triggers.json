@@ -5,5 +5,6 @@
   {"query": "Mets ce bilan dans un fichier html tout simple", "should_trigger": true},
   {"query": "Build our company website with a blog", "should_trigger": false},
   {"query": "Fais-moi dix diapositives", "should_trigger": false},
-  {"query": "Fix the header of index.html", "should_trigger": false}
+  {"query": "Fix the header of index.html", "should_trigger": false},
+  {"query": "une page à envoyer à l’équipe avec les chiffres des réparations par mois, en graphique", "should_trigger": true}
 ]

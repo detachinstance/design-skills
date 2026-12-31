@@ -3,7 +3,7 @@ name: detach-icon
 description: "Create a set of icons or stickers that clearly belong together, in a ready style or matched to a brand, and deliver them as clean SVG or transparent PNG files. It can also make finished icons move: one short gesture on hover, focus or click, ending on the original drawing. Use for: a custom icon set, section or feature icons with character, line, solid, cartoon, isometric, 3D, sticker, photo or animal badge icons, animated icons, adding to an existing family, cutting an icon sheet or removing its background, checking a set. Not for one ordinary interface symbol, a logo, scroll effects or page transitions. — FR : Créer une série d’icônes ou d’autocollants de la même famille, dans un style prêt à l’emploi ou accordée à une marque, en SVG ou en PNG transparent ; compléter, découper ou vérifier une série ; animer des icônes déjà dessinées, au survol ou au clic. Pas pour les effets de défilement ni les transitions de page."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Detach-icon
@@ -101,10 +101,12 @@ This default mode suits clean edges. For a shadow, a pale object or a photo, `--
 For SVG files:
 
 ```sh
-node <skill folder>/scripts/check-icons.mjs icons/
+node <skill folder>/scripts/check-icons.mjs icons/ --playwright <folder>
 ```
 
-It compares frames, colours and stroke widths, and finds text, embedded images and empty files. It cannot see a bad drawing. So also look at three views, in a browser or converted to PNG with the tools at hand (`qlmanage -t` on macOS, `rsvg-convert` elsewhere):
+It compares frames, colours and stroke widths, and finds text, embedded images and empty files. With Playwright, it measures the icons as they are drawn: the width of a line after every enlargement, the share of ink, the margins. Without it, leave out the option: widths are read as they are written, a part enlarged in its group passes unseen, and the script says what it did not measure. Correct or explain each ✗. A · about ink or margins only tells you where to look: an arrow is rightly lighter than a house.
+
+It cannot see a bad drawing. So also look at three views, in a browser or converted to PNG with the tools at hand (`qlmanage -t` on macOS, `rsvg-convert` elsewhere):
 
 1. **All together**, same size, next to the reference. Which one stands out? That one is wrong.
 2. **At real size**, on the real backgrounds, light and dark. A dark outline disappears on a dark background: plan a light border or a second version. State the smallest size at which the set still reads.

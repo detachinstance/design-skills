@@ -3,7 +3,7 @@ name: detach-motion-effect
 description: "Give interface actions a quick, clear, natural response in code: buttons, menus, dialogs, page changes, lists, numbers, drag, scroll effects. Use to add a transition, make an animation feel better, or repair one that stutters, flashes, jumps or gets stuck. Not for static layout, for a finished drawing or set of icons that should act out what it shows (detach-icon), or for movement that needs filmed or generated video. — FR : Donner aux gestes d’une interface une réponse rapide et naturelle : bouton, menu, fenêtre, changement de page, liste, glisser, défilement ; ajouter une transition ou réparer une animation saccadée, qui clignote ou se bloque."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.4.2"
+  version: "0.5.0"
 ---
 
 # Detach-motion-effect
@@ -95,7 +95,7 @@ node <skill folder>/scripts/film.mjs page.html --audit --out audit.png --playwri
 node <skill folder>/scripts/film.mjs page.html --click "#open" --playwright <folder>
 ```
 
-The first command finds the menus, dialogs, tabs and folds, tries each one quickly and slowly, and follows the focus. Run it again with `--size 390x844`. The second one slows a single action and saves its images on one sheet. `--rapid`, `--scroll` and `--timeline` film quick clicks, a scroll section with its return, and real time. Both scripts require Node.js 20; the film also needs Playwright. Details and the meaning of each remark: [Look slowly](references/check.md).
+The first command finds the menus, dialogs, tabs and folds, tries each one quickly and slowly, and follows the focus. Run it again with `--size 390x844`. The second one slows a single action and saves its images on one sheet. `--rapid`, `--scroll` and `--timeline` film quick clicks, a scroll section with its return, and real time. `--stutter 600` counts the dropped images on a slower processor, before and after a repair. Both scripts require Node.js 20; the film also needs Playwright. Details and the meaning of each remark: [Look slowly](references/check.md).
 
 Open the sheet and look for: a white edge, squeezed text, a jump on the first or last image, two copies of the same thing, a moment of emptiness.
 
@@ -103,7 +103,7 @@ Correct every ✗. Read the other remarks: some describe a choice. Do not remove
 
 Then use it at normal speed: ten quick clicks, a reversal halfway, the keyboard, a phone. The sheet shows faults. Only the hand can tell whether it feels right.
 
-If something is wrong, read [Repairs](references/repairs.md).
+If something is wrong, or the user sends a screen recording of a fault, read [Repairs](references/repairs.md).
 
 ## 7. Hand over
 

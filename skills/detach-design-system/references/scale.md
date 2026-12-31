@@ -35,7 +35,7 @@ A line with nothing to examine leaves the calculation, and the rest is brought b
 
 Several remarks on one component count as one faulty component.
 
-The same files always give the same score for the script's part. The agent's part may move from one review to the next. To compare two dates, compare the lines, with the same exclusions and the same version of this skill. Version 0.2 gave more points to coding agents, and version 0.3 reads more languages, so scores from two versions do not compare: to have both, run the present version on the old commit.
+The same files always give the same score for the script's part. The agent's part may move from one review to the next. To compare two dates, compare the lines, with the same exclusions and the same version of this skill. Version 0.2 gave more points to coding agents, version 0.3 reads more languages, and version 0.4 no longer takes points for a surface that stays dark with its text, so scores from two versions do not compare: to have both, run the present version on the old commit.
 
 ## What counts as a fault
 
@@ -44,7 +44,7 @@ The same files always give the same score for the script's part. The agent's par
 - **Repeated without a name**: three times or more.
 - **Unreadable**: under 4.5, or 3 for large text (24 px, or 18.66 px in bold), following [WCAG 2.2, 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum). Disabled elements are exempt.
 - **Focus removed** and nothing drawn instead ([2.4.7](https://www.w3.org/TR/WCAG22/#focus-visible)).
-- **Forgotten in an appearance**: a name for a text, a background or a border that keeps its value while others change.
+- **Forgotten in an appearance**: a name for a text, a background or a border that keeps its value while others change. If a text and its background are declared together, both stay, and can be read together, they are only worth a look.
 - **Undefined or unused name**: `var(--x)` with no fallback and no declaration anywhere, or a name nothing uses. If the package is published, an unused name is only worth a look.
 - **Silent option**: an option with neither a `/** comment */` above it, nor its name in the documentation of its component. Those everybody knows, such as `children`, `className` or `onClick`, are left out.
 - **Unknown option, value or component**: an example or a page uses what the component does not declare. A component that accepts more than it lists is not judged, and neither is an example presented as a mistake.

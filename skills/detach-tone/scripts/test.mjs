@@ -1,7 +1,10 @@
 // Tries the checker on sentences with a known answer. Usage: node test.mjs
 import { spawnSync } from 'node:child_process'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { check } from './check-text.mjs'
+import { check, compare } from './check-text.mjs'
 
 const long = (w) => w + ' the cat sat on the mat'.repeat(6) + '.'
 const cases = [
@@ -40,11 +43,41 @@ for (const [name, text, expected] of cases) {
   const got = check(text).map((r) => r.type)
   verdict(got.join() === expected.join(), name, JSON.stringify(check(text)))
 }
+// What a rewriting lost or added. Written as "gone link", "new number"…
+const before = "L'atelier a lieu le 12 mars 2026 à Nantes. Il dure deux jours et coûte 1 200 € par personne.\nMaëlle Kervran a formé 14 équipes. Selon l'enquête, il peut réduire les erreurs d'environ 3,5 %.\n\n« On relit moins, et mieux », dit Paul Vidal. Voir [le programme](https://exemple.fr/programme)."
+const swap = (...pairs) => pairs.reduce((t, [a, b]) => { if (!t.includes(a)) throw new Error('absent: ' + a); return t.replace(a, b) }, before)
+const changes = [
+  ['nothing changed', before, before, []],
+  ['other spelling, same facts', before, swap(['deux jours', '2 jours'], ['1 200 €', '1200 euros'], ['14 équipes', 'quatorze équipes'], ['3,5 %', '3,5 pour cent'], ["Selon l'", 'D’après l’']), []],
+  ['other order', before, before.split('\n\n').reverse().join('\n\n'), []],
+  ['another date', before, swap(['12 mars 2026', '13 mars 2026']), ['gone date', 'new date']],
+  ['another unit', before, swap(['deux jours', 'deux semaines']), ['gone number', 'new number']],
+  ['a hedge lost', before, swap(['peut réduire', 'réduit']), ['gone hedging']],
+  ['a lost link and a lost name', before, swap(['[le programme](https://exemple.fr/programme)', 'le programme'], ['Paul Vidal', 'un élève']), ['gone link', 'gone name']],
+  ['an improved quotation', before, swap(['moins, et mieux', 'moins, et bien mieux']), ['gone quotation', 'new quotation']],
+  ['an invented customer', before, swap(['14 équipes', '14 équipes chez Orange']), ['new name']],
+  ['English facts', 'On March 12, 2026, Ana Ruiz trained 1,200 people. It may help some of them, up to 40%.', 'Ana Ruiz trained 1,300 people on 12 March 2026. It helps 40% of them.', ['gone hedging', 'gone hedging', 'gone hedging', 'gone number', 'new number']],
+  ['a translation keeps the facts', before.split('\n\n')[0], 'The workshop takes place on March 12, 2026 in Nantes. It lasts two days and costs €1,200 per person.\nMaëlle Kervran has trained 14 teams. According to the survey, it may reduce errors by about 3.5%.', []],
+  ['a common word that only opens a sentence', 'The team is in the room.', 'Les écrans sont prêts. The GIF is here for you.', ['new name']],
+  ['code, list numbers and the modal May', 'The team is here.\n\n1. Open it\n\n```\nport 8080\n```', 'The team is here.\n\n1. Open it\n2. Close it\n\n```\nport 9090\n```', []],
+]
+for (const [name, a, b, expected] of changes) { const got = compare(a, b); verdict(got.map((x) => `${x.change} ${x.type}`).sort().join() === expected.join(), name, JSON.stringify(got)) }
+verdict(compare(before, swap(['3,5 %', '4 %'])).find((x) => x.change === 'gone')?.lines.join() === '2', 'line of what vanished')
 verdict(check('The page.\n\nIt is here.\n\nWe utilize the page.')[0]?.line === 5, 'line number')
 const run = (args, input) => spawnSync(process.execPath, [fileURLToPath(new URL('./check-text.mjs', import.meta.url)), ...args], { input, encoding: 'utf8' })
 verdict(run(['-'], 'We utilize the page.').status === 1, 'remark, code 1')
 verdict(run(['-'], 'We use the page.').status === 0, 'nothing, code 0')
 verdict(run(['nowhere.md']).status === 2, 'missing file, code 2')
 verdict(run(['-', '--lang', 'de'], 'x').status === 2, 'unknown language, code 2')
+const dir = mkdtempSync(join(tmpdir(), 'check-text-'))
+try {
+  const [a, b] = ['a.md', 'b.md'].map((f) => join(dir, f))
+  writeFileSync(a, before); writeFileSync(b, swap(['12 mars', '13 mars']))
+  const r = run([b, '--against', a])
+  verdict(r.status === 1 && /gone\s+date: 12 mars 2026/.test(r.stdout) && /new\s+date: 13 mars 2026/.test(r.stdout), '--against, code 1', r.stdout + r.stderr)
+  verdict(run(['-', '--against', a], before).status === 0, '--against, the same text on the standard input, code 0')
+  verdict(JSON.parse(run([b, '--against', a, '--json']).stdout)[0].against.changes.length === 2, '--against, for a program')
+  verdict([[b, '--against', join(dir, 'no.md')], [a, '--against', a], [a, b, '--against', a]].every((x) => run(x).status === 2), '--against without a usable original, code 2')
+} finally { rmSync(dir, { recursive: true, force: true }) }
 console.log(failed ? `\n${failed} failed` : `\nAll good`)
 process.exitCode = failed ? 1 : 0

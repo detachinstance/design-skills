@@ -57,6 +57,18 @@ To open an unknown height, `grid-template-rows` from `0fr` to `1fr` works with a
 - Write the steps as a function of the position. A one-time trigger leaves the page in the wrong state on the way back.
 - The content stays readable if the animation never starts.
 
+## Removing an animation
+
+The movement is only part of it. Remove what was built around it as well, or the page keeps waiting for something that no longer comes:
+
+- **The hidden start.** `opacity: 0`, an offset or a `clip-path` left in the CSS keeps the content invisible for good.
+- **The end events.** With `animation: none` or a transition of 0 s, `animationend` and `transitionend` never arrive. What they did (remove the element, unlock the page, open the next step) must happen directly.
+- **The matching timers.** A `setTimeout` of 300 ms that followed the exit is now an empty wait, during which a click may land on the old element.
+- **The delayed focus.** Move the focus as soon as the element is there.
+- The rest: `will-change`, `inert`, "is closing" classes and states, unused `@keyframes`, a library loaded only for this.
+
+Search for the class, the keyframes and the duration, then try the action once with the mouse and once with the keyboard. The same faults appear when reduced motion simply cuts the animation.
+
 ## Reduced motion
 
 With `prefers-reduced-motion: reduce`, keep the information and remove slides, zooms, parallax and loops. A short fade is often acceptable. Check that the final state still arrives when the animation is cut.

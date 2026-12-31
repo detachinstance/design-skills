@@ -2,7 +2,7 @@
 
 > Read to go beyond the basic screenshot command, to prepare images, or when a script does not start.
 
-Three scripts, no installation besides Node 20 and Playwright. They look for Playwright in the project. Otherwise give its folder with `--playwright`. You do not need to read their source: `--help` lists every option. They end with 0 when all is well, 1 when there is something to look at, 2 when they could not work. None replaces a file: a new number is added, except `compare.mjs --force`.
+Four scripts, no installation besides Node 20 and Playwright. They look for Playwright in the project. Otherwise give its folder with `--playwright`. You do not need to read their source: `--help` lists every option. They end with 0 when all is well, 1 when there is something to look at, 2 when they could not work. None replaces a file: a new number is added, except `compare.mjs --force`.
 
 If your environment has its own tool for one of these tasks, use it, but keep the checks of `shoot.mjs`, which ordinary screenshot tools do not make.
 
@@ -59,6 +59,19 @@ node <skill>/scripts/image.mjs join before.png after.png --label Before --label 
 - `prepare` never enlarges and never changes the original. Run it from the root of the site, so that the paths in the tag are right. Fill in `alt`. It reads still images: an animated one keeps its first frame only.
 - `measure` gives the middle colour of a zone, so choose a zone without text.
 - `join`: if the images have different scales, measure the same element in each, not the whole image, and give the widths with `--shared 240,300`.
+
+## measure-style.mjs
+
+```sh
+node <skill>/scripts/measure-style.mjs url https://example.org --sizes 1440x900,390x844 --hover 12 --out work/source
+node <skill>/scripts/measure-style.mjs image poster.jpg --crop 0,0,1200,1600 --colours 6 --out work/source
+```
+
+It writes `style.json`, `palette.png` and, for a page, screenshots and `hover.png`; for an image, `flat.png`, redrawn with only the colours found. Use `--block host` to refuse requests to a service, and `--test` to try the script on itself. It ends with 1 when a figure may be wrong, for example a cookie window left open, and with 2 on a login or error page. How to use the figures: [Studying a style](study-style.md).
+
+- "Drawn" is the font people see. "Asked" is what the style sheet wanted.
+- The shares of a page include its photographs. `colours in the code` gives the colours that were chosen.
+- `grain` compares images only at the same size and compression.
 
 ## compare.mjs
 

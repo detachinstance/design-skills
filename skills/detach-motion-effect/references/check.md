@@ -13,6 +13,7 @@ It needs Node.js 20 and Playwright (`--playwright <folder>` if it is not in the 
 | And the first display? | No action: `film.mjs page.html --frames 16` |
 | Does it survive an impatient hand? | `--rapid ".toggle"`: five clicks, 70 ms apart |
 | Is this section really a function of the scroll? | `--scroll ".story"`: eleven images from 0 to 100 %, back at 50 %, then a direct arrival at 50 %. The three pictures of the middle must agree |
+| It stutters: by how much, and is the repair better? | `--click "#open" --stutter 600`: dropped images and long tasks on a slower processor. [How to read it](repairs.md#it-stutters-by-how-much) |
 | What happens in real time? | `--timeline 2000@".strip"`: loops, timers, scripts, cropped on one element |
 
 `--out` names the sheet, `--json` gives the result to another program. The script ends with 0, with 1 if there is a problem (✗), or 2 if it could not run. A remark with a dot does not change the exit code: read it, it may be intended.

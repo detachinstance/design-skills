@@ -56,7 +56,7 @@ Votre agent contrôle le design system, puis le reste du code. Il applique les r
 
 Pour chaque pays de l’Union européenne, mais aussi pour la Norvège, la Suisse et le Royaume-Uni, il indique le meilleur taux de conformité encore possible. Si des défauts empêchent d’être totalement conforme, il rappelle la loi, l’autorité qui la fait respecter et l’amende maximale.
 
-Il mesure d’abord le contraste entre vos couleurs, dans chaque mode. Il examine ensuite les composants un par un : images sans texte alternatif, boutons sans nom, actions impossibles au clavier, zones cliquables trop petites. Chaque défaut est accompagné du numéro des critères concernés.
+Il mesure d’abord le contraste entre vos couleurs, dans chaque mode. Il peut aussi simuler le daltonisme, pour repérer les couleurs que certains utilisateurs ne distinguent pas. Il examine ensuite les composants un par un : images sans texte alternatif, boutons sans nom, actions impossibles au clavier, zones cliquables trop petites. Chaque défaut est accompagné du numéro des critères concernés.
 
 Ce contrôle n’est pas un audit : une partie des critères se vérifie seulement sur de vraies pages, avec un clavier et un lecteur d’écran. Il ne donne donc pas votre taux réel, et ne remplace pas un avis juridique.
 
@@ -78,7 +78,7 @@ Si vous avez aussi le code, il compare les couleurs, les tailles et les composan
 
 ### Limites
 
-La note porte sur les fichiers lus. Elle ne dit ni si le design est réussi, ni si le produit est entièrement accessible.
+La note porte sur les fichiers lus. Elle ne dit ni si le design est réussi, ni si le produit est entièrement accessible. Le calcul a changé avec la version 0.4 : une note plus ancienne n’est pas comparable.
 
 Le script d’analyse fonctionne sur votre ordinateur, sans rien envoyer. Il nécessite Node.js 20. Il ne lit ni Stylus, ni XAML, ni les valeurs calculées par un programme. Les options d’un composant échappent à la vérification si leur type est défini dans un autre fichier. La comparaison avec Figma passe par le serveur MCP que vous avez choisi.
 
@@ -140,7 +140,7 @@ Your agent checks the design system, then the rest of the code. It follows the r
 
 For every country in the European Union, plus Norway, Switzerland and the United Kingdom, it gives the best compliance rate still possible. If faults rule out full compliance, it reminds you of the law, who enforces it and the highest fine.
 
-It starts by measuring the contrast between your colours in every mode. Then it goes through your components one by one: images without alt text, buttons without a name, actions a keyboard can't reach, click areas that are too small. Each problem comes with the numbers of the criteria it breaks.
+It starts by measuring the contrast between your colours in every mode. It can also simulate colour blindness, to find colours some users can't tell apart. Then it goes through your components one by one: images without alt text, buttons without a name, actions a keyboard can't reach, click areas that are too small. Each problem comes with the numbers of the criteria it breaks.
 
 This isn't an audit. Some criteria can only be tested on real pages, with a keyboard and a screen reader, so you won't get your actual rate, and none of this is legal advice.
 
@@ -162,7 +162,7 @@ If you have the code too, it compares colours, sizes and components with the one
 
 ### Limits
 
-The score covers the files it read. It won't tell you whether the design is good, or whether the whole product is accessible.
+The score covers the files it read. It won't tell you whether the design is good, or whether the whole product is accessible. The calculation changed in version 0.4, so older scores aren't comparable.
 
 The analysis script runs on your computer and sends nothing. It needs Node.js 20. It doesn't read Stylus, XAML or values calculated by a program. Component options aren't checked if their type is defined in another file. The Figma comparison goes through the MCP server you chose.
 

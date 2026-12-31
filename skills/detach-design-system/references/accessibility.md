@@ -67,6 +67,14 @@ Choose what the design system decides. A page audit checks the others.
 | Are name, role and state given for each control, and messages announced? | 4.1.2, 4.1.3 |
 | Can a movement longer than five seconds be stopped? Does anything flash more than three times a second? | 2.2.2, 2.3.1 |
 
+For the first question, compare the colours of states and of chart series two by two, as people with a complete colour blindness see them:
+
+```sh
+node <skill>/scripts/colour.mjs success=#388e3c error=#d32f2f warning=#f9a825
+```
+
+Give the values of one appearance at a time. The program simulates the three forms, protan, deutan and tritan, with the method of [Machado, Oliveira and Fernandes, 2009](https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html), then names the pairs less than 0.07 apart in OKLab. No standard sets that number. It is a hint: a palette chosen for colour-blind readers passes, and a usual red and green do not. `--apart` changes it. For tritan vision, the rarest, the simulation is rougher. A pair that passes still needs a word, a shape or a label beside the colour: WCAG 1.4.1 asks for that, not for a distance.
+
 Write what you tried, with what: browser, keyboard, screen reader. "Read, not tried" is an honest answer.
 
 Cannot be judged from a design system, only from pages: titles, languages of passages, headings, order of reading, captions, several ways to reach a page, consistent navigation and help, repeated entry, signing in.

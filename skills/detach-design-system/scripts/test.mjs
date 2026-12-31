@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SCALE, added, audit, repairs } from './audit.mjs'
-import { contrast, distance, parseColour, readable } from './colour.mjs'
+import { comparePairs, contrast, distance, parseColour, readable, simulate } from './colour.mjs'
 import { checkJudged } from './check-system.mjs'
 import { page, problems } from './board.mjs'
 import { LAWS, accessProblems, countries } from './laws.mjs'
@@ -23,6 +23,20 @@ const faults = (name, files, expected, options) => { const got = found(run(files
 verdict(readable(parseColour('hsl(217 91% 60%)')) === '#3c83f6', 'hsl', readable(parseColour('hsl(217 91% 60%)')))
 verdict(distance(parseColour('oklch(62.8% 0.2577 29.23)'), parseColour('#ff0000')) < 0.002, 'oklch', readable(parseColour('oklch(62.8% 0.2577 29.23)')))
 verdict(contrast(parseColour('#000'), parseColour('white')) === 21 && parseColour('#12345') === null && parseColour('rgb(1 2)') === null, 'contrast, and values that are not colours')
+
+{
+  // Published results: the vignette "Color Vision Deficiency Emulation" of the R package colorspace, deutan(rainbow(11, end = 2/3)).
+  const from = '#FF0000 #FF6600 #FFCC00 #CCFF00 #66FF00 #00FF00 #00FF66 #00FFCC #00CCFF #0066FF #0000FF'.split(' '), to = '#A39000 #B8A400 #F2D820 #FFEC35 #F5DB39 #EFD63A #EBD773 #DDDAD0 #93B3FE #0067FC #003DFB'.toLowerCase()
+  const seen = (v, l) => l.map((c) => readable(simulate(parseColour(c), v))).join(' ')
+  verdict(seen('deutan', from) === to, 'colour blindness: eleven published results', seen('deutan', from))
+  verdict(['protan', 'deutan', 'tritan'].map((v) => seen(v, ['#ff0000', '#808080'])).join() === '#6d5f00 #808080,#a39000 #808080,#ff000f #808080', 'colour blindness: red in the three forms, and a grey that does not move')
+  const call = (...a) => spawnSync(process.execPath, [fileURLToPath(new URL('./colour.mjs', import.meta.url)), ...a], { encoding: 'utf8' })
+  const close = call('success=#388e3c', 'error=#d32f2f')
+  verdict(close.status === 1 && close.stdout.includes('deutan') && !close.stdout.includes('usual sight'), 'a red and a green that meet', close.stdout + close.stderr)
+  verdict(call('#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7').status === 0, 'quiet: a palette made for colour-blind readers')
+  verdict(call('a=#388e3c', 'b=#d32f2f', '--apart', '0.02').status === 0 && call('a=#12').status === 2 && call('a=#fff', 'b=#0008').status === 2 && call('a=#fff', 'b=#000', '--apart', 'x').status === 2, 'another distance, and colours that cannot be compared')
+  verdict(comparePairs(['#111', '#eee', '#121212'].map((c) => ({ name: c, colour: parseColour(c) })))[0].pair.join() === '#111,#121212', 'the closest pair comes first')
+}
 
 /* Values */
 const root = ':root{--ink:#1a2233;--card-surface:#ffffff;--space-m:16px;--radius:8px}.u{color:var(--ink);background:var(--card-surface);padding:var(--space-m);border-radius:var(--radius)}'
@@ -63,6 +77,20 @@ faults('a link without any ring', { 'a.jsx': 'const A=()=><a className="outline-
 faults('quiet: ring drawn by a pseudo-element or a parent, heading that only a script reaches', { 'a.css': '.a b:focus-visible{outline:0}.a b:focus-visible::after{outline:2px solid}.c i:focus{outline:0}.c:focus-within{outline:2px solid}.d u:focus{outline:0}.d:has(u:focus-visible){outline:2px solid}.e h2{outline:0}' }, [])
 const dark = ':root{--x-text:#111;--x-border:#ccc;--brand:#0a7}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--x-text:#eee}}.a{color:var(--x-text);border-color:var(--x-border);fill:var(--brand)}'
 faults('a border forgotten in dark, a brand colour that stays', { 'a.css': dark }, ['--x-border missing in dark'])
+{
+  const page = ':root{--a-text:#1a2233;--a-bg:#ffffff;--tip-text:#f3f5f9;--tip-bg:#10151f}[data-theme="dark"]{--a-text:#e8ecf5;--a-bg:#10151f}body{color:var(--a-text);background:var(--a-bg)}', tip = '.tip{color:var(--tip-text);background:var(--tip-bg)}'
+  const at = (css) => { const r = run({ 'a.css': css }); return [found(r).join(), r.findings.filter((f) => f.check === 'modes' && f.level === 'look').map((f) => f.subject + f.places.length).join(), r.scale.find((l) => l.key === 'modes').lost].join('|') }
+  verdict(at(page + tip) === '|--tip-text stays in dark2|0', 'a tooltip that stays dark, text and background, is only worth a look', at(page + tip))
+  verdict(at(page.replace('#f3f5f9', '#333333') + tip).startsWith('.tip,--tip-text missing in dark,--tip-bg missing in dark|'), 'the same, unreadable, is a fault', at(page.replace('#f3f5f9', '#333333') + tip))
+  verdict(at(page + tip + '.x{color:var(--tip-text);background:var(--a-text)}').includes('--tip-text missing in dark'), 'a text also used on a background that changes is a fault', at(page + tip + '.x{color:var(--tip-text);background:var(--a-text)}'))
+  const apart = at(page.replace('--tip-bg', '--hole-bg') + '.y{color:var(--tip-text)}.z{background:var(--hole-bg)}')
+  verdict(apart.startsWith('--hole-bg missing in dark,--tip-text missing in dark|') || apart.startsWith('--tip-text missing in dark,--hole-bg missing in dark|'), 'two names never used together are faults', apart)
+}
+{
+  const twins = (extra) => found(run({ 'a.css': ':root{--card:#ffffff;--panel:#ffffff}.a{background:var(--card)}.b{background:var(--panel)}' + extra }), 'look').filter((x) => x.includes(' ~ ')).join()
+  verdict(twins('') === '--panel ~ --card' && twins('.d{--panel:#eee;--card:#eee}') === '--panel ~ --card', 'two names with one value everywhere', twins(''))
+  verdict([ '.d{--panel:#eee}', '.d{--card:#eee}', '@media (min-width:9px){.d{--panel:#eee}}', '.d{--panel:#eee;--card:#ddd}', '.dark{--panel:#111;--card:transparent}' ].every((x) => twins(x) === ''), 'quiet: a block or an appearance gives one of them another value')
+}
 faults('dark declared twice', { 'a.css': dark + '[data-theme=dark]{--x-text:#ddd;--x-border:#333}' }, [])
 verdict(found(run({ 'a.css': dark + '[data-theme=dark]{--x-text:#ddd;--x-border:#333}' }), 'look').includes('--x-text two dark values'), 'two different dark values')
 verdict(run({ 'a.css': '@theme{--color-ink:oklch(20% 0.02 260)}.a{padding:3px}' }).names[0].kind === 'colour', 'Tailwind @theme')

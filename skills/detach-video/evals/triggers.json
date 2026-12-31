@@ -14,5 +14,11 @@
   {"query": "my mascot looks dead in the clip, can it breathe and blink", "should_trigger": true},
   {"query": "Un rideau qui s’ouvre quand on arrive sur la page d’accueil", "should_trigger": false},
   {"query": "dominoes loader while the page is loading", "should_trigger": false},
-  {"query": "Draw our mascot in three poses", "should_trigger": false}
+  {"query": "Draw our mascot in three poses", "should_trigger": false},
+  {"query": "film our website, but like a real camera close to the screen, not a screen recording", "should_trigger": true},
+  {"query": "Fais un petit film de notre site en ligne, avec des gros plans et le flou qui se déplace", "should_trigger": true},
+  {"query": "20s video touring our app's real screens, for the launch post", "should_trigger": true},
+  {"query": "Take a full-page screenshot of our home page at double density", "should_trigger": false},
+  {"query": "Enregistre mon écran pendant que je remplis le formulaire", "should_trigger": false},
+  {"query": "Make the hero of our site blur in the distance when I scroll", "should_trigger": false}
 ]

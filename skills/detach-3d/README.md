@@ -16,6 +16,7 @@ Votre agent crée une image, un petit film ou des icônes animées en 3D avec Bl
 - « Mets notre flacon en scène sur un fond rose, au format vertical. »
 - « Crée l’image d’un gâteau tricoté pour la couverture. »
 - « Voici le modèle 3D de notre lampe : filme-la dans une chambre, la nuit. »
+- « Montre l’intérieur de notre enceinte : les pièces s’écartent une à une. »
 - « Anime ces trois icônes en 3D, en boucle et sur fond transparent, pour notre page d’accueil. »
 
 ### Installation
@@ -66,6 +67,7 @@ Your agent makes 3D pictures, short films and animated icons with Blender, and y
 - "Put our bottle on a pink set, in vertical format."
 - "Make a picture of a knitted cake for the cover."
 - "Here's the 3D model of our lamp. Film it in a bedroom at night."
+- "Show what's inside our speaker, with the parts moving apart one by one."
 - "Animate these three icons in 3D for our home page: looping, transparent background."
 
 ### Install

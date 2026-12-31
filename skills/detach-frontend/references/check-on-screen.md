@@ -26,6 +26,7 @@
 - It blocks requests other than `GET`, so nothing is sent to the real service. A page that reads its data with `POST` will look incomplete. Only add `--allow-writes` with a test server.
 - It may report an intended effect, such as a title cut by the edge. Check it, then skip it with `--ignore`.
 - It looks at the page once loaded. What moves on the way there is measured by `scripts/jumps.mjs`, see [A page that jumps](jumps.md).
+- Its notes on alignment, spacing, corners and font weights are measurements, not faults. [Layout](layout.md) says how to read them, and explains `--edges` and `--spacing`.
 - "Nothing broken" means nothing among the points checked.
 
 ## Comparing with a reference

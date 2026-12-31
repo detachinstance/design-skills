@@ -1,0 +1,11 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Atelier</title>
+<style>body{margin:0;background:#14213d}#film{position:relative;width:1920px;height:1080px;overflow:hidden;background:#14213d;color:#fff;font:700 120px/1.1 'Avennir Nextt',sans-serif}p{position:absolute;left:140px;margin:0;white-space:nowrap}.block{position:absolute;left:100px;top:690px;width:1500px;height:200px;background:#fca311}#dot{position:absolute;top:960px;width:60px;height:60px;background:#fff}</style>
+<div id="film"><p style="top:140px" data-read>Atelier du samedi</p><p style="top:340px" data-read>Prix : <span id="price">0</span> €</p><p style="top:540px" data-read>Encore 25 places</p><p style="top:720px" data-read>Inscription libre</p><div class="block"></div><i id="dot"></i></div>
+<script>
+const $ = (s) => document.querySelector(s)
+window.film = { width: 1920, height: 1080, seconds: 6, draw(t) {
+  $('#price').textContent = Math.round(450 * Math.min(1, t / 1.2))
+  $('#dot').style.left = `${100 + 1600 * t / 6}px`
+  $('#film').style.background = Math.abs(t - 3.4) < 0.01 ? '#fff' : ''
+} }
+</script></html>

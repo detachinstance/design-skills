@@ -64,12 +64,16 @@ Le script signale :
 - les images manquantes et les erreurs JavaScript ;
 - les espaces insécables oubliées.
 
-Trois options permettent d’aller plus loin :
+Il relève aussi les éléments presque alignés, les écarts irréguliers et les arrondis mal assortis. Ce sont des points à regarder, pas forcément des défauts.
+
+Cinq options permettent d’aller plus loin :
 
 | Option | Effet |
 | --- | --- |
 | `--long-text` | Teste la page avec des textes plus longs |
 | `--large-text` | Teste la page avec des caractères deux fois plus grands |
+| `--spacing` | Teste la page avec des lettres et des lignes plus espacées, un réglage prévu par les règles d’accessibilité |
+| `--edges` | Teste la page aux largeurs où la mise en page change, sur un téléphone à l’horizontale et avec un zoom de 400 % |
 | `--screenshots images` | Enregistre une capture de chaque écran dans le dossier `images` |
 
 Un second script, `jumps.mjs`, mesure ce qui bouge tout seul sur une page. Il l’ouvre avec une connexion lente, sur téléphone et sur ordinateur, puis indique les éléments déplacés et de combien de pixels :
@@ -146,12 +150,16 @@ The script reports:
 - missing images and JavaScript errors;
 - missing non-breaking spaces in French text.
 
-Three options go further:
+It also lists items that are almost aligned, uneven gaps and rounded corners that don't match. These are things to look at, not necessarily faults.
+
+Five options go further:
 
 | Option | Effect |
 | --- | --- |
 | `--long-text` | Tests the page with longer text |
 | `--large-text` | Tests the page with text twice the size |
+| `--spacing` | Tests the page with wider letter and line spacing, which accessibility rules expect pages to handle |
+| `--edges` | Tests the page at the widths where its layout changes, on a phone held sideways and at 400% zoom |
 | `--screenshots images` | Saves a screenshot of each screen in the `images` folder |
 
 A second script, `jumps.mjs`, measures what moves by itself on a page. It opens the page on a slow connection, on mobile and desktop, then tells you which elements moved and by how many pixels:

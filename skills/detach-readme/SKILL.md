@@ -3,7 +3,7 @@ name: detach-readme
 description: "Make the README of a GitHub repository clear and good-looking: what it says, in which order, and its pictures (title image, diagrams, screenshots, short GIF). Use to write, rework, shorten or review a README, or to create only an image for one. Not for a website, reference documentation or an icon set. — FR : Rendre le README d’un dépôt GitHub clair et agréable : contenu, ordre, image de titre, schémas, captures et courtes animations. Aussi pour relire un README ou créer une seule image."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Detach-readme
@@ -60,7 +60,7 @@ Remove what serves only the maintainers, such as test commands, file trees and i
 
 Read [Pictures](references/pictures.md) before making one.
 
-A picture earns its place if it shows something words would explain badly: the result, a relation between parts, a before and after. One real screenshot beats three decorations.
+A picture earns its place if it shows something words would explain badly: the result, a relation between parts, a before and after. One real screenshot beats three decorations. In a diagram, check each arrow against the source, and say what is left out.
 
 Suggest a picture made with a paid tool only if a real one would not do. Give the price if you know it, and wait for agreement.
 

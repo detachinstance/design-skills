@@ -17,6 +17,7 @@ Votre agent réalise une courte vidéo animée, avec du son : annonce, démonst
 - « Fais une démo animée à partir de ces captures. »
 - « Raconte cette anecdote en dix secondes, sous la forme d’une broderie qui prend vie. »
 - « Vérifie que cette vidéo reste lisible sur téléphone. »
+- « Filme notre site en vingt secondes pour annoncer la nouvelle version. »
 
 ### Installation
 
@@ -40,13 +41,15 @@ Votre agent :
 
 Trois points de départ sont fournis : un grand décor que la caméra parcourt, une fenêtre d’ordinateur et un téléphone. La vidéo peut être en paysage, carrée ou verticale, en 1080p comme en 4K. Pour corriger un passage, inutile de tout réenregistrer.
 
+Votre agent peut aussi filmer votre site ou votre application. La caméra s’approche d’un détail, laisse le reste dans le flou, puis passe au plan suivant. Seules les pages que vous avez le droit de montrer sont filmées : les pages de connexion et de paiement sont exclues, et aucun formulaire n’est envoyé. Si des visages apparaissent, demandez l’accord des personnes concernées.
+
 Vous pouvez aussi demander un rendu fait main : broderie, papier découpé, peinture. Votre agent compose alors l’image point par point, ou trait par trait.
 
 Les scènes peuvent s’enchaîner derrière un rideau, un volet ou un coup de peinture. Votre agent sait aussi monter une réaction en chaîne, où chaque objet fait tomber le suivant, et donner vie à un personnage qui respire et cligne des yeux.
 
 Les dix effets sonores sont générés par le skill : vous n’avez aucun droit d’auteur à payer. La musique et la voix sont à fournir. Le volume de la musique baisse automatiquement dès que la voix commence.
 
-Le contrôle fonctionne avec n’importe quel MP4. Il signale les images noires ou figées, les flashs trop rapprochés et les problèmes de son. Pour une vidéo créée avec le skill, il mesure aussi la taille des textes et leur temps d’affichage.
+Le contrôle fonctionne avec n’importe quel MP4. Il signale les images noires, figées ou étrangères à la scène, les flashs trop rapprochés et les problèmes de son. Pour une vidéo créée avec le skill, il mesure aussi la taille des textes et leur temps d’affichage, et signale une police manquante ou un texte caché.
 
 Pour illustrer une page ou un README, demandez plutôt une boucle : une image animée légère, sans son, qui recommence sans coupure visible. Votre agent peut aussi incruster les sous-titres d’un fichier `.srt` ou tracer un trajet sur une carte.
 
@@ -71,6 +74,7 @@ Your agent makes a short animated video with sound: an announcement, a product d
 - "Make an animated demo from these screenshots."
 - "Tell this story in ten seconds, as embroidery that comes to life."
 - "Check that this video is readable on a phone."
+- "Film our website in twenty seconds to announce the new version."
 
 ### Install
 
@@ -94,13 +98,15 @@ Your agent:
 
 There are three starting points: a large canvas the camera travels across, a computer window and a phone. Videos can be landscape, square or vertical, in 1080p or 4K. If one section needs fixing, only that section is recorded again.
 
+Your agent can also film your website or app. The camera moves in on a detail, leaves the rest out of focus, then cuts to the next shot. It only films pages you're allowed to show: sign-in and payment pages are left out, and no form is ever sent. If people's faces appear, ask for their consent first.
+
 You can also ask for a handmade look, such as embroidery, cut paper or paint. Your agent then builds the picture stitch by stitch, or stroke by stroke.
 
 Scenes can change behind a curtain, a shutter or a stroke of paint. Your agent can also build a chain reaction, where each object knocks over the next, or bring a character to life so it breathes and blinks.
 
 The skill generates its ten sound effects itself, so there are no rights to clear. You supply any music or voice-over, and the music gets quieter automatically when the voice comes in.
 
-The final check works on any MP4. It spots black or frozen passages, rapid flashes and sound problems. For videos made with the skill, it also measures how large the text is and how long it stays on screen.
+The final check works on any MP4. It spots black or frozen passages, stray frames, rapid flashes and sound problems. For videos made with the skill, it also measures how large the text is and how long it stays on screen, and flags missing fonts and hidden text.
 
 For a web page or a README, ask for a loop instead: a small, silent animation that repeats with no visible cut. Your agent can also burn in subtitles from an `.srt` file or trace a route on a map.
 

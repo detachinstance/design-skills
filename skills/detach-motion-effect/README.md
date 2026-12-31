@@ -16,6 +16,7 @@ Menu saccadé, fenêtre bloquée, bouton sans réaction : votre agent corrige l
 - « Le menu se bloque quand je clique vite. »
 - « Ajoute une transition entre la liste et la fiche. »
 - « On ne dirait pas que le bouton a réagi, corrige ça. »
+- « Voici un enregistrement de mon écran : trouve l’image où ça saute. »
 
 ### Installation
 
@@ -41,6 +42,8 @@ Votre agent peut aussi animer une icône pour montrer ce qu’elle fait : un mar
 
 Le skill comprend aussi des exemples à adapter : boutons, listes, pages, défilement, gestes, récompenses et conversations avec une IA.
 
+Quand une animation saccade, votre agent compte les images perdues, avant et après la correction. La mesure se fait avec un processeur ralenti volontairement : elle ne remplace pas un essai sur un vrai téléphone.
+
 Les captures au ralenti nécessitent Node.js 20 et [Playwright](https://playwright.dev). Pour une vidéo qui suit le défilement, utilisez [Detach-motion](../detach-motion/README.md#français).
 
 ### Licence
@@ -59,6 +62,7 @@ Your agent fixes menus that stutter, windows that freeze and buttons that don't 
 - "The menu freezes when I click fast."
 - "Add a transition between the list and the detail page."
 - "You can't tell the button was pressed. Fix it."
+- "Here's a recording of my screen. Find the frame where it jumps."
 
 ### Install
 
@@ -83,6 +87,8 @@ Your agent:
 Your agent can also animate an icon so it shows what it does, like a bookmark that swings or an arrow that lands. For longer waits, it can add a loading animation, such as a row of dominoes or a rolling block.
 
 The skill also includes examples to adapt: buttons, lists, pages, scrolling, gestures, rewards and AI chats.
+
+When an animation stutters, your agent counts the dropped frames before and after the fix. The processor is slowed down on purpose for this test, but you still need to try the page on a real phone.
 
 Slow-motion recordings require Node.js 20 and [Playwright](https://playwright.dev). For a video that follows scrolling, use [Detach-motion](../detach-motion/README.md#english).
 

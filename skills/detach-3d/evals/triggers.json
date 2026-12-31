@@ -9,5 +9,7 @@
   {"query": "Ajoute une musique et un titre à cette vidéo", "should_trigger": false},
   {"query": "Let visitors rotate the shoe on our product page", "should_trigger": false},
   {"query": "Fais avancer ce clip quand on fait défiler la page", "should_trigger": false},
-  {"query": "Prepare this part for 3D printing", "should_trigger": false}
+  {"query": "Prepare this part for 3D printing", "should_trigger": false},
+  {"query": "exploded view of our speaker, the parts come out one by one and then it closes again", "should_trigger": true},
+  {"query": "Dessine la notice de montage de ce meuble, vue éclatée au trait", "should_trigger": false}
 ]

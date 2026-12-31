@@ -14,6 +14,8 @@ Look for the limit in this order: the database schema, the server's validation, 
 - **The data forbids it**: leave it out. A 300-character name is not a fault if the column stops at 80.
 - **No limit found**: say so, and choose a long value that a person could really have.
 
+Try both sides of each limit: a value exactly at it, and one past it. At the limit everything must hold. One past must be refused with a message, never cut in silence or answered with an error page.
+
 Units differ. `maxlength` counts most emoji as two or more, while a `varchar(80)` in PostgreSQL counts characters.
 
 ## 2. Choose the values
@@ -68,6 +70,14 @@ node <skill folder>/scripts/check.mjs "http://localhost:3000/members?data=diffic
 ```
 
 It finds what overflows, is cut or overlaps, and missing images. It does not notice « 0 membres », the word `null` or a wrong initial: read the screenshots for those.
+
+### Open, save, reopen
+
+If the screen edits these values, take each one, open its form, save **without changing anything**, then reopen it. Compare what is stored before and after, not what is displayed.
+
+Saving nothing must change nothing. The usual losses: `null` becomes an empty string, `01000` loses its zero, `12,50` becomes 12, a date moves back a day, a line break or an outside space goes, `&` becomes `&amp;`, a value missing from the list becomes the first choice, a long text is cut. Setting a value by script passes over `maxlength`, so an old long value looks fine until someone edits it.
+
+Use a test server, or a fake response that keeps what it receives. If a change is intended, such as trimming spaces, check that a second save changes nothing more.
 
 ## 5. Repair
 

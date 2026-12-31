@@ -3,7 +3,7 @@ name: detach-design-system
 description: "Review the design system of a web or mobile project: colours, sizes, fonts and spaces used by name, consistent components, documentation, dark mode, readiness for coding agents. Scores it out of 100, line by line, then makes the repairs the user chooses. Also checks code against WCAG, EN 301 549, RGAA and other European accessibility rules, compares it with a Figma file through MCP, writes component pages, creates a first small system from existing CSS, and checks pull requests. Not for inventing a visual style, building one component or fixing a bug. — FR : Évaluer le design system d’un projet web ou mobile, avec une note sur 100 expliquée et les réparations par ordre d’intérêt. Aussi pour contrôler l’accessibilité (WCAG, RGAA, règles européennes), comparer Figma et le code, documenter les composants, créer un premier système à partir du CSS, ou contrôler chaque pull request."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Detach-design-system

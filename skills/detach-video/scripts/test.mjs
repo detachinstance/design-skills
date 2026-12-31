@@ -1,10 +1,10 @@
-// Tries the sound and the flash detector on made-up material. With --browser, also records small films and reviews them.
+// Tries the sound and the flash detector on made-up material. With --browser, also captures a made-up site, records small films and reviews them.
 import { spawnSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { flashes, readingTime } from './review.mjs'
+import { contrast, flashes, readingTime, strangers } from './review.mjs'
 import { EFFECTS, measure, mix, writeEffects } from './sound.mjs'
 
 const dir = mkdtempSync(join(tmpdir(), 'video-test-')), here = (f) => fileURLToPath(new URL(f, import.meta.url))
@@ -22,6 +22,16 @@ try {
   verdict(!flashes(film((f, x) => ((x + f) % 8 < 4 ? 230 : 20)), 30).length, 'stripes that travel are not flashes')
   verdict(!flashes(film((f) => 100 + (f % 2) * 8), 30).length, 'grain is not a flash')
   verdict(readingTime(1) === 1 && readingTime(8) > 2.5, 'reading time')
+
+  // One wrong picture: a square travels over a grey ground, and picture 30 or pictures 30 and 31 are something else.
+  const walk = (odd = () => null, step = 1, count = 60) => Buffer.concat(Array.from({ length: count }, (_, f) => Buffer.from(Array.from({ length: 2304 * 3 }, (_, i) => { const x = Math.floor(i / 3) % 64, y = Math.floor(i / 192); return odd(f, i % 3, x) ?? (y > 8 && y < 28 && (x - f * step + 6400) % 64 < 16 ? 220 : 90) }))))
+  verdict(JSON.stringify(strangers(walk((f) => (f === 30 ? 255 : null)))) === '[{"frame":30,"long":1}]', 'one white picture is found, with its number')
+  verdict(strangers(walk((f) => (f === 30 || f === 31 ? 0 : null)))[0]?.long === 2, 'two wrong pictures in a row are found')
+  verdict(strangers(walk((f, c, x) => (f === 30 && x < 20 && c === 0 ? 250 : null))).length === 1, 'a wrong colour in a part of the picture is found')
+  verdict(!strangers(walk()).length && !strangers(walk(undefined, 5)).length, 'a square that travels, even fast, is not')
+  verdict(!strangers(walk((f, c, x) => (f >= 30 ? (x * 4) % 256 : null))).length, 'a cut is not')
+  const ink = (a, b) => Buffer.from(Array.from({ length: 3000 }, (_, i) => (Math.floor(i / 3) % 6 ? b : a)))
+  verdict(contrast(ink(0, 255)) > 20 && contrast(ink(150, 190)) < 2, 'contrast in the picture')
 
   // Sound
   const files = writeEffects(join(dir, 'fx')); verdict(files.length === Object.keys(EFFECTS).length && files.every((f) => { const m = measure(f).peak; return m > -8 && m < -2 }), 'every effect is audible and does not clip')
@@ -51,6 +61,7 @@ try {
     const story = (color) => [`<div id="a" style="position:absolute;left:0;top:0;width:40px;height:360px;background:${color}"></div><video src="../clip.mp4" muted data-at="1" style="position:absolute;left:500px;top:0;width:64px;height:64px"></video><p id="t" data-read style="position:absolute;left:100px;top:200px;margin:0;font:60px sans-serif;color:#fff">Read me now</p><p data-read id="s" style="position:absolute;left:100px;top:300px;margin:0;font:12px sans-serif;color:#fff">tiny words here</p>`,
       `const film = Film({ width: 640, height: 360, seconds: 3 }); film.scene('One', 0, 1.5); film.scene('Two', 1.5, 3); film.move('#a', { at: 0, for: 2, ease: 'linear', from: { x: 0 }, to: { x: 400 } }); film.move('#t', { at: 0.5, for: 0.01, to: { opacity: 0 } }); film.sound('pop', 1); film.start()`]
     page('one', ...story('#ffffff'))
+    const beside = (out, ...a) => run('record.mjs', ...a, '--out', out, '--size', '360', '--fps', '20', ...more)
     r = run('record.mjs', 'one', '--out', 'one.mp4', '--size', '360', '--fps', '20', ...more)
     const info = existsSync(join(dir, 'one.mp4')) ? JSON.parse(spawnSync('ffprobe', ['-v', 'error', '-count_frames', '-show_streams', '-of', 'json', join(dir, 'one.mp4')], { encoding: 'utf8' }).stdout).streams : []
     verdict(r.status === 0 && +info[0]?.nb_read_frames === 60 && info[1]?.codec_type === 'audio', '3 s at 20 per second give 60 pictures and sound', r.stdout + r.stderr)
@@ -79,6 +90,44 @@ try {
     verdict(lit(0.2) < 5 && lit(0.7) > 60 && lit(1.2) < 5, 'a subtitle shows during its time only', `${lit(0.2)} ${lit(0.7)} ${lit(1.2)}`)
     verdict(existsSync(join(dir, 'cap/sheet.jpg')) && !existsSync(join(dir, 'still/sheet.jpg')), 'several stills give one sheet')
     r = run('record.mjs', 'one', '--out', 'one.webp', '--size', '360', '--fps', '10', ...more); verdict(r.status === 1 && /will jump/.test(r.stdout), 'a loop that does not close is reported', r.stdout + r.stderr)
+    verdict(!/nothing moves/.test(r.stdout), 'a loop that moves is not called still', r.stdout)
+    page('frozen', '<p style="color:#fff">x</p>', 'Film({ width: 640, height: 360, seconds: 1 }).start()')
+    r = run('record.mjs', 'frozen', '--out', 'frozen.webp', '--size', '360', '--fps', '10', ...more); verdict(r.status === 1 && /nothing moves in this loop/.test(r.stdout), 'a loop in which nothing moves is reported', r.stdout + r.stderr)
+
+    // Fonts, covered texts, numbers, a white picture in a real film
+    const p = 'position:absolute;margin:0;color:#fff;white-space:nowrap;', cover = (x, y, w) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:70px;background:#345"></div>`
+    page('traps', `<p data-read style="${p}left:20px;top:10px;font:50px 'No Such Fontt',sans-serif">Behind a block</p>${cover(0, 5, 640)}<p data-read style="${p}left:20px;top:90px;font:50px sans-serif">Half of this one</p>${cover(0, 85, 200)}<p data-read style="${p}left:20px;top:170px;font:50px sans-serif">Seen 25 seats</p><p id="n" style="${p}left:20px;top:250px;font:50px sans-serif">0</p><i id="m" style="position:absolute;top:340px;width:20px;height:20px;background:#fff"></i>`,
+      `const film = Film({ width: 640, height: 360, seconds: 3 }); film.count('#n', { at: 0, for: 1, to: 480 }); film.move('#m', { at: 0, for: 3, ease: 'linear', from: { x: 0 }, to: { x: 600 } }); film.each((t) => { document.body.style.background = document.querySelector('#film').style.background = Math.abs(t - 2) < 0.02 ? '#f0f' : '#000' }); film.start()`)
+    r = beside('traps.mp4', 'traps'); verdict(r.status === 1 && /No Such Fontt/.test(r.stdout), 'a font that exists nowhere is named', r.stdout + r.stderr)
+    const seen = JSON.parse(run('review.mjs', 'traps.mp4', '--page', 'traps', '--json', ...more).stdout), said = (type, words) => seen.found.some((f) => f.type === type && f.detail.includes(words))
+    verdict(said('covered', 'Behind a block') && said('partly covered', 'Half of this') && !seen.found.some((f) => /covered/.test(f.type) && /Seen 25/.test(f.detail)), 'a text behind a block is found, a free one is not', JSON.stringify(seen.found))
+    verdict(said('wrong picture', '2.00 s') && seen.found.filter((f) => f.type === 'wrong picture').length === 1, 'the wrong picture is found in a film, with its second', JSON.stringify(seen.found))
+    verdict(seen.numbers.some((n) => n.text === 'Seen 25 seats') && seen.numbers.some((n) => n.text === '480') && seen.numbers.length === 2, 'the numbers are listed, not the steps of a counter', JSON.stringify(seen.numbers))
+    page('stack', `<p style="font:40px 'Segoe Nowhere',Arial,'Liberation Sans','DejaVu Sans',sans-serif;color:#fff">a</p><p style="font:40px sans-serif">b</p>`, 'Film({ width: 640, height: 360, seconds: 1 }).start()')
+    r = beside('stack.mp4', 'stack'); verdict(r.status === 0 && /Fonts: .*Segoe Nowhere/.test(r.stdout), 'a chosen list of system fonts is told, not refused', r.stdout + r.stderr)
+
+    // Speed on both sides of a cut: pixels between two close moments
+    page('cut', '<i id="a"></i><i id="b"></i>', `const film = Film({ width: 640, height: 360, seconds: 2 }); const speed = (from, to, ease, t) => (film.part(t + 0.0005, from, to, ease) - film.part(t - 0.0005, from, to, ease)) / 0.001; film.each(() => { document.title = [speed(0.4, 1, 'in', 0.999), speed(1, 1.6, 'out', 1.001), speed(1, 1.8, 'out', 1.001)].join() }); film.start()`)
+    const { openBrowser, openFilm } = await import('./common.mjs'), own = await openBrowser(more[1])
+    try {
+      const v = (await (await openFilm(own, join(dir, 'cut/index.html'))).page.title()).split(',').map(Number)
+      verdict(v[1] / v[0] > 1.3 && Math.abs(v[2] / v[0] - 1) < 0.02, 'speeds meet at a cut when "out" lasts a third longer than "in"', v.join(' '))
+    } finally { await own.close() }
+
+    // A filmed screen: a page with a sharp grid, one text, and a place to avoid
+    ff('-f', 'lavfi', '-i', 'color=white:s=1600x1200', '-vf', "geq=lum='if(mod(floor(X/20)+floor(Y/20),2),255,0)':cb=128:cr=128", '-frames:v', '1', join(dir, 'grid.png'))
+    const grid = `const SCREENS = { g: { src: 'data:image/png;base64,${readFileSync(join(dir, 'grid.png')).toString('base64')}', w: 800, h: 600, scale: 2, boxes: { left: { x: 200, y: 280, w: 40, h: 40, text: 'Left word', size: 30 }, right: { x: 560, y: 280, w: 40, h: 40, text: 'Right word', size: 30 } }, avoid: [{ x: 0, y: 0, w: 40, h: 40, why: 'secret' }] } };`
+    const filmed = (name, shots) => { page(name, '', ''); copyFileSync(here('../assets/screen.js'), join(dir, name, 'screen.js')); writeFileSync(join(dir, name, 'index.html'), readFileSync(join(dir, name, 'index.html'), 'utf8').replace('<script></script>', `<script src="screen.js"></script><script>${grid} const film = Film({ width: 640, height: 360, seconds: 2 }), screen = Screen(film, SCREENS, { lens: 50, grain: 0 }); ${shots}; film.start()</script>`)) }
+    filmed('lens', `screen.shot('g', { from: 0, to: 2, start: { aim: ['left', 'right'], fill: .72, turn: 20 }, focus: [{ on: 'left' }, { on: 'right', at: .8, for: .4 }], read: ['left', 'right'] })`)
+    r = run('record.mjs', 'lens', '--still', '0.5,1.5', '--out', 'lens-out', '--size', '360', ...more)
+    const detail = (t, x) => { const b = ff('-i', join(dir, `lens-out/at-${t}s.png`), '-vf', `crop=60:60:${x}:150,format=gray`, '-f', 'rawvideo', '-'); return Math.max(...b) - Math.min(...b) }
+    verdict(r.status === 0 && detail(0.5, 60) > detail(0.5, 500) + 60 && detail(1.5, 500) > detail(1.5, 60) + 60, 'the focus goes from one element to the other, and blur comes from distance', `${r.stdout + r.stderr} ${[detail(0.5, 60), detail(0.5, 500), detail(1.5, 60), detail(1.5, 500)]}`)
+    r = beside('lens.mp4', 'lens'); const read = JSON.parse(run('review.mjs', 'lens.mp4', '--page', 'lens', '--json', ...more).stdout).texts
+    verdict(r.status === 0 && read?.length === 2 && read[0].from === 0 && read[0].seconds < 1.3 && read[1].from > 0.8, 'a filmed text counts as readable only while it is sharp', JSON.stringify(read) + r.stdout + r.stderr)
+    filmed('edges', `screen.shot('g', { from: 0, to: 1, start: { aim: { x: 0, y: 0, w: 300, h: 200 }, fill: 1.4, turn: 30 } }); screen.shot('g', { from: 1, to: 2, start: { aim: 'left', fill: .9 } })`)
+    r = run('record.mjs', 'edges', '--still', '0.5', '--out', 'edges-out', '--size', '360', ...more)
+    verdict(r.status === 1 && /beyond the edge/.test(r.stdout) && /secret/.test(r.stdout) && /too close/.test(r.stdout), 'edge of the page, forbidden place and lack of points are reported', r.stdout + r.stderr)
+    r = run('capture-site.mjs', '--test', ...more); verdict(r.status === 0, 'capture of a site', r.stdout + r.stderr)
     writeFileSync(join(dir, 'plain.html'), '<style>body{margin:0;background:#000}i{position:absolute;width:40px;height:1080px;background:#fff;animation:a 1s linear both}@keyframes a{to{transform:translateX(1000px)}}</style><i></i>')
     r = run('record.mjs', 'plain.html', '--seconds', '1', '--out', 'plain.mp4', '--fps', '20', ...more); verdict(r.status === 0 && pixel(join(dir, 'plain.mp4'), 0.5, 520, 100)[0] > 240, 'a page with CSS animations only', r.stderr)
   }

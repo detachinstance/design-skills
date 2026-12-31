@@ -3,7 +3,7 @@ name: detach-3d
 description: "Make a 3D picture, a short 3D film (3 to 15 seconds) or animated 3D icons with Blender, entirely in code and without opening its window: product on a set, little scene, seamless loop, transparent background, object in clay, paper, wool, wood, glass or metal. Also use to light, film or animate the user's own .glb or .blend model. Use when the request mentions 3D, Blender, a render or a miniature world. Flat icons go to Detach-icon; text, music, a voice or editing to Detach-video; an image sequence that follows scrolling to Detach-motion. Not for 3D that visitors turn in a web page, printing or technical drawing. — FR : Créer avec Blender, entièrement par le code, une image 3D, un petit film ou des icônes 3D animées : objet mis en scène, monde miniature, boucle, fond transparent, ou animation d’un modèle .glb ou .blend. Pas pour la 3D manipulable dans une page web, ni pour l’impression 3D."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Detach-3d
@@ -58,7 +58,7 @@ cp -r <skill folder>/assets/starter my-scene
 - `LOOP = True` declares a film that repeats. `TRANSPARENT = True` removes the background, and the film becomes a `.webp`.
 - One unit is one centimetre of a small object. Lamps and focus in the kit are set for that size.
 
-[Movement](references/movement.md) covers weight, timing and reactions. [Light and camera](references/light.md) covers the rest of the picture. Something behaves strangely? [Blender traps](references/blender.md).
+[Movement](references/movement.md) covers weight, timing, reactions, and taking an object apart to show what is inside. [Light and camera](references/light.md) covers the rest of the picture. Something behaves strangely? [Blender traps](references/blender.md).
 
 ## 4. Look, and repair three things
 

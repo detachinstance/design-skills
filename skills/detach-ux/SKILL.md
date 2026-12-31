@@ -3,7 +3,7 @@ name: detach-ux
 description: "Find the simplest way for people to finish a task in a website or app, before the screens are built or when a journey goes wrong. Use for: designing a new flow, shortening a sign-up or a checkout, finding where people get stuck, mistaken actions, lost work, errors and interruptions, reviewing a prototype, studying how other products handle the same task, checking that a past problem is solved. Not for colours, layout or code fixes that are already decided. — FR : Trouver le chemin le plus simple pour accomplir une tâche sur un site ou dans une application : nouveau parcours, inscription ou commande à raccourcir, blocages, erreurs de manipulation, travail perdu, relecture d’une maquette, étude de ce que font d’autres produits."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Detach-ux
@@ -83,6 +83,8 @@ A small, harmless task needs none of this. Say so and move on.
 ### 7. Try to break it
 
 Walk your own journey as four people: one in a hurry who reads only buttons, one who made a wrong choice two steps ago, one who comes back tomorrow on a phone, and one who cannot use a mouse. Change the journey, not the instructions, when one of them is lost.
+
+If it commits people to something, such as a subscription or a consent, walk the way out too, and count both: [Go both ways](references/walkthrough.md#go-both-ways).
 
 Then return to the last scene. Remove every step, button, sketch, branch or recovery that goes past it.
 

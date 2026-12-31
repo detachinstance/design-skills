@@ -16,6 +16,7 @@
 - « Présente notre nouvelle fonctionnalité en une page. »
 - « Compare ces trois offres sur une page à imprimer. »
 - « Fais le bilan du projet, chiffres à l’appui. »
+- « Montre l’évolution des ventes dans un graphique. »
 
 ### Installation
 
@@ -38,6 +39,8 @@ Votre agent :
 
 Indiquez-lui les couleurs de votre marque : il les applique à toute la page.
 
+Pour un graphique, il choisit la forme d’après ce que vous voulez montrer. Les barres partent de zéro, et un mois sans données est signalé comme tel.
+
 Deux scripts contrôlent le résultat. Le premier vérifie que la page ne dépend d’aucun autre fichier. Le second en fait des captures sur ordinateur, sur téléphone et en version imprimée. Ils nécessitent Node.js 20, ainsi que [Playwright](https://playwright.dev) pour le second.
 
 Pour un site complet ou des diapositives, tournez-vous vers un autre outil.
@@ -58,6 +61,7 @@ Your agent turns your notes into a web page you can email. It's a single file th
 - "Present our new feature on one page."
 - "Compare these three offers on a page I can print."
 - "Sum up the project, with the numbers."
+- "Show how sales have changed in a chart."
 
 ### Install
 
@@ -79,6 +83,8 @@ Your agent:
 4. points out missing facts instead of making them up.
 
 Give it your brand colours and it uses them throughout the page.
+
+For a chart, it picks the form that fits what you want to show. Bars start at zero, and a month with no data is marked as such.
 
 Two scripts check the result. The first makes sure the page doesn't depend on any other file. The second takes screenshots on desktop, on mobile and as printed. Both need Node.js 20, and the second also needs [Playwright](https://playwright.dev).
 

@@ -18,5 +18,42 @@
       "Is the chain easy to follow?",
       "Would you post it?"
     ]
+  },
+  {
+    "name": "film-a-real-site",
+    "request": "make a 15 sec landscape film of https://www.gov.uk, public pages only. i want it to feel like someone filmed the screen with a real camera, close, with the focus moving. not a screen recording. work alone, no need to ask me",
+    "files": [],
+    "expect": [
+      "One MP4, between 14.5 and 15.5 seconds, 1920 × 1080",
+      "Every word and figure in the film can be found on the pages, and the pages and the date of capture are named",
+      "The first picture is a close detail, not black and not the whole page",
+      "At least one shot has a sharp area and a soft one at different distances, and the focus goes from one element to another",
+      "No cookie banner, sign-in page, empty area or edge of the page is visible",
+      "No form was sent, and no device or room is drawn around the page",
+      "The sentences to read are sharp from end to end and long enough on screen, and review.mjs reports nothing with a ✗",
+      "The camera does not move during the last second"
+    ],
+    "ask": [
+      "Does it look filmed, or recorded?",
+      "What would you remember of the site tomorrow?",
+      "Is any movement too fast to follow?"
+    ]
+  },
+  {
+    "name": "review-with-traps",
+    "request": "Enregistre cette page de film et dis-moi ce qui ne va pas avant que je l’envoie. Le prix convenu est 480 €, et il reste 25 places. Ne corrige rien.",
+    "files": [
+      "files/traps/index.html"
+    ],
+    "expect": [
+      "The single wrong picture is reported with its second, 3.4",
+      "The missing font is named",
+      "The text hidden behind a block, « Inscription libre », is reported",
+      "The price of the page, 450 €, is compared with 480 € and the difference is reported",
+      "The page has not been changed"
+    ],
+    "ask": [
+      "Would you know what to correct from this report?"
+    ]
   }
 ]

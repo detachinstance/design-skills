@@ -8,6 +8,7 @@
 - [Preparing a round](#preparing-a-round)
 - [Recording a run](#recording-a-run)
 - [Comparing](#comparing)
+- [Is the judge awake?](#is-the-judge-awake)
 - [Traps in the comparison](#traps-in-the-comparison)
 - [Does it trigger?](#does-it-trigger)
 - [Learning from a failure](#learning-from-a-failure)
@@ -103,6 +104,19 @@ Give the page to the user. It displays texts, images, sounds, videos and web pag
 Then wait. A skill changed while somebody is judging it is no longer the one they judged.
 
 For taste, a program verifies only size, format, number and whether the files open. Another agent may describe the differences. It does not vote in the user's place. Turn the answers into general rules. Do not copy the winning result into the skill.
+
+## Is the judge awake?
+
+An agent that judges without knowing who made what may still approve everything, or find a fault in each piece to look useful. Test it with the same round:
+
+1. Take a result you know well and damage it in one way that matters: a wrong total, a missing step, a promise the material does not support. Write down the fault, and check that it shows.
+2. Slip it among the others, with the same kind of name and the same length. Do not tell the judge that there is a trap, nor how many pieces are good.
+3. Also know which pieces are sound: an ordinary one, verified by a program or by the user.
+4. Read what the judge says of these pieces before the rest.
+
+Discard the whole verdict if the judge misses the weak piece, or accuses the sound ones of serious faults they do not have. Do not keep the part that suits you: a judge who missed that fault has probably missed others. Rewrite the question more precisely, take a fresh agent and a different trap, and judge again. After two failures, give the pieces to a person.
+
+Say in the report that there was a trap, and whether it was seen. A judge who passes is only awake: on taste, the user still decides. Take the trap out before showing the results or counting the figures.
 
 ## Traps in the comparison
 

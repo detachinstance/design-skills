@@ -22,6 +22,30 @@ export function pageFile(given) {
   return file
 }
 
+// Runs in the page. For each text, follows its list of families as the browser does, down to the first one that exists.
+// Returns those that no font file of the page provides: "missing" ones, and "local" ones, which this computer has and another may not.
+function usedFonts() {
+  const GENERIC = /^(serif|sans-serif|monospace|cursive|fantasy|math|emoji|system-ui|ui-.*|-apple-system|BlinkMacSystemFont)$/i, pen = document.createElement('canvas').getContext('2d')
+  const bare = document.createElement('div'); bare.style.all = 'initial'; document.body.append(bare); const usual = getComputedStyle(bare).fontFamily; bare.remove()
+  const own = new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/^["']|["']$/g, '').toLowerCase())), known = new Map(), missing = new Map(), local = new Set()
+  const width = (family) => { pen.font = `60px ${family}`; return pen.measureText('mmmMMMiiWWlli0123&@').width }
+  // An unknown family leaves the three substitutes as they are.
+  const here = (name) => { if (!known.has(name)) known.set(name, ['serif', 'sans-serif', 'monospace'].some((g) => Math.abs(width(`${JSON.stringify(name)}, ${g}`) - width(g)) > 0.01)); return known.get(name) }
+  for (const e of document.body.querySelectorAll('*')) {
+    if (/^(SCRIPT|STYLE|TEMPLATE)$/.test(e.tagName) || ![...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) continue
+    const list = getComputedStyle(e).fontFamily; if (list === usual) continue
+    const names = list.match(/"[^"]*"|'[^']*'|[^,]+/g).map((n) => n.trim().replace(/^["']|["']$/g, '')).filter(Boolean), lost = []
+    let shown; for (const n of names) { if (GENERIC.test(n)) break; if (own.has(n.toLowerCase())) { shown = n; break } if (here(n)) { shown = n; local.add(n); break } lost.push(n) }
+    for (const n of lost) missing.set(n, shown ?? missing.get(n) ?? null)
+  }
+  return { missing: [...missing], local: [...local] }
+}
+// What to say about them: a family with nothing chosen after it is a fault, one followed by another is a choice.
+export const fontRemarks = ({ missing, local }) => ({
+  faults: missing.filter(([, other]) => !other).map(([name]) => `the font “${name}” is neither beside the page nor on this computer: a default one replaces it. Check its spelling, or give its file with @font-face`),
+  notes: [...missing.filter(([, other]) => other).map(([name, other]) => `“${name}” is missing, “${other}” is used`), ...(local.length ? [`from this computer only: ${local.join(', ')}`] : [])],
+})
+
 // Opens the film at its own size. "seconds" is only needed for a page that has CSS animations and no window.film.
 export async function openFilm(browser, file, { short, seconds } = {}) {
   const trouble = [], address = pathToFileURL(file).href + '#record'
@@ -44,9 +68,10 @@ export async function openFilm(browser, file, { short, seconds } = {}) {
   if (!(info.seconds > 0 && info.seconds <= 180)) throw new Error('The film must last between 0 and 180 seconds.')
   const scale = short ? short / Math.min(info.width, info.height) : 1
   await page.close(); page = await open({ width: info.width, height: info.height })
+  const fonts = await page.evaluate(usedFonts)
   const width = Math.round(info.width * scale), height = Math.round(info.height * scale)
   if (width % 2 || height % 2) throw new Error(`${width} × ${height}: a film needs even numbers on both sides. Choose another --size.`)
-  return { page, info, trouble, width, height, scale, another: () => open({ width: info.width, height: info.height }), draw: (p, t) => p.evaluate((at) => window.film.draw(at), t) }
+  return { page, info, trouble, fonts, width, height, scale, another: () => open({ width: info.width, height: info.height }), draw: (p, t) => p.evaluate((at) => window.film.draw(at), t) }
 }
 
 export function run(tool, args, options = {}) {

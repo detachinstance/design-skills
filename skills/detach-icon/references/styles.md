@@ -13,6 +13,7 @@ What a style does not say follows [The family](family.md): margins, angles, shar
 **Text**: Drawn with one technical pen on an open sheet. The line keeps one width, 1.75 units out of 24, with round tips. Each outline is interrupted once, as if the pen had been lifted. Nothing is coloured in.
 
 - Ink `#16324f`. The interruption is 2.5 units long, always at the lower right: this is the habit of the set
+- At 24 px, centre the straight lines at .875 on the left and at the top, .125 on the right and at the bottom (3.875 and 20.125, for example): the outer edge falls on a pixel and stays sharp. [The family](family.md#drawing-in-svg) explains why
 - Corners 3, so the drawing stays supple. Four strokes are enough; a fifth must replace another
 - Fails when two lines run closer than 2.5 units: they merge at 20 px
 
@@ -20,7 +21,7 @@ What a style does not say follows [The family](family.md): margins, angles, shar
 
 **Text**: Sprayed through a metal stencil: whole shapes in one ink, cut into two or three islands by narrow straight gaps. Square ends, crisp edges, even ink.
 
-- Ink `#b3261e`. Gaps 1.25 wide, all vertical
+- Ink `#b3261e`. Gaps 1.25 wide, all vertical, each starting on a whole unit so that one of its edges is sharp at 24 px
 - Corners 1. No part smaller than 3 units, and no hole other than the gaps when it can be avoided
 - Fails when a gap separates something that must stay joined, like a handle from its cup. Also tiring by the dozen: keep it for a menu or a few marks
 

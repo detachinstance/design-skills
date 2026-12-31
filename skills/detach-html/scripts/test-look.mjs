@@ -1,9 +1,9 @@
-// Opens the base, the blocks and faulty pages in a browser. Usage: node test-look.mjs [--playwright <folder>] [--keep <folder>]
+// Opens the base, the blocks, the charts and faulty pages in a browser. Usage: node test-look.mjs [--playwright <folder>] [--keep <folder>]
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { loadPlaywright, look } from './look-page.mjs'
-import { withBlocks } from './test.mjs'
+import { withBlocks, withCharts } from './test.mjs'
 
 const option = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined }
 const keep = option('--keep') && resolve(option('--keep')), dir = mkdtempSync(join(tmpdir(), 'test-look-'))
@@ -12,6 +12,7 @@ const square = (style) => `<svg style="${style}" width="200" height="60"><rect w
 const cases = [
   ['base', readFileSync(new URL('../assets/page.html', import.meta.url), 'utf8'), []],
   ['blocks', withBlocks(), ['many colours', 'many parts']],
+  ['charts', withCharts(), []],
   ['healthy', page('<h1>Fine</h1><p>Text</p>'), []],
   ['wide', page('<div style="width:700px">Too wide on a phone</div>'), ['wider than the screen']],
   ['small', page('<p style="font-size:.7em">Tiny</p>'), ['small text']],
@@ -26,7 +27,7 @@ try {
   const playwright = loadPlaywright(option('--playwright'))
   for (const [name, html, expected] of cases) {
     const file = join(dir, `${name}.html`); writeFileSync(file, html)
-    const out = keep && ['base', 'blocks'].includes(name) ? join(keep, name) : undefined
+    const out = keep && ['base', 'blocks', 'charts'].includes(name) ? join(keep, name) : undefined
     if (out) mkdirSync(out, { recursive: true })
     const r = await look(file, { playwright, out }), got = [...new Set(r.findings.map((f) => f.type))].sort()
     const ok = got.join() === expected.join(); if (!ok) failed++

@@ -18,6 +18,18 @@ If the request is vague, take the lighter reading and offer the next one.
 
 Check these against the original at the end: numbers and units, names, dates, quotes word for word, links, code, legal wording, and the strength of each claim. "May reduce" must not become "reduces". "Some customers" must not become "customers".
 
+If both versions are files and Node.js is available, let a program make the list:
+
+```sh
+node <skill folder>/scripts/check-text.mjs new.md --against original.md
+```
+
+It names the numbers, dates, links, quotations, proper names and hedging words that vanished or appeared, with their lines. It reads French and English, and compares one with the other: "12 mars" and "March 12", "deux jours" and "2 days", "peut" and "may" count as the same.
+
+Each line is a question, not a fault. Ask of what is **gone**: did you mean to cut it, and does the user know? Of what is **new**: where in the material does it come from? If nowhere, it is an invention. Of a **hedging word** gone: is the claim now stronger than its author made it?
+
+An empty list does not prove that the text is faithful. The program sees neither a number given to the wrong person, nor a changed order of events, nor a name that only opens sentences, and it leaves code out. After a translation, every quotation appears twice, gone and new: compare those by eye.
+
 A more vivid sentence often adds a detail nobody gave. That detail is an invention, however likely.
 
 ## Keep the person

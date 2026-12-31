@@ -7,6 +7,9 @@ import { fileURLToPath } from 'node:url'
 
 const dir = mkdtempSync(join(tmpdir(), 'detach-test-'))
 const page = (body) => `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>*{box-sizing:border-box}body{margin:0;padding:16px;font:1rem/1.5 sans-serif}button,.b{min-height:44px;min-width:44px}</style><body>${body}</body></html>`
+const card = '<div class="card" style="margin-top:16px;border:1px solid">One</div>'
+const field = (inside, after) => `<div style="padding-bottom:${after}px"><div style="margin-bottom:${inside}px">Email</div><div style="border:1px solid">Your address</div></div>`
+const font = (weight) => `<style>@font-face{font-family:T;src:local("Arial"),local("Liberation Sans"),local("DejaVu Sans");font-weight:${weight}}</style>`
 // [name, page, expected problems, expected notes, options]
 const cases = [
   ['block too wide', '<div style="width:600px;height:20px;background:red"></div>', ['wider than the page']],
@@ -29,7 +32,27 @@ const cases = [
   ['small target', '<button style="min-width:0;min-height:0;width:16px;height:16px;padding:0">x</button>', [], ['small target']],
   ['card outside its grid', '<div style="width:200px;display:grid"><div style="width:260px">Card</div></div>', [], ['leaves its container']],
   ['ordinary space in French', '<p>Prêt ?</p>', [], ['French non-breaking space missing']],
+  ['fixed height, spaced text', '<div style="height:40px;width:150px;overflow:hidden;line-height:1.2">Subscribe to our news</div>', ['cut text'], [], ['--spacing']],
+  ['left edge off by 3 px', '<h2 style="margin:0">Dates</h2><section style="padding:0 3px"><p>Every Monday</p></section>', [], ['almost aligned']],
+  ['one uneven gap', card.repeat(3) + card.replace('16px', '20px') + card, [], ['uneven gaps']],
+  ['corners not nested', '<div style="background:#ddd;border-radius:20px;padding:8px"><div style="background:#fff;border-radius:20px;height:80px">Price</div></div>', [], ['nested corners']],
+  ['square corner on a round card', '<div style="background:#ddd;border-radius:20px"><div style="background:#036;height:80px"></div></div>', [], ['nested corners']],
+  ['groups closer than their content', field(16, 8).repeat(2), [], ['groups too close']],
+  ['imitated bold', font('400') + '<p style="font-family:T"><strong>Free</strong></p>', [], ['weight missing from the font']],
   // Healthy pages that look like faults
+  ['same box, normal text', '<div style="height:40px;width:150px;overflow:hidden;line-height:1.2">Subscribe to our news</div>', []],
+  ['box that grows, spaced text', '<div style="min-height:40px;width:150px;overflow:hidden;line-height:1.2">Subscribe to our news</div>', [], [], ['--spacing']],
+  ['roomy text keeps its room', '<div style="height:36px;overflow:hidden;line-height:2.2">News</div>', [], [], ['--spacing']],
+  ['centred blocks', '<div style="text-align:center"><p>Every Monday</p><p>Every Mondoy</p></div><div style="display:flex;flex-direction:column;align-items:center"><b>Monday</b><b>Mondays</b></div>', []],
+  ['large title pulled on purpose', '<h1 style="margin:0 0 0 -3px">Dates</h1><p>Every Monday</p>', []],
+  ['clear indent', '<p>Dates</p><p style="margin-left:16px">Every Monday</p>', []],
+  ['list cut in two groups', card.repeat(3) + card.replace('16px', '40px') + card.repeat(2), []],
+  ['corners nested', '<div style="background:#ddd;border-radius:20px;padding:8px"><div style="background:#fff;border-radius:12px;height:80px">Price</div></div>', []],
+  ['corner cut by its card', '<div style="background:#ddd;border-radius:20px;overflow:hidden"><div style="background:#036;height:80px"></div></div>', []],
+  ['line across a round card', '<div style="background:#ddd;border-radius:20px"><div style="border-top:1px solid;height:80px"></div></div>', []],
+  ['round button in a card', '<div style="border:1px solid;border-radius:16px;padding:8px"><button style="border-radius:99px;border:0">Pay</button></div>', []],
+  ['groups well apart', field(4, 16).repeat(2), []],
+  ['bold provided', font('100 900') + '<p style="font-family:T"><strong>Free</strong></p>', []],
   ['same button, normal text', '<button style="width:110px;white-space:nowrap;overflow:hidden">Subscribe</button>', []],
   ['select with a label', '<label>Date <select class="b"><option>March</option></select></label>', []],
   ['scrolling table', '<div style="overflow-x:auto"><table style="width:900px"><tr><td>One</td><td>Two</td></tr></table></div>', []],
@@ -93,19 +116,24 @@ const attemptJump = async ([i, [name, body, alone, after = [], clue = /^/, optio
   verdict(ok, name, `alone [${steps(false)}] after [${steps(true)}] clues [${clues}] code ${r.status}`)
 }
 
-try {
-  writeFileSync(join(dir, 'photo.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="300" height="200" fill="teal"/></svg>')
-  writeFileSync(join(dir, 'heavy.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><!--${'x'.repeat(4e5)}--></svg>`)
-  const queue = [...[...cases.entries()].map((c) => () => attempt(c)), ...[...jumps.entries()].map((c) => () => attemptJump(c))]
-  await Promise.all([1, 2, 3, 4].map(async () => { while (queue.length) await queue.shift()() })) // four browsers at a time
-  const wide = join(dir, '0.html'), sending = join(dir, 'sending.html')
+const options = async () => {
+  const wide = join(dir, 'wide.html'), sending = join(dir, 'sending.html'), edges = join(dir, 'edges.html')
+  writeFileSync(wide, page(cases[0][1]))
   writeFileSync(sending, page('<p>Hello</p><script>fetch("http://127.0.0.1:9/signup", { method: "POST" }).catch(() => {})</script>'))
-  const [absent, size, ignored, posted] = await Promise.all([run(['nowhere.html']), run([wide, '--sizes', 'big']), run([wide, '--sizes', '360x640', '--ignore', 'body > div']), run([sending, '--sizes', '360x640'])])
+  // Too wide only from 700 to 767 px: the usual sizes do not see it. A style sheet in a file is unreadable for a script in the page.
+  writeFileSync(join(dir, 'edges.css'), `@media (min-width: 700px) and (max-width: 767.98px) { div { width: 900px } } @media (width >= 64em) { p { color: teal } } ${[1100, 1200, 1300, 1400, 1500].map((w) => `@media (min-width: ${w}px) { p { color: red } }`).join('')} @media (min-width: calc(1em + 500px)) { p { color: blue } }`)
+  writeFileSync(edges, page('<link rel="stylesheet" href="edges.css"><div>Hello</div>'))
+  const [absent, size, ignored, posted, usual, tried, sizes] = await Promise.all([run(['nowhere.html']), run([wide, '--sizes', 'big']), run([wide, '--sizes', '360x640', '--ignore', 'body > div']), run([sending, '--sizes', '360x640']), run([edges, '--json']), run([edges, '--edges', '--json']), run([edges, '--edges', '--sizes', '320x740'])])
   verdict(absent.status === 2, 'page not found, code 2')
   verdict(size.status === 2, 'unreadable size, code 2')
   verdict(ignored.status === 0, 'ignored element', ignored.stdout)
   verdict(/Requests blocked.*POST http:\/\/127/.test(posted.stdout), 'write blocked and reported', posted.stdout)
-
+  verdict(usual.status === 0 && JSON.parse(usual.stdout).results.map((r) => r.screen).join() === '320x740,768x1024,1440x900', 'usual sizes start at 320', usual.stdout + usual.stderr)
+  const found = JSON.parse(tried.stdout || '{}'), broken = found.results?.filter((r) => r.problems.length).map((r) => r.screen).join()
+  verdict(broken === '700x800,767x800' && found.edges.tested.join() === '699,767,1023,1099,1199,1299' && found.results.some((r) => r.screen === '812x375') && found.results.some((r) => r.screen === '320x256'), 'fault between two breakpoints', broken + JSON.stringify(found.edges) + tried.stderr)
+  verdict(/Skipped.*1399\/1400, 1499\/1500/.test(sizes.stdout) && /Could not read: .*calc/.test(sizes.stdout), 'skipped breakpoints announced', sizes.stdout + sizes.stderr)
+}
+const actions = async () => {
   const form = join(dir, 'form.html'), secret = join(dir, 'secret.html'), images = join(dir, 'images')
   writeFileSync(form, page(`<div id="b"></div>${rest}<form action="gone.html"><button id="s">Pay</button></form><a id="l" href="gone.html">Next</a><button id="j" onclick="document.forms[0].submit()">Jump</button>${wait(900, "b.innerHTML = '<p>Closed on Monday</p>'")}`))
   writeFileSync(join(dir, 'gone.html'), page('<p>Left</p>')); writeFileSync(join(dir, '.hidden.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"/>')
@@ -121,6 +149,13 @@ try {
   verdict(typo.status === 2 && lost.status === 2, 'unreadable or impossible action, code 2', typo.stderr + lost.stderr)
   const again = await run([form, ...quick, '--images', images], 'jumps.mjs')
   verdict(again.status === 2 && /already exists/.test(again.stderr), 'image never overwritten', again.stderr)
+}
+
+try {
+  writeFileSync(join(dir, 'photo.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="300" height="200" fill="teal"/></svg>')
+  writeFileSync(join(dir, 'heavy.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><!--${'x'.repeat(4e5)}--></svg>`)
+  const queue = [options, actions, ...[...jumps.entries()].map((c) => () => attemptJump(c)), ...[...cases.entries()].map((c) => () => attempt(c))] // the longest first
+  await Promise.all(Array.from({ length: 10 }, async () => { while (queue.length) await queue.shift()() })) // ten at a time
 } finally { rmSync(dir, { recursive: true, force: true }) }
 console.log(failed ? `\n${failed} failed` : '\nAll good')
 process.exitCode = failed ? 1 : 0

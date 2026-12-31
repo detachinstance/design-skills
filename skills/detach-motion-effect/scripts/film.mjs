@@ -20,6 +20,9 @@ const HELP = `Usage: node film.mjs <address or file.html> [options]
   --rapid <css>        click this element five times quickly and look for restarts
   --scroll <css>       film this section from 0 to 100 %, come back to 50 %, compare
   --timeline <ms>[@<css>]  after the actions, film this long at normal speed (one element only, if given)
+  --stutter <ms>       put a number on "it stutters": slow the processor, do the last action with a real
+                       pointer or keyboard, count the dropped frames and long tasks for this long, three times
+  --cpu 4              how many times slower the processor is, with --stutter
   --json               print the result as JSON
   --size 1280x800      screen size
   --slow 8             how many times slower
@@ -29,7 +32,7 @@ const HELP = `Usage: node film.mjs <address or file.html> [options]
   --test               try the script on its own pages
 Without an action, films the opening of the page. Requests other than GET are blocked.
 Timers and script loops of the page are slowed too, not the network. A film may use one of
---audit, --rapid, --scroll and --timeline. Animations inside a frame (iframe) are not read.
+--audit, --rapid, --scroll, --timeline and --stutter. Animations inside a frame (iframe) are not read.
 Exit codes: 0 nothing, 1 a problem, 2 could not run.`
 const stop = (m) => { console.error(m); process.exit(2) }
 
@@ -70,7 +73,7 @@ const watch = () => {
       if (w.before.has(key)) continue
       w.seen[key] = a; if (a.ms !== 'endless') w.last = performance.now()
     }
-    requestAnimationFrame(step)
+    if (!w.off) requestAnimationFrame(step)
   }
   requestAnimationFrame(step)
 }
@@ -243,6 +246,59 @@ export async function rapid(browser, url, { actions = [], size = [1280, 800], cs
   return { remarks }
 }
 
+// Runs in the page: counts the images it had time to prepare, and the tasks that held it for more than 50 ms.
+const count = ([ms, now]) => {
+  const frames = [], tasks = [], c = window.__count = { start: now ? performance.now() : null }
+  const read = (list) => { for (const t of list) tasks.push({ from: t.startTime, ms: t.duration }) }
+  const watcher = new PerformanceObserver((l) => read(l.getEntries())); watcher.observe({ entryTypes: ['longtask'] })
+  for (const type of ['pointerover', 'pointerdown', 'keydown']) addEventListener(type, () => { if (type === c.type) c.start ??= performance.now() }, true)
+  c.done = new Promise((end) => {
+    const step = (t) => {
+      if (c.start !== null) frames.push(t)
+      if (c.start === null || t < c.start + ms) return requestAnimationFrame(step)
+      setTimeout(() => { read(watcher.takeRecords()); watcher.disconnect(); end({ start: c.start, frames, tasks }) }, 100)
+    }
+    requestAnimationFrame(step)
+  })
+}
+
+/** "It stutters", as a number: the median of several runs on a slowed processor. */
+export async function stutter(browser, url, { actions = [], size = [1280, 800], ms, cpu = 4, runs = 3 }) {
+  const v = visitor(browser, url, size), all = [], last = actions.at(-1)
+  for (let i = 0; i < runs; i++) { // one after the other: together they would slow each other down
+    const { ctx, page } = await v.open(false)
+    try {
+      const cdp = await ctx.newCDPSession(page), slow = (rate) => cdp.send('Emulation.setCPUThrottlingRate', { rate })
+      if (last) {
+        await arrive(v, page, actions.slice(0, -1))
+        await page.evaluate(() => { window.__film.off = true }) // the watcher itself costs time
+        if (last[0] === 'fill') await page.locator(last[1].slice(0, last[1].lastIndexOf('='))).first().focus()
+        await page.evaluate(count, [ms, false])
+        await page.evaluate((type) => { window.__count.type = type }, { hover: 'pointerover', click: 'pointerdown' }[last[0]] ?? 'keydown')
+        await slow(cpu)
+        if (last[0] === 'fill') await page.keyboard.type(last[1].slice(last[1].lastIndexOf('=') + 1)); else await act(page, last)
+      } else { await page.addInitScript(count, [ms, true]); await slow(cpu); await v.go(page) }
+      let timer
+      const got = await Promise.race([page.evaluate(() => window.__count.done), new Promise((_, no) => { timer = setTimeout(() => no(new Error('the action never reached the page')), ms + 8000) })]).finally(() => clearTimeout(timer))
+      all.push(got)
+    } finally { await ctx.close() }
+  }
+  const gaps = (r) => r.frames.map((t, i) => t - (i ? r.frames[i - 1] : Math.min(r.start, t)))
+  const median = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)]
+  const every = await pace(browser), due = Math.round(ms / every)
+  const each = all.map((r) => {
+    const inside = r.tasks.filter((t) => t.from + t.ms > r.start && t.from < r.start + ms)
+    return { dropped: Math.max(0, due - new Set(r.frames.filter((t) => t > r.start && t <= r.start + ms)).size), longest: Math.round(Math.max(...gaps(r))), tasks: inside.length, busy: Math.round(inside.reduce((n, t) => n + t.ms, 0)) }
+  })
+  const m = Object.fromEntries(Object.keys(each[0]).map((k) => [k, median(each.map((e) => e[k]))]))
+  return { stutter: { ...m, due, ms, cpu, runs: each }, remarks: m.dropped > due / 10 ? [{ level: 'problem', type: `drops ${m.dropped} images out of ${due}`, where: last ? last.join(' ') : 'the opening of the page' }] : [], films: [] }
+}
+// Time between two images of an empty page, at normal speed.
+async function pace(browser) {
+  const page = await browser.newPage()
+  try { return await page.evaluate(() => new Promise((end) => { const t = []; const step = (n) => { t.push(n); if (t.length < 31) requestAnimationFrame(step); else end(t.slice(1).map((x, i) => x - t[i]).sort((a, b) => a - b)[15]) }; requestAnimationFrame(step) })) } finally { await page.close() }
+}
+
 /** Tries every control of the page. */
 export const audited = (browser, url, { size = [1280, 800], out, limit } = {}) => {
   const v = visitor(browser, url, size)
@@ -352,21 +408,24 @@ async function test(browser) {
   const timer = `<!doctype html><meta charset="utf-8"><style>button:active{opacity:.5}#p{position:fixed;inset:100px 50px 50px;background:#cde;opacity:0;transition:opacity .3s}#p.on{opacity:1}@media (prefers-reduced-motion:reduce){#p{color:red}}</style><button id="o" aria-haspopup="menu" aria-controls="p" onclick="toggle()">Menu</button><div id="p" role="menu" hidden>Items</div><script>let open=false;function toggle(){open=!open;if(open){p.hidden=false;p.offsetWidth;p.classList.add('on')}else{p.classList.remove('on');setTimeout(()=>{p.hidden=true},300)}}addEventListener('keydown',e=>{if(e.key==='Escape'&&open)toggle()})</script>`
   const flash = `<!doctype html><meta charset="utf-8"><style>p{height:300px;margin:0}.in{animation:f 1s}@keyframes f{from{opacity:0}}@media (prefers-reduced-motion:reduce){.in{animation:none}}</style><p>One<p>Two<p id="late">Three<p>Four<script>new IntersectionObserver(([e],o)=>{if(e.isIntersecting){late.className='in';o.disconnect()}}).observe(late)</script>`
   const tried = async (name, html) => (await audited(browser, write(name, html), small)).remarks.filter((x) => x.level === 'problem' || /timer|press/.test(x.type)).map((x) => x.type).sort().join('; ')
-  const [a, b, c, d] = await Promise.all([tried('nice', nice), tried('poor', poor), tried('timer', timer), tried('flash', flash)])
+  const story = (script) => `<!doctype html><meta charset="utf-8"><style>body{margin:0}#s{height:1600px}#g{position:sticky;top:0;height:400px;overflow:clip}#b{width:200px;height:200px;background:#36c}</style><div id="s"><div id="g"><div id="b"></div></div></div><script>const P=()=>Math.min(1,scrollY/1200);${script}</script>`
+  const film50 = async (name, script) => (await scrolled(browser, write(name, story(script)), { ...small, css: '#s', frames: 5 })).remarks.map((x) => x.type).join()
+  const quick = async (name, html) => String((await rapid(browser, write(name, html), { ...small, css: '#b' })).remarks.length)
+  const lost = '<!doctype html><button id="b">Go</button><script>addEventListener("pointerdown",e=>e.stopImmediatePropagation(),true)</script>'
+  const [a, b, c, d, r1, r2, l] = await Promise.all([tried('nice', nice), tried('poor', poor), tried('timer', timer), tried('flash', flash),
+    quick('r1', page('#x{transition:translate .3s}#x.on{translate:200px}')), quick('r2', page('', '<button id="b" onclick="x.getAnimations().forEach(a=>a.cancel());x.animate({translate:[\'0 0\',\'200px 0\']},400)">Go</button><div id="x">Box</div>')),
+    stutter(browser, write('lost', lost), { ...small, actions: [['click', '#b']], ms: 100, runs: 1 }).then(() => 'measured', (e) => e.message)])
   check('audit: a good dialog passes', a, '')
   check('audit: a poor panel', b, ['is closed but can be reached with Tab', 'shows nothing when pressed', 'still moves with reduced motion', 'the focus stays outside when it opens'].sort().join('; '))
   check('audit: an exit cut by a timer', c, 'a timer hides it before its exit has ended: on a slow device it vanishes; opened again during its exit, it ends closed')
   check('audit: text that goes out on arrival', d, 'was visible, disappears and returns when scrolling reaches it')
-
-  const story = (script) => `<!doctype html><meta charset="utf-8"><style>body{margin:0}#s{height:1600px}#g{position:sticky;top:0;height:400px;overflow:clip}#b{width:200px;height:200px;background:#36c}</style><div id="s"><div id="g"><div id="b"></div></div></div><script>const P=()=>Math.min(1,scrollY/1200);${script}</script>`
-  const film50 = async (name, script) => (await scrolled(browser, write(name, story(script)), { ...small, css: '#s', frames: 5 })).remarks.map((x) => x.type).join()
-  check('scroll: reversible', await film50('s1', "addEventListener('scroll',()=>{b.style.translate=P()*200+'px'})"), '')
-  check('scroll: does not turn back', await film50('s2', "let m=0;addEventListener('scroll',()=>{m=Math.max(m,P());b.style.translate=m*200+'px'})"), 'is not the same picture at 50 % after scrolling back')
-  check('scroll: nothing moves', await film50('s3', ''), 'does not change with the scroll')
-
-  const quick = async (name, html) => (await rapid(browser, write(name, html), { ...small, css: '#b' })).remarks.length
-  check('rapid: a transition turns around', String(await quick('r1', page('#x{transition:translate .3s}#x.on{translate:200px}'))), '0')
-  check('rapid: keyframes restart', String(await quick('r2', page('', '<button id="b" onclick="x.getAnimations().forEach(a=>a.cancel());x.animate({translate:[\'0 0\',\'200px 0\']},400)">Go</button><div id="x">Box</div>'))), '1')
+  check('rapid: a transition turns around', r1, '0')
+  check('rapid: keyframes restart', r2, '1')
+  check('stutter: an action that is not seen is said', l, 'the action never reached the page')
+  const [s1, s2, s3] = await Promise.all([film50('s1', "addEventListener('scroll',()=>{b.style.translate=P()*200+'px'})"), film50('s2', "let m=0;addEventListener('scroll',()=>{m=Math.max(m,P());b.style.translate=m*200+'px'})"), film50('s3', '')])
+  check('scroll: reversible', s1, '')
+  check('scroll: does not turn back', s2, 'is not the same picture at 50 % after scrolling back')
+  check('scroll: nothing moves', s3, 'does not change with the scroll')
 
   const line = await timeline(browser, write('t', page('', '<button id="b">Go</button><div id="x">Box</div><script>setInterval(()=>{x.style.marginLeft=Date.now()%200+"px"},50)</script>')), { ...small, ms: 500, focus: 'body', frames: 4, out: join(dir, 't.png') })
   // The sheet has three rows here: a shorter image gives a shorter sheet.
@@ -375,6 +434,17 @@ async function test(browser) {
   check('audit: names what it did not try', `${seen.tried.length} ${seen.untried.join()}`, '0 button "Save",slider "Cut"')
   check('one element only', String(part < whole), 'true')
   check('timeline', `${line.remarks.length} ${existsSync(join(dir, 't.png'))}`, '0 true')
+
+  // Alone, at the end: other pages at work would drop images too. "blocked" waits a fixed time, "loaded" does a fixed amount of work.
+  const busy = (work) => `<!doctype html><button id="b">Go</button><input id="i"><div id="x">Box</div><script>const go=()=>{const t0=performance.now();const f=()=>{const t=performance.now();let n=0;${work};x.style.translate=(t-t0)/10+(n?0:1)+'px';if(t-t0<500)requestAnimationFrame(f)};requestAnimationFrame(f)};b.onclick=go;i.onkeydown=go</script>`
+  const blocked = busy('while(performance.now()-t<40)n++'), loaded = busy('for(let k=0;k<2e7;k++)n+=Math.sqrt(k)')
+  const shake = async (name, html, more) => (await stutter(browser, write(name, html), { ...small, actions: [['click', '#b']], ms: 500, runs: 1, ...more }))
+  const light = await shake('light', busy(''), { runs: 3 }), heavy = await shake('blocked', blocked), typed = await shake('typed', blocked, { actions: [['fill', '#i=a']] })
+  const usual = await shake('usual', loaded, { cpu: 1 }), slowed = await shake('slowed', loaded, { cpu: 4 })
+  check('stutter: a light movement passes, three runs', `${light.remarks.length} ${light.stutter.runs.length}`, '0 3')
+  check('stutter: a heavy one is counted', `${heavy.remarks.length} ${heavy.stutter.dropped > light.stutter.dropped + 8}`, '1 true')
+  check('stutter: real keys start it too', String(typed.remarks.length), '1')
+  check('stutter: the slower processor drops more', String(slowed.stutter.dropped > usual.stutter.dropped + 5), 'true')
   rmSync(dir, { recursive: true, force: true })
   console.log(bad ? `\n${bad} failed` : '\nAll good'); return bad ? 1 : 0
 }
@@ -382,7 +452,7 @@ async function test(browser) {
 if (process.argv[1]?.endsWith('film.mjs')) {
   let o, target, actions = []
   try {
-    const r = parseArgs({ allowPositionals: true, tokens: true, options: { audit: { type: 'boolean' }, rapid: { type: 'string' }, crop: { type: 'string' }, scroll: { type: 'string' }, timeline: { type: 'string' }, json: { type: 'boolean' }, click: { type: 'string', multiple: true }, fill: { type: 'string', multiple: true }, press: { type: 'string', multiple: true }, hover: { type: 'string', multiple: true }, size: { type: 'string', default: '1280x800' }, slow: { type: 'string', default: '8' }, frames: { type: 'string', default: '12' }, out: { type: 'string', default: 'film.png' }, playwright: { type: 'string' }, test: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } } })
+    const r = parseArgs({ allowPositionals: true, tokens: true, options: { audit: { type: 'boolean' }, rapid: { type: 'string' }, crop: { type: 'string' }, scroll: { type: 'string' }, timeline: { type: 'string' }, stutter: { type: 'string' }, cpu: { type: 'string', default: '4' }, json: { type: 'boolean' }, click: { type: 'string', multiple: true }, fill: { type: 'string', multiple: true }, press: { type: 'string', multiple: true }, hover: { type: 'string', multiple: true }, size: { type: 'string', default: '1280x800' }, slow: { type: 'string', default: '8' }, frames: { type: 'string', default: '12' }, out: { type: 'string', default: 'film.png' }, playwright: { type: 'string' }, test: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } } })
     o = r.values; target = r.positionals[0]
     actions = r.tokens.filter((t) => t.kind === 'option' && /^(click|press|hover|fill)$/.test(t.name)).map((t) => [t.name, t.value])
   } catch (e) { stop(e.message + '\n\n' + HELP) }
@@ -391,11 +461,13 @@ if (process.argv[1]?.endsWith('film.mjs')) {
   if (!target && !o.test) stop(HELP)
   const size = o.size.match(/^(\d{2,4})x(\d{2,4})$/)?.slice(1).map(Number) ?? stop(`Cannot read this size: ${o.size}`)
   if (!/^\d{1,2}$/.test(o.slow) || +o.slow < 1 || !/^\d{1,2}$/.test(o.frames) || +o.frames < 2) stop('Give --slow from 1 to 99 and --frames from 2 to 99.')
-  if (['audit', 'rapid', 'scroll', 'timeline'].filter((m) => o[m]).length > 1) stop('Use one of --audit, --rapid, --scroll and --timeline at a time.')
-  if (o.crop && ['audit', 'rapid', 'scroll', 'timeline'].some((m) => o[m])) stop('--crop goes with a film of one action. For --timeline, write "1500@.card".')
+  if (['audit', 'rapid', 'scroll', 'timeline', 'stutter'].filter((m) => o[m]).length > 1) stop('Use one of --audit, --rapid, --scroll, --timeline and --stutter at a time.')
+  if (o.crop && ['audit', 'rapid', 'scroll', 'timeline', 'stutter'].some((m) => o[m])) stop('--crop goes with a film of one action. For --timeline, write "1500@.card".')
   if ((o.audit || o.scroll) && actions.length) stop('--audit and --scroll start from the page as it opens: use them without --click, --press, --hover or --fill.')
   const [, span, focus] = o.timeline?.match(/^(\d{2,5})(?:@(.+))?$/) ?? []
   if (o.timeline && !(+span <= 20000)) stop('Write --timeline 1500 or --timeline "1500@.card", 20000 ms at most.')
+  if (o.stutter !== undefined && !(/^\d{2,5}$/.test(o.stutter) && +o.stutter >= 100 && +o.stutter <= 20000)) stop('Write --stutter 600: the time to measure after the action, from 100 to 20000 ms.')
+  if (!/^\d{1,2}$/.test(o.cpu) || +o.cpu < 1 || +o.cpu > 20) stop('Give --cpu from 1 to 20.')
   const pw = load(o.playwright), { chromium } = pw.default ?? pw
   let browser
   try {
@@ -409,12 +481,22 @@ if (process.argv[1]?.endsWith('film.mjs')) {
       const r = o.audit ? await audited(browser, url, common)
         : o.scroll ? await scrolled(browser, url, { ...common, css: o.scroll })
         : o.rapid ? await rapid(browser, url, { ...common, css: o.rapid })
+        : o.stutter ? await stutter(browser, url, { ...common, ms: +o.stutter, cpu: +o.cpu })
         : o.timeline ? await timeline(browser, url, { ...common, ms: +span, focus, frames: +o.frames })
         : await film(browser, url, { ...common, slow: +o.slow, frames: +o.frames, crop: o.crop })
       if (o.json) console.log(JSON.stringify(r, null, 2))
       else {
         for (const a of r.animations ?? []) console.log(`${a.element}: ${a.props.join(', ') || 'no visible change'}, ${a.ms === 'endless' ? 'endless' : a.ms + ' ms'}`)
         if (r.animations && !r.animations.length) console.log('No CSS or Web animation seen. Look for movement drawn by a script on the sheet.')
+        if (r.stutter) {
+          const t = r.stutter
+          console.log(`Processor ${t.cpu} times slower, ${t.ms} ms after the action, median of ${t.runs.length} runs:
+  dropped images   ${t.dropped} out of ${t.due}   (runs: ${t.runs.map((x) => x.dropped).join(', ')})
+  longest wait     ${t.longest} ms between two images
+  long tasks       ${t.tasks}, ${t.busy} ms in all   (a task of more than 50 ms)
+Run the same command after the repair. This slows the page's own work only. It does not imitate a weak graphics chip:
+large blurs, shadows and layers can pass here and stutter on a phone.\n`)
+        }
         if (r.tried) console.log(r.tried.length ? `Tried: ${r.tried.join(', ')}` : 'Found nothing that opens. Give the action yourself with --click.')
         if (r.untried?.length) console.log(`Not tried: ${r.untried.join(', ')}`)
         for (const x of r.remarks) console.log(`${x.level === 'problem' ? '✗' : '·'} ${x.where}: ${x.type}`)

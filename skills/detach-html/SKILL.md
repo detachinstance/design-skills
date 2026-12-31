@@ -3,7 +3,7 @@ name: detach-html
 description: "Present a subject in a single HTML file that opens anywhere and is easy to send: a product or feature introduction, a demonstration, a project report, a comparison, a guide, a proposal. The page scrolls, reads well on phones and prints cleanly. Use when someone asks for a page to share, a one-page document or an HTML summary. Not for a full website, an app with live data or forms, technical reference documentation, or slides. — FR : Présenter un sujet dans une seule page HTML, facile à envoyer : présentation de produit, démonstration, bilan de projet, comparaison, guide, proposition."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # Detach-html
@@ -50,7 +50,7 @@ For each idea, choose the most direct form:
 | A list of supported services or formats | One filled card for each, so the differences are visible |
 | A process | A strip of three to five steps first, then the demonstration in detail |
 | A choice between options | A table, with the differences that count |
-| A quantity | The number, its unit and what it is compared with. A chart if there are several |
+| A quantity | The number, its unit and what it is compared with. If there are several, a chart: read [Charts](references/charts.md) first |
 | A change | Before and after, side by side |
 | An abstract idea with nothing to show | A drawing |
 | A reason or a nuance | A paragraph |

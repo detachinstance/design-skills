@@ -53,7 +53,7 @@ Work on a copy. Every point you add must be hidden at rest under something of th
 A complete file. The bell is an example: keep the structure, not its values.
 
 ```svg
-<svg xmlns="http://www.w3.org/2000/svg" class="ic-bell" viewBox="0 0 48 48" role="img" aria-label="Bell" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" class="ic-bell" viewBox="0 0 48 48" role="img" aria-label="Bell" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <style>
 .ic-bell { overflow: visible }
 @media (prefers-reduced-motion: no-preference) {

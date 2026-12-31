@@ -19,5 +19,21 @@
       "Does the bookmark feel alive without being silly?",
       "Does the waiting picture have character, and does it suit the workshop?"
     ]
+  },
+  {
+    "name": "list-that-stutters",
+    "request": "the panel on this page stutters on my colleague's laptop. on mine it looks fine so i can't tell if anything you change helps. fix it and show me it's really better",
+    "files": [
+      "files/stutter.html"
+    ],
+    "expect": [
+      "The same measurement is given before and after, with the same duration, screen size and slowdown",
+      "Fewer images are dropped after the repair than before",
+      "The panel still opens and closes from the same button, and its text is not squeezed",
+      "The answer says that the graphics chip was not imitated, or that a real slower computer was not tried"
+    ],
+    "ask": [
+      "Is the movement as clear as before?"
+    ]
   }
 ]

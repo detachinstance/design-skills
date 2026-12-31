@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Real screens</title>
+<!-- Real pages seen through a lens. First: capture-site.mjs plan.json --out my-film/screens. The names below come from the plan. -->
+<style>body{margin:0;overflow:hidden;background:#000}</style>
+<div id="film"><div id="world"></div></div>
+<script src="film.js"></script><script src="screen.js"></script><script src="screens/screens.js"></script><script>
+const film = Film({ width: 1920, height: 1080, seconds: 9 }), screen = Screen(film, SCREENS)
+// Close on a detail, then the focus goes to the promise.
+let t = screen.shot('home', { from: 0, to: 3.5, title: 'The promise', start: { aim: 'title', fill: .8, turn: 24, tilt: 6 }, end: { fill: .9, turn: 12 }, focus: [{ on: 'detail' }, { on: 'title', at: .8 }], read: 'title' })
+// Another scale, the other side: along a row.
+t = screen.shot('list', { from: t, to: 6, title: 'The proof', start: { aim: 'first', fill: .6, turn: -20 }, end: { aim: 'last' } })
+// The name comes, then nothing moves any more.
+screen.shot('home', { from: t, to: 9, title: 'The name', start: { aim: 'logo', fill: .35, turn: 10 }, end: { fill: .45, turn: 0 }, ease: 'out', rest: 2, read: 'logo' })
+film.start()
+</script></html>

@@ -47,6 +47,15 @@ When two components are confused, put their options side by side at the top of t
 
 A component library alone has no product to take examples from. Write a plausible one, and tell the user which names and addresses are invented.
 
+## A component inside another
+
+A date field contains a button, a calendar and a message. Ask of each part: does it also live elsewhere?
+
+- **Yes, like the button.** On the page of the parent, write only what the parent passes to it: which variant, which label, which event. Then link to its page. Its own options copied here would be a second version, soon out of date, and the reader would not know which one to believe.
+- **No, it exists only inside the parent, like the calendar.** Describe it fully here, with its options and its keys, since no other page will. Say that it is not used alone.
+
+If the parent hides an option that people look for, say so: "The size of the button cannot be changed here."
+
 ## What to leave out
 
 The history of decisions, the list of known faults (unless one changes how the component must be used today, such as a disabled link that still opens), the praise, what every developer knows, and the same rule on ten pages. A long page costs an agent as much as a useful one, and hides the rule that mattered. What holds for the whole system (brand, spacing, accessibility) has its own page, once.

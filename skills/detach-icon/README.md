@@ -39,6 +39,8 @@ Votre agent :
 4. dessine les autres en SVG, ou en fait générer jusqu’à seize par image, puis les découpe et retire le fond ;
 5. compare l’ensemble de la série.
 
+Avec Playwright, il mesure aussi chaque icône telle qu’elle s’affiche : épaisseur réelle des traits, marges et surface colorée.
+
 Si vous partez de zéro, vous avez le choix entre neuf styles, du simple trait à la photo.
 
 Certains outils d’images sont payants : votre agent vous demande votre accord avant de les utiliser. Si une clé d’accès est nécessaire, enregistrez-la vous-même sur votre ordinateur et ne la collez jamais dans la conversation.
@@ -93,6 +95,8 @@ Your agent:
 3. makes three sample icons and waits for your go-ahead;
 4. draws the rest in SVG, or generates up to sixteen per image, then cuts them out and removes the background;
 5. compares the full set.
+
+With Playwright, it also measures each icon as it appears on screen: the real line thickness, the margins and how much of the frame is filled.
 
 If you're starting from scratch, you can choose from nine styles, from simple line art to photos.
 

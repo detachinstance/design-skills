@@ -3,7 +3,7 @@ name: detach-skill-creator
 description: "Create, review, repair, publish or sell a skill for coding agents, and find out whether it really helps. Use when someone wants to turn a repeated task into a skill, asks why a skill does not trigger or gives poor results, wants an existing skill reviewed, or prepares one for sharing or sale. Not for doing the task the skill is about, or for a one-off prompt. — FR : Créer, relire, réparer, publier ou vendre un skill pour agent de code, et vérifier qu’il aide vraiment : tâche répétée à transformer en skill, skill qui ne se déclenche pas, préparation au partage. Pas pour faire la tâche elle-même."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # Detach-skill-creator
@@ -104,7 +104,7 @@ Follow [Testing](references/testing.md): the same request, two separate agents, 
 
 `report` writes the figures and `review.html`, where the user compares the results without knowing which is which. Show it, then wait for the answers before changing the skill again.
 
-Look at the results before reading the agents' explanations. If you cannot tell which is which, the skill does not help yet, however good its text.
+If an agent judges, slip in one piece you know to be weak: a judge that misses it is not counted ([Is the judge awake?](references/testing.md#is-the-judge-awake)). Look at the results before reading the agents' explanations. If you cannot tell which is which, the skill does not help yet, however good its text.
 
 If you cannot start separate agents, say so, deliver the skill as "not proven", and give the user two requests to try in two new sessions, one with the skill and one without.
 

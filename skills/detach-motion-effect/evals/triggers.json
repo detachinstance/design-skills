@@ -16,5 +16,7 @@
   {"query": "Quelle largeur pour cette rangée de cartes ?", "should_trigger": false},
   {"query": "retouch the before photo, it is too dark", "should_trigger": false},
   {"query": "Anime nos icônes au survol, chacune son petit geste", "should_trigger": false},
-  {"query": "our stickers are approved, make each one act once on hover", "should_trigger": false}
+  {"query": "our stickers are approved, make each one act once on hover", "should_trigger": false},
+  {"query": "here's a screen recording, the panel jumps for a split second when it opens, can you find why", "should_trigger": true},
+  {"query": "cut the first ten seconds of this screen recording", "should_trigger": false}
 ]

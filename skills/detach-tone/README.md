@@ -53,6 +53,14 @@ Avec un autre agent, remplacez le début du chemin par le dossier où le skill e
 
 Le script ne modifie pas votre texte. Il peut se tromper : si une formule vous convient, gardez-la.
 
+Après une réécriture, comparez le nouveau texte à l’original :
+
+```sh
+node .claude/skills/detach-tone/scripts/check-text.mjs texte.md --against original.md
+```
+
+Vous obtenez la liste des chiffres, des dates, des noms, des liens et des citations qui ont disparu ou qui ont été ajoutés.
+
 ### Licence
 
 Ce skill est gratuit, y compris pour un usage commercial. Pour le revendre ou en publier une version modifiée, contactez-nous au préalable. Les conditions complètes figurent dans la [licence](LICENSE).
@@ -105,6 +113,14 @@ node .claude/skills/detach-tone/scripts/check-text.mjs text.md
 With another agent, replace the start of the path with the folder where the skill is installed.
 
 The script never changes your text. It can be wrong, so if a phrase works, keep it.
+
+After a rewrite, compare the new text with the original:
+
+```sh
+node .claude/skills/detach-tone/scripts/check-text.mjs text.md --against original.md
+```
+
+You get a list of the numbers, dates, names, links and quotes that were lost or added.
 
 ### Licence
 

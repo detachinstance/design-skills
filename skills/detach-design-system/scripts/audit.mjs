@@ -130,11 +130,15 @@ export function audit(files, { outer = new Map(), judged = null, skip = [] } = {
   if (drawings) notes.push(`${plural(drawings, 'drawing')} (<svg>) left out: a drawing has its own colours.`)
 
   /* 2. Names: CSS variables of the whole page, top-level Sass variables, token files. */
-  const names = new Map(), locals = new Set(), tokens = new Map(), links = []
+  const names = new Map(), locals = new Set(), scoped = new Map(), tokens = new Map(), links = []
   const declaresName = (d) => d.mode !== undefined || (d.prop.startsWith('$') ? !d.sel && !d.ctx.length : d.prop.startsWith('--') && isGlobal(d.sel))
   for (const d of decls) {
     if (!/^(\$|--)/.test(d.prop) && d.mode === undefined) continue
-    if (!declaresName(d)) { locals.add(d.prop); continue }
+    if (!declaresName(d)) {
+      locals.add(d.prop)
+      if (!TEST.test(d.file)) scoped.set(d.prop, { ...scoped.get(d.prop), [[...d.ctx, d.sel === '(style)' ? `${d.file} ${d.at}` : d.sel].join(' ')]: clean(d.value) }) // a block of its own gives it another value
+      continue
+    }
     const mode = d.mode ?? (d.prop.startsWith('$') ? '' : modeOf(d.sel, d.ctx) ?? '(other)')
     const n = names.get(d.prop) ?? { name: d.prop, file: d.file, at: d.at, values: {}, where: {}, system: {}, theme: d.ctx.includes('@theme'), native: d.native, group: d.group ?? 'web' }
     // Dark can be declared twice: for the setting of the system, and for a switch on the page. The switch wins.
@@ -264,13 +268,15 @@ export function audit(files, { outer = new Map(), judged = null, skip = [] } = {
     const sure = !anyName && (families.has(family(name)) || !installs)
     count('names'); add('names', sure ? 'fault' : 'look', `${name} undefined`, places.slice(0, 1), `${name} is used and never declared: the property that needs it falls back to its inherited or first value, so a background becomes transparent${sure ? '' : '. A package or a script may declare it'}`, `Declare ${name}, or use an existing name`)
   }
+  // Two names are twins only if they agree everywhere: in each appearance, and in each block that gives one of them another value.
+  const agree = (a = {}, b = {}, same = (x, y) => clean(x ?? '') === clean(y ?? '')) => Object.keys({ ...a, ...b }).every((k) => same(a[k], b[k]))
   for (const n of names.values()) {
     const here = [{ file: n.file, at: n.at }]
     count('names') // a name whose value is copied by hand is one fault, already counted
     if (!mentioned.has(n.name) && !built(n.name) && !n.theme && !copied.has(n.name)) add('names', library || anyName ? 'look' : 'fault', `${n.name} unused`, here, `${n.name} is declared, and nothing in the files read uses it`, 'Use it where its value is written by hand, or remove it once its other users are checked')
     for (const m of Object.keys(n.system)) if (clean(resolved(n.system[m], m) ?? '') !== clean(resolved(n.values[m], m) ?? '')) add('names', 'look', `${n.name} two ${m} values`, [n.where[m]], `${n.name} has one ${m} value for the setting of the system and another for the switch of the page`, 'Give both the same value')
-    const twin = n.kind === 'colour' && !(n.native && /colorScheme|\d|light|dark|contrast/i.test(n.name)) && n.literal && n.colour && pool('colour', platformOf(n)).find((o) => o.file === n.file && o.group === n.group && o.at < n.at && o.literal && o.colour?.a === n.colour.a && distance(o.colour, n.colour) <= JND && (!roleOf(o.name) || !roleOf(n.name) || roleOf(o.name) === roleOf(n.name)) && Object.keys({ ...o.values, ...n.values }).every((m) => m === '' || clean(o.values[m] ?? '') === clean(n.values[m] ?? '')))
-    if (twin) add('names', 'look', `${n.name} ~ ${twin.name}`, here, `${n.name} and ${twin.name} hold ${readable(n.colour) === readable(twin.colour) ? 'the same colour' : 'colours the eye can hardly tell apart'}`, 'Keep one, or make one point to the other if both roles are needed')
+    const twin = n.kind === 'colour' && !(n.native && /colorScheme|\d|light|dark|contrast/i.test(n.name)) && n.literal && n.colour && pool('colour', platformOf(n)).find((o) => o.file === n.file && o.group === n.group && o.at < n.at && o.literal && o.colour?.a === n.colour.a && distance(o.colour, n.colour) <= JND && (!roleOf(o.name) || !roleOf(n.name) || roleOf(o.name) === roleOf(n.name)) && agree({ ...o.values, '': '' }, { ...n.values, '': '' }) && agree(scoped.get(o.name), scoped.get(n.name)))
+    if (twin) add('names', 'look', `${n.name} ~ ${twin.name}`, here, `${n.name} and ${twin.name} hold ${readable(n.colour) === readable(twin.colour) ? 'the same colour' : 'colours the eye can hardly tell apart'}`, 'Compare them everywhere first (references/repairing.md). Then keep one, or make one point to the other if both roles are needed')
   }
   for (const l of links) if (!tokens.has(l.to) && ![...tokens.keys()].some((k) => k.startsWith(l.to + '.'))) add('names', 'fault', `${l.name} broken`, [{ file: l.file, at: l.at }], `${l.name} points to {${l.to}}, which no token file declares`, `Declare ${l.to}, or point to an existing name`)
   const tokenValue = (name, depth = 0) => { const l = tokens.get(name); if (l?.length !== 1 || depth > 12) return null; const to = typeof l[0].raw === 'string' && /^\{([^{}]+)\}$/.exec(l[0].raw); return to ? tokenValue(to[1], depth + 1) : l[0].raw }
@@ -307,6 +313,7 @@ export function audit(files, { outer = new Map(), judged = null, skip = [] } = {
     if (f.a < 1) f = composite(f, b)
     count('contrast')
     const ratio = contrast(f, b), need = large ? 3 : 4.5
+    if (!mode) { const [x, y] = [fg, bg].map((v) => names.get(/^(?:var\(\s*([^),\s]+)\s*\)|(\$[\w-]+))$/.exec(v)?.slice(1).find(Boolean) ?? v)); if (x && y) for (const [a, b] of [[x, y], [y, x]]) partners.set(a.name, [...(partners.get(a.name) ?? []), { with: b, readable: ratio >= need }]) }
     if (ratio >= need) return
     // Often one half of the pair follows the appearance and the other was forgotten: that is the cause.
     const halves = [fg, bg].map((v) => [...v.matchAll(NAME)].map(([, a, b]) => names.get(a ?? b)).filter(Boolean)), moves = halves.map((l) => l.some((n) => follows(n, mode)))
@@ -314,7 +321,7 @@ export function audit(files, { outer = new Map(), judged = null, skip = [] } = {
     const better = nearestReadable(f, b, need), where = mode ? ` in the ${mode} appearance` : ''
     add('contrast', unsure && ratio >= 3 ? 'look' : 'fault', subject + where, [place], `${subject}: text ${readable(f)} on ${readable(b)}${where} has a contrast of ${Math.floor(ratio * 100) / 100}, and needs ${need} (WCAG 2.2, 1.4.3)`, still ? `Only one half of the pair changes in the ${mode} appearance: correct ${still}` : `${better ? `Text ${better} would pass. ` : ''}If a name gives the colour, correct the name`)
   }
-  const rules = new Map(), pairs = new Set()
+  const rules = new Map(), pairs = new Set(), partners = new Map()
   for (const d of real) {
     if (!d.sel || d.native || declaresName(d) || d.ctx.some((c) => c.startsWith('@keyframes'))) continue
     const key = [d.file, d.ctx.join(), d.sel === '(style)' ? lineAt(d.file, d.at) : '', d.sel].join('|'), r = rules.get(key) ?? { sel: d.sel, ctx: d.ctx, own: {} }
@@ -495,7 +502,7 @@ export function audit(files, { outer = new Map(), judged = null, skip = [] } = {
   if (message && !/danger|error|success|warning|critical|positive|negative/i.test(words)) add('guide', 'look', 'gap: states', [{ file: message.file, at: message.at }], `Gap: ${message.name} shows messages, and no name says error, warning or success`, 'Name the text, the background and the border of each state the product shows')
 
   /* 8. Appearances: dark, light, brands. */
-  const looks = modes.filter((m) => pool('colour').some((n) => m in n.values))
+  const looks = modes.filter((m) => pool('colour').some((n) => m in n.values)), told = new Set()
   // The own colours of a brand need no default value while only the folder of this brand uses them.
   const usedAway = (n, m) => { const i = n.where[m].file.split('/').indexOf(m), home = i > 0 && n.where[m].file.split('/').slice(0, i + 1).join('/') + '/', re = new RegExp(`${n.name.replace(/[$.*+?^{}()|[\]\\]/g, '\\$&')}(?![\\w-])`); return !home || [...files].some(([f, t]) => !f.startsWith(home) && re.test(t)) }
   for (const m of looks) for (const n of pool('colour')) {
@@ -503,7 +510,15 @@ export function audit(files, { outer = new Map(), judged = null, skip = [] } = {
     if (m in n.values) { count('modes'); if (n.values[''] === undefined && Object.keys(n.values).length === 1 && usedAway(n, m)) add('modes', 'fault', `${n.name} only in ${m}`, [n.where[m]], `${n.name} has a value in the ${m} appearance and none in the default one`, `Give ${n.name} a default value`); continue }
     // A palette or a brand colour may stay the same. A surface, a text or a border that does was probably forgotten.
     if (n.values[''] === undefined || !n.literal || !n.colour || !roleOf(n.name) || ((n.native || /^\$/.test(n.name)) && /light|dark|night|contrast/i.test(n.name)) || !mentioned.has(n.name) || (m === 'light' && looks.length > 1)) continue
-    count('modes'); add('modes', /^(dark|light)$/.test(m) ? 'fault' : 'look', `${n.name} missing in ${m}`, [{ file: n.file, at: n.at }], `${n.name} keeps ${n.values['']} in the ${m} appearance, while other colours change`, `Give it a ${m} value, or accept it in a comment that says why`)
+    count('modes')
+    // A tooltip may stay dark on purpose: its text and its background both keep their value, and can be read together.
+    const beside = partners.get(n.name) ?? [], still = beside.length && beside.every((p) => p.readable && !follows(p.with, m)) ? beside[0].with : null
+    if (still) {
+      const both = [n.name, still.name].sort().join() + m
+      if (told.has(both)) continue
+      told.add(both); add('modes', 'look', `${n.name} stays in ${m}`, [n, still].map((x) => ({ file: x.file, at: x.at })), `${n.name} and ${still.name} both keep their value in the ${m} appearance, and can be read together: a surface that stays the same, perhaps on purpose`, `Look at it in the ${m} appearance. If it was forgotten, give both a ${m} value`); continue
+    }
+    add('modes', /^(dark|light)$/.test(m) ? 'fault' : 'look', `${n.name} missing in ${m}`, [{ file: n.file, at: n.at }], `${n.name} keeps ${n.values['']} in the ${m} appearance, while other colours change`, `Give it a ${m} value, or accept it in a comment that says why`)
   }
 
   /* 9. Instructions for agents, and automatic checks. */

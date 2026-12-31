@@ -129,4 +129,4 @@ Record the choice and their taste. Write who leads on each screen, how the rest 
 
 ## Using a reference
 
-Ask what it is for: a relation to borrow, a level to reach, or a model to copy. Look at it before describing it. Borrow relations, such as "title first, image for the mood, notes very quiet", and rebuild them with your content, without its sections, marks or phrases. What it leaves out is also a choice: if its first screen has no paragraph, do not add one.
+Ask what it is for: a relation to borrow, a level to reach, or a model to copy. If the user wants the whole style, measure it first: [Studying a style](study-style.md). Look at it before describing it. Borrow relations, such as "title first, image for the mood, notes very quiet", and rebuild them with your content, without its sections, marks or phrases. What it leaves out is also a choice: if its first screen has no paragraph, do not add one.

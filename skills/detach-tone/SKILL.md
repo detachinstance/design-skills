@@ -3,7 +3,7 @@ name: detach-tone
 description: "Write or rewrite text in French or English so it sounds natural, reads easily and stays true to its facts. Use for: an article, a web page, a product page, a bio, a post, an email, a talk or voice-over script, slides; making a text clearer, less stiff or less like AI; tidying up notes or an interview; adapting a text from one language to the other. Not for the words inside an interface (detach-ux-writing), looking up facts, or code changes that touch no text. — FR : Écrire ou reprendre un texte en français ou en anglais pour qu’il sonne naturel, se lise facilement et reste fidèle aux faits : article, page web, bio, post, e-mail, discours, diapositives, texte trop raide ou qui sent l’IA, notes à mettre au propre, adaptation d’une langue à l’autre."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.3.1"
+  version: "0.4.0"
 ---
 
 # Detach-tone
@@ -94,7 +94,9 @@ Each of these can be right once. A text where they pile up sounds like nobody.
 node <skill folder>/scripts/check-text.mjs text.md
 ```
 
-It points at stock phrases, exaggeration, long sentences and repeated openings, in French and English. It cannot tell whether a text is good. Look at each remark in context, and keep the wording when it is right.
+After a rewriting, add `--against original.md`: it lists the facts and hedging words that vanished or appeared, as [Working from an existing text](references/rewriting.md#what-must-survive) explains.
+
+Without it, the checker points at stock phrases, exaggeration, long sentences and repeated openings, in French and English. It cannot tell whether a text is good. Look at each remark in context, and keep the wording when it is right.
 
 ## Handing over
 

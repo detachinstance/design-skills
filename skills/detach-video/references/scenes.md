@@ -45,6 +45,26 @@ film.move('#gate-left', { at: 2, for: 0.7, ease: 'both', to: { x: -1100 } }); fi
 - Hide a set that has gone, with `show` or `visibility`: it would still be drawn.
 - A curtain that has risen may stay as a frame around the last scene. A cover that leaves without a trace is only a transition.
 
+### A cut on a movement
+
+The eye forgives a change of picture when the movement goes through it. Three things must agree on both sides of the cut:
+
+- **The direction.** What left to the right comes in going to the right. A camera that was coming closer still comes closer. To change direction, let the picture rest first, or cut on something that turns.
+- **The speed.** An object that rushes out and one that drifts in are two films. Compare the pixels per second just before and just after, not the lengths.
+- **The entrances of the new scene.** If the cut travels to the left and the title comes in to the right, they cancel each other. Let what enters follow the same way, or already be there.
+
+`in` and `out` do not have the same slope at the cut, so equal distances and equal times do not give equal speeds. `in` finishes at 3 × distance ÷ time, and `out` begins at 4 × distance ÷ time: the entrance would start a third faster than the exit ended. Give the entrance a third more time, or a quarter less distance:
+
+```js
+const cut = 4, long = 0.6, far = 900
+film.move('#before', { at: cut - long, for: long, ease: 'in', to: { x: -far } })
+film.move('#after', { at: cut, for: long * 4 / 3, ease: 'out', from: { x: far } })       // same distance, same speed at the cut
+```
+
+With `linear` on both sides, distance ÷ time is enough. `both` stands still at its two ends: a cut there is a cut on a rest, whatever the length.
+
+For a zoom, compare proportions and not pixels: from 1 to 1.2 in a second is as fast as from 2 to 2.4. Then look at five pictures around the cut, as in [Checking](checking.md#the-joins-between-scenes).
+
 ### Covers
 
 A cover has three moments: it closes, the scene changes behind it, it opens. During the middle one, at least two pictures of the film are completely covered. Closing is a little slower than opening. It takes its shape and its colour from the subject: a shutter for a shop, a curtain for a show.

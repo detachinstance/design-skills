@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Orders</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui; color: #1d2420; background: #f6f3ec }
+  main { display: flex; gap: 24px; padding: 24px }
+  aside { flex: none; width: 0; overflow: hidden; transition: width .4s ease }
+  .open aside { width: 280px }
+  table { flex: 1; border-collapse: collapse }
+  td { padding: 4px 8px; border-top: 1px solid #1d242033 }
+</style>
+<button id="filters" aria-expanded="false" aria-controls="panel">Filters</button>
+<main>
+  <aside id="panel" aria-label="Filters"><h2>Filters</h2><p>Paid orders, waiting orders, orders sent this week.</p></aside>
+  <table id="orders"></table>
+</main>
+<script>
+  orders.innerHTML = Array.from({ length: 1200 }, (_, i) => `<tr><td>Order ${1000 + i}<td>Two chairs, one table<td>Lyon<td>${40 + i % 90} €`).join('')
+  filters.onclick = () => filters.setAttribute('aria-expanded', document.body.classList.toggle('open'))
+</script>
+</html>

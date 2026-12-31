@@ -1,4 +1,4 @@
-// Tries the checker on pages with a known answer, and the samples of references/blocks.md. Usage: node test.mjs
+// Tries the checker on pages with a known answer, and the samples of references/blocks.md and charts.md. Usage: node test.mjs
 import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -9,9 +9,10 @@ const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8')
 const samples = (p) => [...read(p).matchAll(/```html\n([\s\S]*?)```/g)].map((m) => m[1])
 const figure = '<svg viewBox="0 0 200 220" role="img" aria-label="A figure"><circle cx="100" cy="60" r="44" fill="#fff" stroke="#111" stroke-width="6"/><path d="M100 104v80M40 130h120" stroke="#111" stroke-width="6"/></svg>'
 // The base page with every documented block, to check and to look at.
-export function withBlocks() {
+export const withCharts = () => withBlocks(samples('../references/charts.md'))
+export function withBlocks(only) {
   const drawings = samples('../references/illustrations.md').join('').replace(/<img[^>]*>/g, figure).split('\n').filter(Boolean)
-  const parts = [...samples('../references/blocks.md'), `<div class="pair">${drawings.join('')}</div>`, '<div class="columns" style="--least: 200px">' + ['', ' outlined', ' raised'].map((c) => `<div class="card${c}"><h3>Card</h3><p>Text and <span class="tag">tag</span></p></div>`).join('') + '</div><hr><p><code>code</code></p>']
+  const parts = only ?? [...samples('../references/blocks.md'), `<div class="pair">${drawings.join('')}</div>`, '<div class="columns" style="--least: 200px">' + ['', ' outlined', ' raised'].map((c) => `<div class="card${c}"><h3>Card</h3><p>Text and <span class="tag">tag</span></p></div>`).join('') + '</div><hr><p><code>code</code></p>']
   return read('../assets/page.html').replace('<body>', '<body class="squared">').replace(/<main>[\s\S]*<\/main>/, () => `<main><h1>Blocks</h1>${parts.map((x) => `<section>${x}</section>`).join('\n')}</main>`).replace('[Page title]', 'Blocks').replace('[One sentence for link previews]', 'Blocks')
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) run()
@@ -43,11 +44,13 @@ const verdict = (ok, name, d = '') => { if (!ok) failed++; console.log(`${ok ? '
 for (const [name, html, p, n] of cases) { const r = check(html), t = (l) => [...new Set(l.map((x) => x.type))].join(); verdict(t(r.problems) === p.join() && t(r.notes) === n.join(), name, JSON.stringify(r)) }
 const base = check(read('../assets/page.html'))
 verdict(base.problems.every((x) => x.type === 'left to fill') && !base.notes.length, 'the base only has gaps to fill', JSON.stringify(base))
-const blocks = check(withBlocks())
-verdict(!blocks.problems.length, 'the documented blocks have no problem', JSON.stringify(blocks.problems))
+const blocks = check(withBlocks()), charts = check(withCharts())
+verdict(!blocks.problems.length && !charts.problems.length, 'the documented blocks have no problem', JSON.stringify([blocks.problems, charts.problems]))
 const css = read('../assets/page.html').match(/<style>([\s\S]*?)<\/style>/)[1]
-const unknown = [...new Set([...withBlocks().replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(' ')))].filter((c) => !new RegExp(`\\.${c}\\b`).test(css))
+const unknown = [...new Set([...(withBlocks() + withCharts()).replace(/<style>[\s\S]*?<\/style>/g, '').matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(' ')))].filter((c) => !new RegExp(`\\.${c}\\b`).test(css))
 verdict(!unknown.length, 'every class in the samples has a style', unknown.join())
+const bars = [...samples('../references/charts.md').join('').matchAll(/<div([^>]*)><dt>[^<]*<\/dt><dd>(\d*)/g)].map(([, a, n]) => ({ share: +(/--share: ([\d.]+)/.exec(a)?.[1] ?? NaN), n: +n, none: /none/.test(a) })), most = Math.max(...bars.map((b) => b.n))
+verdict(bars.length > 3 && bars.every((b) => b.none ? !b.n && Number.isNaN(b.share) : b.share === b.n / most * 100), 'the bars of the sample have the length of their value', JSON.stringify(bars))
 const dir = mkdtempSync(join(tmpdir(), 'check-page-'))
 try {
   mkdirSync(join(dir, 'images')); writeFileSync(join(dir, 'images/a.png'), 'x')

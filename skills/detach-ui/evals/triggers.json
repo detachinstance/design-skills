@@ -8,5 +8,15 @@
   {"query": "our pages all have different buttons and colours, bring them together", "should_trigger": true},
   {"query": "Le formulaire n’envoie plus d’e-mail", "should_trigger": false},
   {"query": "Change this button label to Send", "should_trigger": false},
-  {"query": "Quelles étapes pour s’inscrire ?", "should_trigger": false}
+  {"query": "Quelles étapes pour s’inscrire ?", "should_trigger": false},
+  {"query": "j’adore le style de cette affiche, fais-moi une page d’accueil dans cet esprit", "should_trigger": true},
+  {"query": "I love how this website feels, can you study it and do something in that spirit for my bakery?", "should_trigger": true},
+  {"query": "etudie le style de ce site et applique le a mon appli", "should_trigger": true},
+  {"query": "copy this brand's site exactly for my shop", "should_trigger": true},
+  {"query": "what makes this poster look so good? use it for our landing page", "should_trigger": true},
+  {"query": "Qui a dessiné cette affiche ?", "should_trigger": false},
+  {"query": "Extract the text of this poster", "should_trigger": false},
+  {"query": "Fais-moi un design system à partir de mon CSS", "should_trigger": false},
+  {"query": "Rewrite this paragraph in the style of our brand", "should_trigger": false},
+  {"query": "télécharge toutes les images de ce site", "should_trigger": false}
 ]

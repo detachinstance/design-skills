@@ -7,5 +7,6 @@
   {"query": "Regarde comment font les autres pour l’annulation d’un abonnement", "should_trigger": true},
   {"query": "Passe ce bouton en vert", "should_trigger": false},
   {"query": "The menu overflows on iPhone, fix it", "should_trigger": false},
-  {"query": "Écris le texte de la page d’accueil", "should_trigger": false}
+  {"query": "Écris le texte de la page d’accueil", "should_trigger": false},
+  {"query": "s’abonner prend dix secondes, se désabonner c’est l’enfer. tu peux comparer les deux ?", "should_trigger": true}
 ]
