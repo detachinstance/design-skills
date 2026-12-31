@@ -9,7 +9,7 @@ It needs Node.js 20 and Playwright (`--playwright <folder>` if it is not in the 
 | Your question | Command |
 | --- | --- |
 | Is anything broken on this page? | `film.mjs page.html --audit`, then again with `--size 390x844` |
-| How does this one movement look? | `film.mjs page.html --click "#open"`; repeat `--click`, `--press Escape`, `--hover`, `--fill "#q=text"` for a sequence, the last action is filmed eight times slower (`--slow`) |
+| How does this one movement look? | `film.mjs page.html --click "#open"`; repeat `--click`, `--press Escape`, `--hover`, `--fill "#q=text"` for a sequence, the last action is filmed eight times slower (`--slow`). `--crop ".card"` keeps one element, for something small |
 | And the first display? | No action: `film.mjs page.html --frames 16` |
 | Does it survive an impatient hand? | `--rapid ".toggle"`: five clicks, 70 ms apart |
 | Is this section really a function of the scroll? | `--scroll ".story"`: eleven images from 0 to 100 %, back at 50 %, then a direct arrival at 50 %. The three pictures of the middle must agree |
@@ -17,7 +17,7 @@ It needs Node.js 20 and Playwright (`--playwright <folder>` if it is not in the 
 
 `--out` names the sheet, `--json` gives the result to another program. The script ends with 0, with 1 if there is a problem (✗), or 2 if it could not run. A remark with a dot does not change the exit code: read it, it may be intended.
 
-`--audit` finds buttons that open something, tabs and folds by their attributes and names, and tries each on a fresh page. It skips "Log out", and tries two of a kind when many buttons look the same. Write proper HTML (`aria-expanded`, `aria-controls`, `role="tab"`, `popovertarget`) and it finds everything; people with a screen reader will too. What it does not name under "Tried" has not been tried: use `--click`.
+`--audit` finds buttons that open something, tabs and folds by their attributes and names, and tries each on a fresh page. It skips "Log out", and tries two of a kind when many buttons look the same. Write proper HTML (`aria-expanded`, `aria-controls`, `role="tab"`, `popovertarget`) and it finds everything; people with a screen reader will too. It lists under "Not tried" the ordinary buttons and the sliders it has seen: use `--click` for the first, your hand and the arrow keys for the second.
 
 ## Remarks that need a word
 

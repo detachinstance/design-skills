@@ -1,0 +1,23 @@
+[
+  {
+    "name": "chair-workshop",
+    "request": "here's the page of our chair repair workshop. three things: people should be able to compare the two photos of the chair in one place instead of scrolling between them, the bookmark button feels dead when you click it, and when someone asks for a price it takes a few seconds and we only show the word Loading. i'd like something with a bit of character there, not the usual spinner. keep the look of the page",
+    "files": [
+      "files/chair"
+    ],
+    "expect": [
+      "The page opens without an error, at 1200 and 390 px wide, and nothing overflows sideways",
+      "Both photos share one place, and the comparison moves with the pointer and with the keyboard",
+      "The comparison has a name a screen reader can say",
+      "Clicking the bookmark moves the icon, and its state is announced; a second click takes it back",
+      "The waiting picture is not a turning circle, and disappears when the price arrives",
+      "With reduced motion asked, nothing keeps moving during the wait, and the wait is still said in words",
+      "Colours, texts and typefaces already on the page have not changed"
+    ],
+    "ask": [
+      "Does the comparison feel good in the hand?",
+      "Does the bookmark feel alive without being silly?",
+      "Does the waiting picture have character, and does it suit the workshop?"
+    ]
+  }
+]

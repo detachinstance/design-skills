@@ -14,7 +14,7 @@ const HELP = `Usage: node record.mjs <folder or page.html> --out film.mp4 [optio
   --fps 30                frames per second, 10 to 60
   --from 3 --to 5         record this passage again and keep the rest of film.mp4 (whole seconds are redone)
   --sound                 mix the sound again and keep the picture
-  --still 2.5,7           pictures of these moments, in the folder given by --out
+  --still 2.5,7           pictures of these moments, in the folder given by --out, and sheet.jpg with all of them
   --board                 storyboard: one picture per scene and a page that shows them, in the folder given by --out
   --seconds 8             length, only for a page with CSS animations and no window.film
   --workers 3             pages recorded at the same time
@@ -89,11 +89,15 @@ try {
       scenes = info.scenes.map((s, i) => ({ ...s, at: s.look, file: `${String(i + 1).padStart(2, '0')}.png` }))
     } else scenes = o.still.split(',').map((v) => ({ at: +v, file: `at-${v.trim()}s.png` }))
     if (scenes.some((s) => !(s.at >= 0 && s.at <= info.seconds))) throw new Error(`Every moment must be between 0 and ${info.seconds}.`)
-    const files = [...scenes.map((s) => s.file), ...(o.board ? ['board.html'] : [])].map((f) => join(out, f))
+    const files = [...scenes.map((s) => s.file), ...(o.board ? ['board.html'] : scenes.length > 1 ? ['sheet.jpg'] : [])].map((f) => join(out, f))
     if (!o.force) for (const f of files) if (existsSync(f)) throw new Error(`${f} already exists. Choose another folder, or add --force.`)
     mkdirSync(out, { recursive: true })
     for (const s of scenes) { await film.draw(page, s.at); writeFileSync(join(out, s.file), await shoot(page, film)) }
     if (o.board) writeFileSync(join(out, 'board.html'), boardPage(scenes, info))
+    else if (scenes.length > 1) { // read as one stream of pictures, in the order asked for
+      const cols = Math.min(4, scenes.length)
+      run('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'png', '-i', '-', '-vf', `scale=480:-2,tile=${cols}x${Math.ceil(scenes.length / cols)}:padding=6:color=gray`, '-frames:v', '1', '-q:v', '3', join(out, 'sheet.jpg')], { input: Buffer.concat(scenes.map((s) => readFileSync(join(out, s.file)))), encoding: 'buffer' })
+    }
     console.log(files.join('\n'))
   } else if (looping) await loop(film, page, out, fps)
   else {

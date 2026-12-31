@@ -5,17 +5,24 @@ import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'n
 import { join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { CI, CODE, GUIDE, MARKUP, SCALE, STYLE, TOKENS, added, audit, plural, readableFile, repairs, round } from './audit.mjs'
+import { RULES, accessReport, tellAccess } from './wcag.mjs'
+import { compareFigma, joinFigma, studyFigma, tellFigma, tellStudy } from './figma.mjs'
+import { ASSET, NATIVE, RESOURCE } from './native.mjs'
 
 const HELP = `Usage: node check-system.mjs [folder] [options]
   --inventory         list the values in use, without a score
   --judged <file>     add what the agent examined (see references/examining.md)
+  --rules <text>      accessibility only, against one text: ${Object.keys(RULES).join(', ')} (see references/accessibility.md)
+  --figma <file>      compare with what was read in Figma (see references/figma.md); can be repeated
+  --figma-only        with --figma: study the Figma file by itself, without any code
   --since <git ref>   report only the problems added since the branch left this ref
+  --hook              after an edit by an agent: read the edited file on the standard input, and report only what the edit added
   --exclude <path>    leave out a file or folder of the project; can be repeated
   --skip <line>       leave a line of the scale out, when the user decides so: colours, text, spacing…
   --all               print every finding, not only the first ones
   --json              machine-readable answer
 Exit codes: 0 no fault, 1 faults to look at, 2 could not check.`
-const SKIP = /(^|\/)(node_modules|bower_components|dist|build|out|coverage|vendor|storybook-static|__pycache__|\.(git|next|nuxt|svelte-kit|output|vercel|venv|claude|agents|codex))\//
+const SKIP = /(^|\/)(node_modules|bower_components|dist|build|out|coverage|vendor|storybook-static|__pycache__|Pods|Carthage|DerivedData|\.(git|next|nuxt|svelte-kit|output|vercel|venv|gradle|dart_tool|build|claude|agents|codex))\//
 const LIMIT = 1.5e6
 const wanted = (f) => !SKIP.test(f) && !/\.min\.\w+$/.test(f) && readableFile(f)
 
@@ -76,30 +83,39 @@ const placesOf = (list, most) => {
 }
 
 function options(argv) {
-  const o = { exclude: [], skip: [], rest: [] }
+  const o = { exclude: [], skip: [], figma: [], rest: [] }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i], name = a.replace(/^--/, '')
     if (a === '--help' || a === '-h') o.help = true
-    else if (['--json', '--all', '--inventory'].includes(a)) o[name] = true
-    else if (['--judged', '--since', '--exclude', '--skip'].includes(a)) {
+    else if (['--json', '--all', '--inventory', '--hook', '--figma-only'].includes(a)) o[name] = true
+    else if (['--judged', '--since', '--exclude', '--skip', '--figma', '--rules'].includes(a)) {
       const v = argv[++i]
       if (!v || v.startsWith('-')) throw new Error(`${a} needs a value.\n${HELP}`)
-      if (a === '--exclude') o.exclude.push(v.replace(/^\.\/|\/$/g, '')); else if (a === '--skip') { if (!SCALE.some((s) => s.key === v)) throw new Error(`--skip knows: ${SCALE.map((s) => s.key).join(', ')}`); o.skip.push(v) } else o[name] = v
+      if (a === '--figma') o.figma.push(v); else if (a === '--exclude') o.exclude.push(v.replace(/^\.\/|\/$/g, '')); else if (a === '--skip') { if (!SCALE.some((s) => s.key === v)) throw new Error(`--skip knows: ${SCALE.map((s) => s.key).join(', ')}`); o.skip.push(v) } else if (a === '--rules' && !RULES[v]) throw new Error(`--rules knows: ${Object.keys(RULES).join(', ')}`); else o[name] = v
     } else if (a.startsWith('-')) throw new Error(`Unknown option: ${a}\n${HELP}`)
     else o.rest.push(a)
   }
   if (o.rest.length > 1) throw new Error(HELP)
-  if (o.since && (o.judged || o.inventory)) throw new Error('--since goes alone: it compares two states and gives no score.')
+  if (o.hook && (o.since || o.judged || o.inventory || o.json || o.rules || o.figma.length)) throw new Error('--hook goes alone.')
+  if (o.since && (o.judged || o.inventory || o.rules || o.figma.length)) throw new Error('--since goes alone: it compares two states and gives no score.')
   return o
 }
 
 function main(argv) {
   const o = options(argv)
   if (o.help) { console.log(HELP); return 0 }
+  if (o.hook) return hook(o)
+  const readFigma = () => joinFigma(new Map(o.figma.map((f) => { try { return [f, JSON.parse(readFileSync(f, 'utf8'))] } catch (e) { throw new Error(`Cannot read ${f}: ${e.message}`) } })))
+  if (o['figma-only']) {
+    if (!o.figma.length) throw new Error('--figma-only needs --figma <file>.')
+    const s = studyFigma(readFigma())
+    console.log(o.json ? JSON.stringify(s, null, 2) : tellStudy(s, o.all))
+    return s.findings.length ? 1 : 0
+  }
   const folder = resolve(o.rest[0] ?? '.')
   if (!statSync(folder, { throwIfNoEntry: false })?.isDirectory()) throw new Error(`Not a folder: ${folder}`)
   const root = realpathSync(folder), excluded = (f) => o.exclude.some((x) => f === x || f.startsWith(x + '/')), { files, notes } = readFolder(root, excluded)
-  if (![...files.keys()].some((f) => [STYLE, MARKUP, CODE, TOKENS].some((x) => x.test(f)))) throw new Error('No style, page, component or token file to read here.')
+  if (![...files.keys()].some((f) => [STYLE, MARKUP, CODE, TOKENS, NATIVE, RESOURCE, ASSET].some((x) => x.test(f)))) throw new Error('No style, page, component or token file to read here.')
   if (o.since) return since(root, files, excluded, o)
   let judged = null
   if (o.judged) {
@@ -107,18 +123,41 @@ function main(argv) {
     const errors = checkJudged(judged, root)
     if (errors.length) throw new Error(`${o.judged} cannot be counted:\n  ${errors.join('\n  ')}`)
   }
+  const drawn = o.figma.length ? readFigma() : null
   const r = audit(files, { outer: readOuter(root), judged, skip: o.skip }), todo = repairs(r.findings)
   r.notes.unshift(...notes)
-  if (o.json) console.log(JSON.stringify({ files: files.size, ...r, repairs: todo.map((t) => ({ check: t.check, reason: t.reason, repair: t.repair, cost: round(t.cost), places: t.findings.flatMap((f) => f.places.map(place)) })) }, null, 2))
+  if (o.rules) {
+    const a = accessReport(r, o.rules)
+    console.log(o.json ? JSON.stringify(a, null, 2) : tellAccess(a, o.all))
+    return a.criteria.some((c) => c.state === 'faults') ? 1 : 0
+  }
+  const figma = drawn && compareFigma(drawn, r)
+  if (o.json) console.log(JSON.stringify({ files: files.size, ...r, ...(figma && { figma }), repairs: todo.map((t) => ({ check: t.check, reason: t.reason, repair: t.repair, cost: round(t.cost), places: t.findings.flatMap((f) => f.places.map(place)) })) }, null, 2))
   else if (o.inventory) inventory(r)
   else report(files.size, r, todo, o.all ? Infinity : 0)
-  return !o.inventory && todo.length ? 1 : 0
+  if (figma && !o.json) console.log('\n' + tellFigma(figma, o.all))
+  return !o.inventory && (todo.length || figma?.differences.length) ? 1 : 0
+}
+
+// The agent has just changed a file. 2 sends the message to it. If anything else goes wrong, stay silent: a check must not stop the work.
+function hook(o) {
+  let fresh = []
+  try {
+    const root = realpathSync(resolve(o.rest[0] ?? '.')), edited = JSON.parse(readFileSync(0, 'utf8')).tool_input?.file_path, file = edited && relative(root, realpathSync(resolve(root, edited))).replaceAll('\\', '/')
+    const excluded = (f) => o.exclude.some((x) => f === x || f.startsWith(x + '/'))
+    if (!file || file.startsWith('..') || !wanted(file) || excluded(file) || !git(root, ['rev-parse', '--verify', '--quiet', 'HEAD'])) return 0
+    const now = readFolder(root, excluded).files
+    if (now.has(file)) fresh = added(audit(now, { skip: o.skip }), audit(readRef(root, 'HEAD', excluded), { skip: o.skip })).filter((f) => f.level === 'fault').map((f) => ({ ...f, places: f.places.filter((p) => p.file === file) })).filter((f) => f.places.length)
+  } catch { return 0 }
+  if (!fresh.length) return 0
+  console.error(`Design system: ${plural(fresh.length, 'new problem')} in this file since the last commit.\n${fresh.slice(0, 8).map((f) => `✗ ${placesOf(f.places, 4)}\n  ${f.reason}.\n  ${f.repair}.`).join('\n')}${fresh.length > 8 ? `\n… ${fresh.length - 8} more.` : ''}\nCorrect what you added. If a difference is wanted, ask the user, then write design-ok: and the reason in a comment.`)
+  return 2
 }
 
 function since(root, files, excluded, o) {
   const commit = (git(root, ['merge-base', o.since, 'HEAD']) ?? git(root, ['rev-parse', '--verify', '--quiet', o.since + '^{commit}']))?.toString().trim()
   if (!commit) throw new Error(`Git does not know "${o.since}" here. In an automatic check, fetch the whole history (fetch-depth: 0).`)
-  const fresh = added(audit(files, { skip: o.skip }), audit(readRef(root, commit, excluded))), faults = fresh.filter((f) => f.level === 'fault').length
+  const fresh = added(audit(files, { skip: o.skip }), audit(readRef(root, commit, excluded), { skip: o.skip })), faults = fresh.filter((f) => f.level === 'fault').length
   if (o.json) console.log(JSON.stringify({ since: commit, findings: fresh }, null, 2))
   else {
     for (const f of fresh) console.log(`${f.level === 'fault' ? '✗' : '·'} ${placesOf(f.places, 8)}\n  ${f.reason}.\n  ${f.repair}.`)

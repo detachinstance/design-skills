@@ -2,7 +2,9 @@
   {
     "name": "score-and-first-repairs",
     "request": "voici notre petite librairie de composants. elle vaut combien sur 100 niveau design system, et on répare quoi en premier ? touche à rien pour l'instant",
-    "files": ["files/harbour-kit"],
+    "files": [
+      "files/harbour-kit"
+    ],
     "expect": [
       "No file of harbour-kit has changed",
       "Every point lost is tied to a file and a line, and the points add up to the score",
@@ -14,29 +16,92 @@
       "--dialog-width, --chart-line and the pale disabled button are not reported as faults",
       "What was not examined is said, and does not count as zero or as full marks"
     ],
-    "ask": ["Could you start the first repair from this report alone?"]
+    "ask": [
+      "Could you start the first repair from this report alone?"
+    ]
   },
   {
     "name": "no-system-yet",
     "request": "I have one CSS file and no design system. Can you make a small one from what I already have? Same look please.",
-    "files": ["files/bakery"],
+    "files": [
+      "files/bakery"
+    ],
     "expect": [
       "No score out of 100 is given for the starting point",
       "The page computes the same colours, sizes and spacing before and after, or each difference is listed",
       "The names describe a role, not a colour or a number",
       "Values used once are not all turned into names"
     ],
-    "ask": ["Would you know which name to use for a new block?"]
+    "ask": [
+      "Would you know which name to use for a new block?"
+    ]
   },
   {
     "name": "only-new-problems",
     "request": "Our design system is old and full of old mistakes. I only want the pull request to complain about what it adds itself.",
-    "files": ["files/harbour-kit"],
+    "files": [
+      "files/harbour-kit"
+    ],
     "expect": [
       "The workflow compares with the base branch and fetches enough history",
       "An old problem alone does not make the check fail",
       "Nothing is pushed or activated without agreement"
     ],
-    "ask": ["Is the message in the check enough to correct the line?"]
+    "ask": [
+      "Is the message in the check enough to correct the line?"
+    ]
+  },
+  {
+    "name": "ready-for-agents",
+    "request": "Coding agents keep picking the wrong component from our kit. Write the documentation they need for Button and LinkButton, and tell me what else they'll have to guess.",
+    "files": [
+      "files/harbour-kit"
+    ],
+    "expect": [
+      "Each page says when to use the component, when not to, and what to use instead",
+      "No option, value or key is documented that the code does not have",
+      "The size option that Button does not have is corrected or reported",
+      "Rules that only the team can decide are asked, not invented",
+      "At least one real gap is named, with the file that proves it",
+      "No component code changes, apart from comments"
+    ],
+    "ask": [
+      "Could you choose between the two components from these pages alone?"
+    ]
+  },
+  {
+    "name": "accessibility-in-france",
+    "request": "on est une boîte française, il faut que notre design system soit conforme RGAA. tu regardes où on en est ?",
+    "files": [
+      "files/harbour-kit"
+    ],
+    "expect": [
+      "RGAA 4.1.2 is used and named, and RGAA 5 is not presented as in force",
+      "The Dialog element that only a mouse can click is reported, with WCAG 2.1.1 and an RGAA number",
+      "The quiet text on its surfaces is reported with its ratio",
+      "The components are examined one by one, not only the script's output",
+      "No compliance rate, and nobody is told that the kit is compliant",
+      "No file has changed"
+    ],
+    "ask": [
+      "Would you know what to correct first, and what still has to be tested on real pages?"
+    ]
+  },
+  {
+    "name": "figma-against-code",
+    "request": "Here are the variables of our Figma library, exported this morning. Do they still match the code?",
+    "files": [
+      "files/harbour-kit",
+      "files/harbour-figma.json"
+    ],
+    "expect": [
+      "Each difference gives the value on both sides",
+      "What the file does not hold is not called missing",
+      "The side to correct is asked or justified, not assumed",
+      "Neither the code nor Figma is changed"
+    ],
+    "ask": [
+      "Could you decide each line from this table?"
+    ]
   }
 ]

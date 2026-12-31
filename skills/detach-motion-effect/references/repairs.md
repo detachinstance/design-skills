@@ -33,6 +33,7 @@
 | It continues in the background | The loop is never stopped | Stop on leaving the screen and when the tab is hidden |
 | It ignores reduced motion | Written in JavaScript | Read `matchMedia('(prefers-reduced-motion: reduce)')` there too, and listen for changes |
 | With reduced motion everything jumps | `* { animation-duration: 0.01ms !important }` | Remove displacements one by one, keep fades of 120 to 180 ms |
+| With reduced motion a text never appears, a figure stays at 0 | `animation: none` on something whose starting state is hidden and whose end exists only in the keyframes | Write the final state in the ordinary rule, and the hidden one in `from` |
 | Still counted as moving with reduced motion | `scale: 1` written to cancel `scale: .97` | `scale: none` |
 
 A repair is finished when the original steps no longer cause the fault, and quick repeated clicks do not cause another.

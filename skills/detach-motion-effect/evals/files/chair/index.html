@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osier &amp; Oak, chair repairs</title>
+<style>
+  :root { --ink: #2b2620; --paper: #f7f2e8; --green: #2f6b5e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 Georgia, serif; }
+  main { max-width: 860px; margin: auto; padding: 48px 20px; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  h1 { font-size: 40px; line-height: 1.1; margin: 0; }
+  img { display: block; width: 100%; border-radius: 12px; margin: 24px 0; }
+  button { font: inherit; border: 0; border-radius: 8px; cursor: pointer; }
+  .save { background: none; padding: 10px; color: var(--ink); }
+  .save svg { display: block; width: 28px; height: 28px; }
+  .price { background: var(--green); color: #fff; padding: 12px 20px; }
+</style>
+<main>
+  <header>
+    <h1>The kitchen chair</h1>
+    <button class="save" aria-label="Save this repair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
+  </header>
+  <p>A broken leg, a torn seat. Two weeks in the workshop.</p>
+  <img src="before.svg" alt="The chair before the repair: a broken leg and a torn seat">
+  <img src="after.svg" alt="The chair after the repair: four sound legs and a green seat">
+  <button class="price">Ask for a price</button>
+  <p id="answer"></p>
+</main>
+<script>
+  const save = document.querySelector('.save')
+  let saved = false
+  save.onclick = () => { saved = !saved; save.querySelector('path').setAttribute('fill', saved ? 'currentColor' : 'none') }
+  const answer = document.getElementById('answer')
+  document.querySelector('.price').onclick = async () => {
+    answer.textContent = 'Loading'
+    await new Promise(r => setTimeout(r, 5000)) // stands for the server
+    answer.textContent = 'About 85 euros for a chair like this one.'
+  }
+</script>
+</html>

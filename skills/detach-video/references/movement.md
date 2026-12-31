@@ -2,6 +2,8 @@
 
 > Read when you build or correct the page: the functions of `film.js`, choosing a movement, and what goes wrong.
 
+For a change of scene, a chain reaction or a living character, see [Scenes](scenes.md).
+
 ## The rule behind everything
 
 `window.film` gives the recorder a length and `draw(t)`. Drawing second 7 must give the same picture whether or not second 6 was drawn before. So everything is a function of `t`:
@@ -36,6 +38,8 @@ Times are in seconds. A target is a selector, an element or a list of elements. 
 | `cursor(steps, { touch, size, hideAt })` | `at` is the moment it **arrives**, and clicks if `click: true`. `down` and `up` hold the button for a drag. `touch: true` draws a finger |
 | `each((t) => …)` | Your own drawing at each moment, for what the others can't do |
 | `part(t, from, to, ease)` | 0 before, 1 after, and the way between. The brick for `each` |
+| `keys(t, [[at, value], [at, value, ease]])` | The value at `t` between several stops: numbers, or lists such as `[x, y]`. It pauses at each stop, except with `linear` |
+| `place(element)` | Its box `{ x, y, w, h }` in the units of the world, at this moment |
 | `scene(title, from, to, { show, look, note, say })` | Names a part for the storyboard. `show` displays elements during that part only |
 | `sound`, `music`, `voice` | See [Sound](sound.md) |
 | `start()` | Always last |

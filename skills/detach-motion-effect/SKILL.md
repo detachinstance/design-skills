@@ -3,7 +3,7 @@ name: detach-motion-effect
 description: "Give interface actions a quick, clear, natural response in code: buttons, menus, dialogs, page changes, lists, numbers, drag, scroll effects. Use to add a transition, make an animation feel better, or repair one that stutters, flashes, jumps or gets stuck. Not for static layout, or for movement that needs filmed or generated video. — FR : Donner aux gestes d’une interface une réponse rapide et naturelle : bouton, menu, fenêtre, changement de page, liste, glisser, défilement ; ajouter une transition ou réparer une animation saccadée, qui clignote ou se bloque."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.3.0"
+  version: "0.4.1"
 ---
 
 # Detach-motion-effect
@@ -68,10 +68,11 @@ Read the section you need, not the whole page. [Recipes](references/recipes.md) 
 | presses, switches, ticks, likes, copies, sends, confirms | [A control](references/touch.md) |
 | opens and closes a menu, dialog, drawer, fold, search, message | [Open and close](references/open.md) |
 | changes tab, step or page, sorts, filters, enlarges a card | [The same thing, elsewhere](references/same-thing.md) |
-| arrives on a page, waits, finds nothing | [Arrival](references/arrive.md) |
+| arrives on a page, waits for content whose shape is known, finds nothing | [Arrival](references/arrive.md) |
+| waits for an answer, with no end in sight, or uses an icon that should act | [Weight](references/weight.md) |
 | reads a number, a chart, a word that changes | [Values and words](references/values.md) |
 | scrolls through a story | [With the page](references/scroll.md) |
-| drags, throws, pinches, pulls | [By hand](references/hand.md) |
+| drags, throws, pinches, pulls, compares two pictures | [By hand](references/hand.md) |
 | moves the pointer over something expressive | [Around the content](references/around.md) |
 | has succeeded, or loves something | [Rewards](references/reward.md) |
 | talks to a model | [Conversation](references/conversation.md) |

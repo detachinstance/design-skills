@@ -77,6 +77,7 @@ try {
     verdict(r.status === 0 && loop.includes('ANIM') && loop.toString('latin1').split('ANMF').length > 10, 'a loop is one animated picture', r.stdout + r.stderr)
     run('record.mjs', 'four', '--still', '0.2,0.7,1.2', '--out', 'cap', '--size', '360', ...more); const lit = (t) => ff('-i', join(dir, `cap/at-${t}s.png`), '-vf', 'crop=300:200:0:20,scale=1:1,format=gray', '-f', 'rawvideo', '-')[0]
     verdict(lit(0.2) < 5 && lit(0.7) > 60 && lit(1.2) < 5, 'a subtitle shows during its time only', `${lit(0.2)} ${lit(0.7)} ${lit(1.2)}`)
+    verdict(existsSync(join(dir, 'cap/sheet.jpg')) && !existsSync(join(dir, 'still/sheet.jpg')), 'several stills give one sheet')
     r = run('record.mjs', 'one', '--out', 'one.webp', '--size', '360', '--fps', '10', ...more); verdict(r.status === 1 && /will jump/.test(r.stdout), 'a loop that does not close is reported', r.stdout + r.stderr)
     writeFileSync(join(dir, 'plain.html'), '<style>body{margin:0;background:#000}i{position:absolute;width:40px;height:1080px;background:#fff;animation:a 1s linear both}@keyframes a{to{transform:translateX(1000px)}}</style><i></i>')
     r = run('record.mjs', 'plain.html', '--seconds', '1', '--out', 'plain.mp4', '--fps', '20', ...more); verdict(r.status === 0 && pixel(join(dir, 'plain.mp4'), 0.5, 520, 100)[0] > 240, 'a page with CSS animations only', r.stderr)

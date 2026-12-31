@@ -2,7 +2,7 @@
 // Slows down an interaction, saves its images on one sheet and reports measurable faults.
 // Exit codes: 0 nothing, 1 to look at, 2 could not run.
 import { createRequire } from 'node:module'
-import { existsSync, mkdirSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { tmpdir } from 'node:os'
@@ -16,6 +16,7 @@ const HELP = `Usage: node film.mjs <address or file.html> [options]
   --fill "<css>=text"  type a text in a field
   --audit              find menus, dialogs, tabs, folds and buttons, and try each one:
                        opening, closing, quick clicks, focus, Escape, reduced motion
+  --crop <css>         keep only this element on the images of a film
   --rapid <css>        click this element five times quickly and look for restarts
   --scroll <css>       film this section from 0 to 100 %, come back to 50 %, compare
   --timeline <ms>[@<css>]  after the actions, film this long at normal speed (one element only, if given)
@@ -248,7 +249,7 @@ export const audited = (browser, url, { size = [1280, 800], out, limit } = {}) =
   return audit({ open: v.open, load: async (p) => { await p.addInitScript(watch); await v.go(p); await quiet(p) }, quiet, result, faults, MOVES, sheet: (shots, f) => sheet(browser, shots, f) }, { out, limit })
 }
 
-export async function film(browser, url, { actions = [], size = [1280, 800], slow = 8, frames = 12, out } = {}) {
+export async function film(browser, url, { actions = [], size = [1280, 800], slow = 8, frames = 12, out, crop } = {}) {
   const remarks = new Map()
   const remark = (level, type, where) => remarks.set(type + where, { level, type, where })
   const { open, go } = visitor(browser, url, size)
@@ -276,13 +277,18 @@ export async function film(browser, url, { actions = [], size = [1280, 800], slo
   await cdp.send('Animation.enable')
   await cdp.send('Animation.setPlaybackRate', { playbackRate: 1 / slow })
   const shots = []
-  if (actions.length) shots.push(await page.screenshot())
+  let clip
+  const shoot = async () => { // measured once, with a margin: the element moves inside its frame
+    if (crop && !clip) { const b = await page.locator(crop).first().boundingBox().catch(() => null); if (b) { const x = Math.max(0, b.x - 24), y = Math.max(0, b.y - 24); clip = { x, y, width: Math.min(size[0], b.x + b.width + 24) - x, height: Math.min(size[1], b.y + b.height + 24) - y } } if (!(clip?.width > 0 && clip.height > 0)) throw new Error(`nothing visible at ${crop}`) }
+    shots.push(await page.screenshot({ clip }))
+  }
+  if (actions.length) await shoot()
   const start = Date.now(), total = Math.min(Math.max(ms, 200) * slow, 20000)
   await last(page)
   for (let i = 1; i <= frames; i++) {
     const wait = start + total * i / frames - Date.now()
     if (wait > 0) await page.waitForTimeout(wait)
-    shots.push(await page.screenshot())
+    await shoot()
   }
   await ctx.close()
 
@@ -363,6 +369,11 @@ async function test(browser) {
   check('rapid: keyframes restart', String(await quick('r2', page('', '<button id="b" onclick="x.getAnimations().forEach(a=>a.cancel());x.animate({translate:[\'0 0\',\'200px 0\']},400)">Go</button><div id="x">Box</div>'))), '1')
 
   const line = await timeline(browser, write('t', page('', '<button id="b">Go</button><div id="x">Box</div><script>setInterval(()=>{x.style.marginLeft=Date.now()%200+"px"},50)</script>')), { ...small, ms: 500, focus: 'body', frames: 4, out: join(dir, 't.png') })
+  // The sheet has three rows here: a shorter image gives a shorter sheet.
+  const cropped = (name, crop) => film(browser, write(name, page('')), { ...small, actions: [['click', '#b']], slow: 1, frames: 11, crop, out: join(dir, `${name}.png`) }).then(() => readFileSync(join(dir, `${name}.png`)).readUInt32BE(20))
+  const [seen, whole, part] = await Promise.all([audited(browser, write('plain', page('', '<button id="b">Save</button><input type="range" aria-label="Cut"><div id="x">Box</div>')), small), cropped('whole'), cropped('crop', '#x')])
+  check('audit: names what it did not try', `${seen.tried.length} ${seen.untried.join()}`, '0 button "Save",slider "Cut"')
+  check('one element only', String(part < whole), 'true')
   check('timeline', `${line.remarks.length} ${existsSync(join(dir, 't.png'))}`, '0 true')
   rmSync(dir, { recursive: true, force: true })
   console.log(bad ? `\n${bad} failed` : '\nAll good'); return bad ? 1 : 0
@@ -371,7 +382,7 @@ async function test(browser) {
 if (process.argv[1]?.endsWith('film.mjs')) {
   let o, target, actions = []
   try {
-    const r = parseArgs({ allowPositionals: true, tokens: true, options: { audit: { type: 'boolean' }, rapid: { type: 'string' }, scroll: { type: 'string' }, timeline: { type: 'string' }, json: { type: 'boolean' }, click: { type: 'string', multiple: true }, fill: { type: 'string', multiple: true }, press: { type: 'string', multiple: true }, hover: { type: 'string', multiple: true }, size: { type: 'string', default: '1280x800' }, slow: { type: 'string', default: '8' }, frames: { type: 'string', default: '12' }, out: { type: 'string', default: 'film.png' }, playwright: { type: 'string' }, test: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } } })
+    const r = parseArgs({ allowPositionals: true, tokens: true, options: { audit: { type: 'boolean' }, rapid: { type: 'string' }, crop: { type: 'string' }, scroll: { type: 'string' }, timeline: { type: 'string' }, json: { type: 'boolean' }, click: { type: 'string', multiple: true }, fill: { type: 'string', multiple: true }, press: { type: 'string', multiple: true }, hover: { type: 'string', multiple: true }, size: { type: 'string', default: '1280x800' }, slow: { type: 'string', default: '8' }, frames: { type: 'string', default: '12' }, out: { type: 'string', default: 'film.png' }, playwright: { type: 'string' }, test: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } } })
     o = r.values; target = r.positionals[0]
     actions = r.tokens.filter((t) => t.kind === 'option' && /^(click|press|hover|fill)$/.test(t.name)).map((t) => [t.name, t.value])
   } catch (e) { stop(e.message + '\n\n' + HELP) }
@@ -381,6 +392,7 @@ if (process.argv[1]?.endsWith('film.mjs')) {
   const size = o.size.match(/^(\d{2,4})x(\d{2,4})$/)?.slice(1).map(Number) ?? stop(`Cannot read this size: ${o.size}`)
   if (!/^\d{1,2}$/.test(o.slow) || +o.slow < 1 || !/^\d{1,2}$/.test(o.frames) || +o.frames < 2) stop('Give --slow from 1 to 99 and --frames from 2 to 99.')
   if (['audit', 'rapid', 'scroll', 'timeline'].filter((m) => o[m]).length > 1) stop('Use one of --audit, --rapid, --scroll and --timeline at a time.')
+  if (o.crop && ['audit', 'rapid', 'scroll', 'timeline'].some((m) => o[m])) stop('--crop goes with a film of one action. For --timeline, write "1500@.card".')
   if ((o.audit || o.scroll) && actions.length) stop('--audit and --scroll start from the page as it opens: use them without --click, --press, --hover or --fill.')
   const [, span, focus] = o.timeline?.match(/^(\d{2,5})(?:@(.+))?$/) ?? []
   if (o.timeline && !(+span <= 20000)) stop('Write --timeline 1500 or --timeline "1500@.card", 20000 ms at most.')
@@ -398,14 +410,15 @@ if (process.argv[1]?.endsWith('film.mjs')) {
         : o.scroll ? await scrolled(browser, url, { ...common, css: o.scroll })
         : o.rapid ? await rapid(browser, url, { ...common, css: o.rapid })
         : o.timeline ? await timeline(browser, url, { ...common, ms: +span, focus, frames: +o.frames })
-        : await film(browser, url, { ...common, slow: +o.slow, frames: +o.frames })
+        : await film(browser, url, { ...common, slow: +o.slow, frames: +o.frames, crop: o.crop })
       if (o.json) console.log(JSON.stringify(r, null, 2))
       else {
         for (const a of r.animations ?? []) console.log(`${a.element}: ${a.props.join(', ') || 'no visible change'}, ${a.ms === 'endless' ? 'endless' : a.ms + ' ms'}`)
         if (r.animations && !r.animations.length) console.log('No CSS or Web animation seen. Look for movement drawn by a script on the sheet.')
         if (r.tried) console.log(r.tried.length ? `Tried: ${r.tried.join(', ')}` : 'Found nothing that opens. Give the action yourself with --click.')
+        if (r.untried?.length) console.log(`Not tried: ${r.untried.join(', ')}`)
         for (const x of r.remarks) console.log(`${x.level === 'problem' ? '✗' : '·'} ${x.where}: ${x.type}`)
-        if (!r.remarks.length) console.log('Nothing to report.')
+        if (!r.remarks.length) console.log(r.tried?.length === 0 ? 'No fault seen in what could be read, but no control was opened.' : 'Nothing to report.')
         const files = r.films ?? [o.out]
         if (files.length) console.log(`\nLook at ${files.join(', ')}, then try it by hand at normal speed.`)
       }

@@ -37,6 +37,8 @@ Votre agent :
 4. teste les menus, les fenêtres et les onglets : clics rapides, clavier, fermeture ;
 5. prévoit une version plus calme pour les utilisateurs qui ont réduit les animations sur leur appareil.
 
+Votre agent peut aussi animer une icône pour montrer ce qu’elle fait : un marque-page qui se balance, une flèche qui se pose. Si l’attente se prolonge, il propose un indicateur de chargement, comme une rangée de dominos ou un bloc qui roule.
+
 Le skill comprend aussi des exemples à adapter : boutons, listes, pages, défilement, gestes, récompenses et conversations avec une IA.
 
 Les captures au ralenti nécessitent Node.js 20 et [Playwright](https://playwright.dev). Pour une vidéo qui suit le défilement, utilisez [Detach-motion](../detach-motion/README.md#français).
@@ -77,6 +79,8 @@ Your agent:
 3. records the animation in slow motion and fixes the problems;
 4. tests menus, windows and tabs with fast clicks, the keyboard and closing;
 5. adds a calmer version for users who have reduced motion on their device.
+
+Your agent can also animate an icon so it shows what it does, like a bookmark that swings or an arrow that lands. For longer waits, it can add a loading animation, such as a row of dominoes or a rolling block.
 
 The skill also includes examples to adapt: buttons, lists, pages, scrolling, gestures, rewards and AI chats.
 

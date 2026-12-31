@@ -50,6 +50,9 @@
       return end
     }
 
+    // A value with several stops: keys(t, [[0, 10], [1.5, 80, 'out'], [3, 40]]). Third: how it gets there. Lists of numbers work too.
+    const keys = (t, list) => list.slice(1).reduce((v, [at, to, ease], i) => { const p = part(t, list[i][0], at, ease), go = (a, b) => a + (b - a) * p; return Array.isArray(to) ? to.map((n, k) => go(v[k], n)) : go(v, to) }, list[0][1])
+
     // Splits a text into words or letters without losing the tags inside it.
     const split = (el, by) => {
       const parts = [], walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = []
@@ -220,7 +223,7 @@
     }
 
     return {
-      move, text, count, captions, look, cursor, start, camera, place, part,
+      move, text, count, captions, look, cursor, start, camera, place, part, keys,
       each: (fn) => every.push(fn),
       // look: the moment that sums up the scene in the storyboard. say: what is heard. note: what moves.
       scene: (title, from, to, { show, look: best = (from + to) / 2, say = '', note = '' } = {}) => { scenes.push({ title, from, to, look: best, say, note, els: show && find(show) }) },

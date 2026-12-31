@@ -6,9 +6,14 @@
   {"query": "block PRs that add raw hex values instead of our variables", "should_trigger": true},
   {"query": "j'ai qu'un seul fichier css, fais-moi un petit design system avec ce qui existe", "should_trigger": true},
   {"query": "is our component library ready for coding agents to use?", "should_trigger": true},
+  {"query": "écris la doc de nos composants, quand utiliser lequel et tout", "should_trigger": true},
+  {"query": "claude keeps inventing button variants that dont exist in our kit, can something catch it when it edits", "should_trigger": true},
+  {"query": "notre kit de composants doit respecter le RGAA, tu peux vérifier ?", "should_trigger": true},
+  {"query": "do the variables in our Figma library still match the SwiftUI code?", "should_trigger": true},
   {"query": "Le bouton du menu ne s'ouvre pas sur iPhone", "should_trigger": false},
   {"query": "Redesign our landing page, it looks dull", "should_trigger": false},
   {"query": "Choose a nice colour palette for my new app", "should_trigger": false},
   {"query": "Dessine-moi une série d'icônes pour le menu", "should_trigger": false},
-  {"query": "design the system architecture for our payment service", "should_trigger": false}
+  {"query": "design the system architecture for our payment service", "should_trigger": false},
+  {"query": "Write the API reference of our REST service", "should_trigger": false}
 ]

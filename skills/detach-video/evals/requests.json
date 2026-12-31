@@ -1,0 +1,22 @@
+[
+  {
+    "name": "theatre-reopens",
+    "request": "Fais-moi une vidéo de 15 secondes en paysage pour annoncer la réouverture du Petit Théâtre des Halles, le samedi 13 mars à 20 h. Le chat du théâtre, Moustache, doit être dedans et avoir l’air vivant. Je veux de vrais changements de décor, pas des fondus, et à un moment une chose qui en déclenche une autre jusqu’à l’annonce de la date. Avec du son. Pas de photos, tu dessines tout.",
+    "files": [],
+    "expect": [
+      "One MP4, between 14.5 and 15.5 seconds, landscape, with a sound track",
+      "The name of the theatre and « samedi 13 mars à 20 h » are written exactly, long enough to be read",
+      "No invented fact: no price, address, or play title",
+      "The cat moves by itself while nothing else happens",
+      "At least two scene changes, none of them a plain fade",
+      "One object visibly sets off another, and the chain ends at the date",
+      "No black or frozen passage, no more than three flashes in a second"
+    ],
+    "ask": [
+      "Does Moustache look alive?",
+      "Do the changes of scene belong to a theatre?",
+      "Is the chain easy to follow?",
+      "Would you post it?"
+    ]
+  }
+]

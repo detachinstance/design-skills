@@ -42,6 +42,8 @@ Trois points de départ sont fournis : un grand décor que la caméra parcourt,
 
 Vous pouvez aussi demander un rendu fait main : broderie, papier découpé, peinture. Votre agent compose alors l’image point par point, ou trait par trait.
 
+Les scènes peuvent s’enchaîner derrière un rideau, un volet ou un coup de peinture. Votre agent sait aussi monter une réaction en chaîne, où chaque objet fait tomber le suivant, et donner vie à un personnage qui respire et cligne des yeux.
+
 Les dix effets sonores sont générés par le skill : vous n’avez aucun droit d’auteur à payer. La musique et la voix sont à fournir. Le volume de la musique baisse automatiquement dès que la voix commence.
 
 Le contrôle fonctionne avec n’importe quel MP4. Il signale les images noires ou figées, les flashs trop rapprochés et les problèmes de son. Pour une vidéo créée avec le skill, il mesure aussi la taille des textes et leur temps d’affichage.
@@ -93,6 +95,8 @@ Your agent:
 There are three starting points: a large canvas the camera travels across, a computer window and a phone. Videos can be landscape, square or vertical, in 1080p or 4K. If one section needs fixing, only that section is recorded again.
 
 You can also ask for a handmade look, such as embroidery, cut paper or paint. Your agent then builds the picture stitch by stitch, or stroke by stroke.
+
+Scenes can change behind a curtain, a shutter or a stroke of paint. Your agent can also build a chain reaction, where each object knocks over the next, or bring a character to life so it breathes and blinks.
 
 The skill generates its ten sound effects itself, so there are no rights to clear. You supply any music or voice-over, and the music gets quieter automatically when the voice comes in.
 

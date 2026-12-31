@@ -8,5 +8,11 @@
   {"query": "Animate the menu opening", "should_trigger": false},
   {"query": "Ajoute des sous-titres à mon interview", "should_trigger": false},
   {"query": "Coupe les silences de cette vidéo", "should_trigger": false},
-  {"query": "Make a looping GIF of the title for my README", "should_trigger": true}
+  {"query": "Make a looping GIF of the title for my README", "should_trigger": true},
+  {"query": "a curtain between the two scenes of my announcement video please", "should_trigger": true},
+  {"query": "Un petit film où un objet en fait tomber un autre jusqu’à notre logo", "should_trigger": true},
+  {"query": "my mascot looks dead in the clip, can it breathe and blink", "should_trigger": true},
+  {"query": "Un rideau qui s’ouvre quand on arrive sur la page d’accueil", "should_trigger": false},
+  {"query": "dominoes loader while the page is loading", "should_trigger": false},
+  {"query": "Draw our mascot in three poses", "should_trigger": false}
 ]

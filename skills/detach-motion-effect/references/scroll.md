@@ -76,6 +76,29 @@ Arrows, Page Down, dots and swipes call the same `show()`. **Interrupted:** a ge
 
 `overflow-x: auto; scroll-snap-type: x mandatory` first: on touch, the system does it better than any script. Arrows move by one card with `scrollBy({ left, behavior: 'smooth' })`, and are visible without hover; the next card shows its edge, so that people know there is more. At the end, a pull of 10 to 12 px or a disabled arrow. For a mouse that throws the row, see [By hand](hand.md). **Calm:** `behavior: 'auto'`. **Avoid** a row that advances every two seconds.
 
+**An edge that fades** says that there is more, on the side where there is more. At the start, only the right one; in the middle, both; at the end, the left one. A row that does not overflow keeps clean edges, and so does a browser that does not know these timelines.
+
+```css
+@property --l { syntax: '<length>'; inherits: false; initial-value: 0px; } @property --r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.chips { overflow-x: auto; mask-image: linear-gradient(to right, transparent, #000 var(--l) calc(100% - var(--r)), transparent); }
+@supports (animation-timeline: scroll()) { .chips { animation: fade-l linear both, fade-r linear both; animation-timeline: scroll(self inline); animation-range: 0 40px, calc(100% - 40px) 100%; } }
+@keyframes fade-l { from { --l: 0px } to { --l: 28px } } @keyframes fade-r { from { --r: 28px } to { --r: 0px } }
+```
+
+It stays in calm mode, since it is information. The mask also cuts the focus outline of a chip: leave 4 px of `padding-block`, and let the row scroll the focused chip into view.
+
+**The middle one is larger.** The card at the centre is at its size, its neighbours at about .93. The scroll does it, both ways. Keep the text of the neighbours at full contrast: size is enough.
+
+```css
+.stage-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: calc(50% - 110px); } .stage-row > * { flex: none; inline-size: 220px; scroll-snap-align: center; }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .stage-row > * { animation: middle linear both; animation-timeline: view(inline); }
+} }
+@keyframes middle { 0%, 100% { scale: .82 } 50% { scale: 1 } }
+```
+
+**Calm:** all the same size.
+
 ## The position sets the pace
 
 ### In plain CSS

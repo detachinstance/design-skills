@@ -32,6 +32,17 @@ new ResizeObserver(([e]) => { e.target.classList.remove('ready'); mark(e.target)
 
 Cutting a full-width layer keeps the corners round while the width changes. Use `isolation: isolate` if the marker passes behind the background. On a phone's tab bar with equal columns, `translate: calc(var(--i) * 100%)` is enough, and only the chosen icon rises: .92, 1.06, 1.
 
+Where the browser knows anchors, CSS finds the place by itself, and the script is no longer needed. Keep the script for the others:
+
+```css
+@supports (anchor-scope: --chosen) {
+  .tabs { anchor-scope: --chosen; } .tabs [aria-selected=true] { anchor-name: --chosen; }
+  .tabs::before, .tabs.ready::before { position-anchor: --chosen; inset: anchor(top) anchor(right) anchor(bottom) anchor(left); clip-path: none; border-radius: 8px; transition: inset .23s var(--tick); }
+}
+```
+
+`anchor-scope` keeps two groups on one page from sharing a marker. In the script, begin with `if (!CSS.supports('anchor-scope: --chosen'))`.
+
 **Interrupted:** ten taps give one path. The content below is replaced at once, with a fade of 120 ms at most. **Calm:** the marker is there. **Avoid** two backgrounds that fade with no path between them, a marker that grows from nothing on loading, and all icons jumping together.
 
 ### Progress along steps

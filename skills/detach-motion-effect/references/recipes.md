@@ -6,13 +6,14 @@
 
 | The person… | Page | Contains |
 | --- | --- | --- |
-| touches a control | [A control](touch.md) | press, switch, tick, like, icon with two states, theme, copy, send, receipt, refused field, hold, permission |
+| touches a control | [A control](touch.md) | press, switch, tick, like, icon with two states, theme, copy, send, receipt, refused field, hold, slider, buttons that share a line, permission |
 | wants to see more, then less | [Open and close](open.md) | menu, select, hint, command palette, capsule, short message, dialog, drawer, fold, sidebar, search field, row of panels |
 | follows something that changes place | [The same thing, elsewhere](same-thing.md) | tabs, tab bar, steps, numbered pages, form in steps, introduction, sorted or filtered list, fan, two faces, ring of cards, card to detail, video cover, page changes, return |
+| waits without knowing how long, or sees an icon act | [Weight](weight.md) | bookmark or save, landing arrow, growing bars; rolling block, dominoes, pile, a loader from the subject of the page, the whole wait |
 | waits for content | [Arrival](arrive.md) | first screen, title, picture, placeholder, empty state |
-| reads a value or a word that changes | [Values and words](values.md) | number, chart, ring, live row, word that alternates, decoding letters, light along a word, endless strip |
-| scrolls | [With the page](scroll.md) | reading line, sections that arrive or hold, tighter bar, one scene per gesture, row of cards, depth, piled pages, held stage, sideways gallery, image sequence, lit sentence, giant name |
-| drags, throws, pinches | [By hand](hand.md) | picked item, bottom panel, swiped row, strip, back from the edge, pile of cards, photo pulled away, pull to refresh, hold for a menu, zoom, board |
+| reads a value or a word that changes | [Values and words](values.md) | number, chart, ring, animated gradient, live row, word that alternates, decoding letters, light along a word, endless strip |
+| scrolls | [With the page](scroll.md) | reading line, sections that arrive or hold, tighter bar, one scene per gesture, row of cards, fading edge, larger middle card, depth, piled pages, held stage, sideways gallery, image sequence, lit sentence, giant name |
+| drags, throws, pinches | [By hand](hand.md) | picked item, bottom panel, swiped row, strip, back from the edge, pile of cards, photo pulled away, before and after, pull to refresh, hold for a menu, zoom, board |
 | moves the pointer, or does nothing | [Around the content](around.md) | leaning button, tilt, light, dock, picture beside a link, leaning phone, slow colours, grain, band of light |
 | has succeeded | [Rewards](reward.md) | basket, sent message, soft landing, liquid, heart in two halves, rings on water, sun and moon, pen marks, pass of light, streak, stage, badge, paper, draw |
 | talks to a model | [Conversation](conversation.md) | thinking, writing, tools, code, stopping, sources, asking again |

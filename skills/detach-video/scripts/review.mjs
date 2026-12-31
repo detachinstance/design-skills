@@ -47,7 +47,7 @@ function readTexts() {
     const last = [...el.querySelectorAll('.film-part')].at(-1), l = last?.getBoundingClientRect(), w = last?.parentElement.getBoundingClientRect(), s = last && getComputedStyle(last)
     const whole = !last || (s.visibility !== 'hidden' && +s.opacity > 0.8 && l.top < w.bottom - w.height * 0.3)
     const inside = b.left >= -1 && b.top >= -1 && b.right <= width + 1 && b.bottom <= height + 1
-    seen.push(o > 0.8 && whole && inside ? parseFloat(getComputedStyle(el).fontSize) * (e0.width / (el.offsetWidth || e0.width)) : null)
+    seen.push(o > 0.8 && whole && inside ? parseFloat(getComputedStyle(el).fontSize) * (e0.width / ((el.getBBox ? el.getBBox().width : el.offsetWidth) || e0.width)) : null)
   }
   return seen
 }
@@ -56,7 +56,7 @@ async function texts(file, playwright) {
   const browser = await openBrowser(playwright)
   try {
     const film = await openFilm(browser, file), { info, page } = film, step = 0.1
-    const list = await page.evaluate(() => [...document.querySelectorAll('[data-read]')].map((e) => e.innerText.trim().replace(/\s+/g, ' ')))
+    const list = await page.evaluate(() => [...document.querySelectorAll('[data-read]')].map((e) => (e.innerText ?? e.textContent).trim().replace(/\s+/g, ' ')))
     const best = list.map((text) => ({ text, words: text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length, size: 0, run: 0, longest: 0, at: 0 }))
     for (let t = 0; t <= info.seconds; t += step) {
       await film.draw(page, t)

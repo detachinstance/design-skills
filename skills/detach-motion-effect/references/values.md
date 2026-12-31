@@ -64,6 +64,16 @@ From the old value to the new in 450 ms, starting at noon. At 100 %, the colour 
 
 `role="progressbar"` with `aria-valuenow`. If the share is unknown, use a sign of waiting. True progress never goes back and never says 100 % early. **Calm:** the arc is in place. **Avoid** starting from zero at each render.
 
+**What CSS cannot animate by itself.** A gradient jumps from one state to the next, because the browser does not know that the variable inside it is a length, an angle or a number. Declare it, and it becomes a value like the others:
+
+```css
+@property --share { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.pie { inline-size: 64px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(currentColor var(--share), rgb(0 0 0 / .12) 0); transition: --share .45s var(--arrive); }
+@media (prefers-reduced-motion: reduce) { .pie { transition: none; } }
+```
+
+Set `--share` in `style`. Each image is painted again, so keep it small, and prefer `transform` when both can do it. A figure counted this way lives in `content`, where it cannot be copied and may be read halfway: write real figures in the page.
+
 ## A row that joins a live list
 
 It depends on what the reader is doing. At the top: rows slide down by one place in 300 ms, the new one fades in with a tint that goes in 500. Further down, or with text selected: nothing moves, and a small button says "3 new rows".

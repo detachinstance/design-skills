@@ -1,0 +1,60 @@
+{
+  "variables": [
+    {
+      "name": "color/text",
+      "collection": "Harbour",
+      "values": {
+        "Light": "#1a2233",
+        "Dark": "#e8ecf5"
+      }
+    },
+    {
+      "name": "color/text-soft",
+      "collection": "Harbour",
+      "values": {
+        "Light": "#69707e",
+        "Dark": "#a5afc2"
+      }
+    },
+    {
+      "name": "color/action",
+      "collection": "Harbour",
+      "values": {
+        "Light": "#1d4ed8",
+        "Dark": "#8fb0ff"
+      }
+    },
+    {
+      "name": "color/warning-surface",
+      "collection": "Harbour",
+      "values": {
+        "Light": "#fff3d6",
+        "Dark": "#3a2a05"
+      }
+    },
+    {
+      "name": "color/success-text",
+      "collection": "Harbour",
+      "values": {
+        "Light": "#11643a",
+        "Dark": "#8fe0b2"
+      }
+    },
+    {
+      "name": "space/m",
+      "collection": "Harbour",
+      "values": {
+        "Light": 16,
+        "Dark": 16
+      }
+    },
+    {
+      "name": "radius/m",
+      "collection": "Harbour",
+      "values": {
+        "Light": 12,
+        "Dark": 12
+      }
+    }
+  ]
+}

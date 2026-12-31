@@ -151,6 +151,43 @@ focusB.onclick = () => board.to(1.14, { centre: { x: 620, y: 240 } }); home.oncl
 - **Calm:** the fingers still move it, arrivals are immediate.
 - **Avoid** a zoom that always aims at the centre: what one wanted to see leaves the screen.
 
+## Compare two pictures
+
+Before and after, two versions, day and night. The two have the same size and the same framing. Nothing slides: only the cut moves, and it is a real `<input type="range">` that moves it, so the keyboard and screen readers come free. The earlier picture is on the left, as one reads.
+
+```html
+<div class="compare" style="--at: 50%">
+  <div><img src="after.jpg" alt="The same kitchen, with the wall taken down" width="800" height="500"><b aria-hidden="true">After</b></div>
+  <div class="over"><img src="before.jpg" alt="The kitchen before the work" width="800" height="500"><b aria-hidden="true">Before</b></div>
+  <input type="range" min="0" max="100" step="any" value="50" aria-label="Share of the picture before the work">
+</div>
+```
+```css
+.compare { position: relative; display: grid; overflow: clip; direction: ltr; }
+.compare > * { grid-area: 1/1; min-inline-size: 0; }
+.compare :is(img, svg) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.compare .over { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+.compare b { position: absolute; inset: 12px 12px auto auto; padding: 4px 10px; background: rgb(0 0 0 / .7); color: #fff; } .compare .over b { inset: 12px auto auto 12px; }
+.compare::after { content: ''; position: absolute; inset: 0 auto 0 var(--at); inline-size: 3px; translate: -50%; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .35); pointer-events: none; }
+.compare input { position: relative; z-index: 1; margin: 0 -22px; appearance: none; background: none; cursor: ew-resize; touch-action: pan-y; outline: none; }
+.compare input::-webkit-slider-thumb { appearance: none; inline-size: 44px; block-size: 44px; border: 3px solid #fff; border-radius: 50%; background: rgb(0 0 0 / .45); }
+.compare input::-moz-range-thumb { box-sizing: border-box; inline-size: 44px; block-size: 44px; border: 3px solid #fff; border-radius: 50%; background: rgb(0 0 0 / .45); }
+.compare:has(input:focus-visible) { outline: 3px solid; outline-offset: 3px; }
+```
+```js
+const cut = () => { range.parentNode.style.setProperty('--at', `${range.value}%`); range.setAttribute('aria-valuetext', `${Math.round(range.value)} % before`) }
+range.oninput = cut; cut()
+```
+
+- The range is 22 px wider than the picture on each side, half its handle. So the line follows the centre of the handle, and at both ends one picture is seen whole.
+- `step="any"`: with whole numbers, the cut jumps by 8 px on a picture of 800.
+- Each label is inside its own picture and is cut with it: it can never sit on the other one.
+- Start where the difference shows, not always in the middle. If the handle covers it, lower the handle in proportion to the picture: `translate: 0 20cqi` on the thumb, `container-type: inline-size` on `.compare`.
+- On a phone, look at what the labels hide. If it is the subject, put them at the bottom.
+- Drawings work as well as photos: an inline `<svg>` can take the place of the `<img>`. The headings that named the two pictures become one, and the labels.
+
+**Calm:** nothing changes, the hand is moving it. **Avoid** a cut that comes and goes by itself to show that it can be moved: the handle says enough. Avoid also a transition on `--at`: the line would lag behind the finger.
+
 ## Check
 
 A recorded click proves nothing here. With `page.mouse`, or a real phone: a slow pull below the threshold returns; a short flick passes; the object can be caught in mid-flight; beyond the limit it gets heavier. Then do everything with the keyboard.

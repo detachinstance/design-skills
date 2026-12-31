@@ -16,6 +16,8 @@
 | `quiet`, `loud`, `clipped sound` | See the levels in [Sound](sound.md). For a film made elsewhere, the remedy is in its own project |
 | `size` | Expected for a rough version |
 
+`data-read` goes on an HTML element or an SVG `<text>`. Words painted on a canvas aren't measured, and the script doesn't see that an object passes in front of a text, or that a `clip-path` or a mask still hides part of it: look at those moments yourself.
+
 Without `--page`, the text isn't measured: read it on `phone.jpg`, at 100% on your screen.
 
 ## What to look at yourself
@@ -31,7 +33,7 @@ Open `sheet.jpg`, then take stills at the moments that matter: the first second,
 7. **Clips made by AI.** See [Pictures and facts](pictures.md#clips-made-by-ai).
 8. **Resemblance.** Does it look like the starter? Like slides? Does a shape recall a known logo?
 
-For a suspicious movement, a row of close moments says more than one picture:
+For a suspicious movement, a row of close moments says more than one picture. `sheet.jpg` puts them side by side:
 
 ```sh
 node <skill folder>/scripts/record.mjs my-film --still 4.0,4.1,4.2,4.3,4.4 --out my-film/closer

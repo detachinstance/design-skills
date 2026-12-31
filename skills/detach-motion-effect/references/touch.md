@@ -22,7 +22,7 @@ The state changes on the click and the picture follows. Everything here is a CSS
 @media (prefers-reduced-motion: reduce) { .press:active { scale: none !important; filter: brightness(.92); } }
 ```
 
-**Interrupted:** a light tap ends before .97 is reached, which is why the two directions need two times. With one 300 ms transition, a tap shows nothing. For Enter, use `pressable()` from the [kit](kit.md): browsers do not apply `:active` to it. **Calm:** a darker tone. Write `scale: none`: going from `none` to `1` is still counted as a movement by Chrome. **Avoid** anything under .9: the button seems to cave in.
+**Interrupted:** a light tap ends before .97 is reached, which is why the two directions need two times. With one 300 ms transition, a tap shows nothing. For Enter on a focused button, use `pressable()` from the [kit](kit.md): browsers do not apply `:active` to it. A shortcut typed all day stays without movement. **Calm:** a darker tone. Write `scale: none`: going from `none` to `1` is still counted as a movement by Chrome. **Avoid** anything under .9: the button seems to cave in.
 
 ### A switch
 
@@ -113,6 +113,40 @@ The one small thing that is allowed to bounce, because it is affection. It is he
 
 **Interrupted:** state and count belong to the click, the shape catches up. **Calm:** it is full, the number is new. **Avoid** 1.5 times the size: the text beside it is pushed. When this is the emotional centre of the page, see [Rewards](reward.md).
 
+### A slider
+
+It thins out under the finger, so that the value beneath can be seen: the bar of 6 px becomes 3, in 120 ms. The filled part follows with no transition.
+
+```html
+<label>Volume <input class="level" type="range" min="0" max="100" value="40" style="--part: 40%"></label>
+```
+```css
+.level { appearance: none; vertical-align: middle; inline-size: 240px; block-size: 44px; margin: 0; background: linear-gradient(to right, #2c6e49 var(--part), #d3cdc3 0) center / 100% 10px no-repeat; }
+.level::-webkit-slider-thumb { appearance: none; inline-size: 14px; block-size: 34px; border: solid #fff; border-width: 0 4px; border-radius: 4px; background: #2c6e49; transition: border-width .12s var(--arrive); }
+.level::-moz-range-thumb { box-sizing: border-box; inline-size: 14px; block-size: 34px; border: solid #fff; border-width: 0 4px; border-radius: 4px; background: #2c6e49; transition: border-width .12s var(--arrive); }
+.level:active::-webkit-slider-thumb { border-width: 0 5.5px; } .level:active::-moz-range-thumb { border-width: 0 5.5px; }
+.level:focus-visible { outline: 2px solid; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .level::-webkit-slider-thumb { transition: none; } .level::-moz-range-thumb { transition: none; } }
+```
+```js
+level.oninput = () => level.style.setProperty('--part', `${7 + level.value / 100 * (level.clientWidth - 14)}px`)
+level.oninput()
+```
+
+The white edges of the thumb take the colour of the page. Write the two thumbs as two rules: a browser throws away the whole rule when it does not know one of the names. **Calm:** the bar keeps its size. **Avoid** a bubble under the finger, which hides it.
+
+### Buttons that share a line
+
+Two to four buttons in one group. The one that is pressed takes a little room from its neighbours, which give it back on release. The line keeps its width.
+
+```css
+.share { display: flex; gap: 4px; inline-size: 320px; } .share button { flex: 1 1 0; min-inline-size: 0; white-space: nowrap; transition: flex-grow .23s var(--tick); }
+.share button:active { flex-grow: 1.18; transition: flex-grow .09s var(--arrive); }
+@media (prefers-reduced-motion: reduce) { .share button { transition: none; } .share button:active { flex-grow: 1; filter: brightness(.92); } }
+```
+
+This recalculates the layout of the line, which is harmless for four short labels in a line of fixed width, and nowhere else. **Avoid** it on tabs: what moves there is the marker.
+
 ## The answer comes later
 
 The control keeps its size through all its states: the labels share one grid cell. It says nothing that it does not know yet.
@@ -157,7 +191,7 @@ form.onsubmit = async (e) => {
 }
 ```
 
-Two limits keep it from flashing: nothing before 150 ms, and at least 400 ms once shown. The promise decides, never a timer or `transitionend`. **Interrupted:** a second click does nothing, a failure gives the button back at once with the text intact. **Calm:** labels fade; three still dots replace the ring. **Avoid** a ring that has been turning in the dark since the page opened.
+Two limits keep it from flashing: nothing before 150 ms, and at least 400 ms once shown. For a drawing beside the button, 400 before it too: [The whole wait](weight.md#the-whole-wait). The promise decides, never a timer or `transitionend`. **Interrupted:** a second click does nothing, a failure gives the button back at once with the text intact. **Calm:** labels fade; three still dots replace the ring. **Avoid** a ring that has been turning in the dark since the page opened.
 
 ### The answer is yes: the button becomes the receipt
 

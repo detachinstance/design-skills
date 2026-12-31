@@ -119,6 +119,7 @@ export async function audit(t, { limit = 14, out } = {}) {
   let { ctx, page } = await ready(false)
   const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
   const list = await page.evaluate(controls)
+  const untried = [...list.filter((c) => c.kind === 'button').map((c) => `button "${c.name}"`), ...await page.evaluate(() => [...document.querySelectorAll('input[type=range], [role=slider]')].filter((e) => e.checkVisibility()).map((e) => `slider "${e.ariaLabel || e.labels?.[0]?.innerText || e.id || 'no name'}"`))]
   for (const s of await page.evaluate(sheets)) say('note', s, 'style sheet')
   for (const e of await page.evaluate(flashes)) say('problem', 'was visible, disappears and returns when scrolling reaches it', e)
   if (errors.length) say('note', `reports an error: ${errors[0].slice(0, 100)}`, 'console')
@@ -135,6 +136,7 @@ export async function audit(t, { limit = 14, out } = {}) {
   }
   await ctx.close()
 
+  untried.push(...list.filter((c) => c.kind !== 'button').slice(limit).map((c) => `"${c.name}"`))
   for (const c of list.filter((c) => c.kind !== 'button').slice(0, limit)) {
     try {
       // At normal speed: open, look, close, look.
@@ -151,9 +153,9 @@ export async function audit(t, { limit = 14, out } = {}) {
         if (!opening.seen.length) say('note', 'changes with no transition', `tab "${c.name}"`)
         await ctx.close(); continue
       }
-      if (!quick && !await page.evaluate((i) => !!window.__eye.find(document.querySelector(`[data-film-try="${i}"]`)), c.i)) { await ctx.close(); continue }
+      if (!quick && !await page.evaluate((i) => !!window.__eye.find(document.querySelector(`[data-film-try="${i}"]`)), c.i)) { untried.push(`"${c.name}" (nothing opened)`); await ctx.close(); continue }
       const open = await at(page, c.i), who = `${open.name} (${c.name})`
-      if (!open.visible) { await ctx.close(); continue }
+      if (!open.visible) { untried.push(`"${c.name}" (nothing opened)`); await ctx.close(); continue }
       tried.push(who)
       if (!opening.seen.length && open.faces < 3) say('note', 'opens with no transition', who)
       if (open.modal && open.focus !== 'inside') say('problem', 'the focus stays outside when it opens', who)
@@ -213,5 +215,5 @@ export async function audit(t, { limit = 14, out } = {}) {
       await ctx.close()
     } catch (e) { say('note', `could not be tried: ${e.message.split('\n')[0].slice(0, 80)}`, c.name); await ctx.close().catch(() => {}) }
   }
-  return { remarks, tried, films }
+  return { remarks, tried, untried, films }
 }

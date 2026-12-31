@@ -41,4 +41,4 @@ Find its users first, in this project and, if the user says there are any, in ot
 
 ## Instructions for agents
 
-A short `AGENTS.md`, or the file the project already has. Four things: the file of the values, the folder of the components, the rule ("take a name from there, never write a value by hand; look for a component before creating one"), and the command that checks. Do not copy the list of values into it: it would soon be wrong.
+A short `AGENTS.md`, or the file the project already has. Five things: the file of the values, the folder of the components, the place of their documentation, the rule ("take a name from there, never write a value by hand; look for a component before creating one"), and the command that checks. Do not copy the list of values into it: it would soon be wrong.

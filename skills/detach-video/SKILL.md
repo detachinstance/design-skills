@@ -3,7 +3,7 @@ name: detach-video
 description: "Make a short animated video file, 10 to 60 seconds, with sound: announcement, product demo, explainer; landscape, square or upright. The picture is an HTML page animated in code, recorded frame by frame as an MP4, or as a light silent loop for a web page or README, then checked. Also use to review an existing MP4: text too small or too brief, black or frozen passages, flashes, sound. The result is a film to post or send. For filmed footage that follows scrolling on a web page, use Detach-motion; for buttons, menus and page transitions, Detach-motion-effect. Not for cutting or subtitling filmed footage. — FR : Créer une courte vidéo animée avec du son (annonce, démo de produit, explication ; paysage, carré ou vertical) une boucle légère pour une page ou un README, ou contrôler un MP4 existant. Le résultat est un fichier vidéo, pas une animation de site."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.4.0"
+  version: "0.5.1"
 ---
 
 # Detach-video
@@ -48,9 +48,9 @@ cp <skill folder>/assets/canvas.html my-film/index.html
 
 For a film that should look embroidered, painted or cut out of paper, read [A handmade look](references/materials.md). `stitches.html` is a finished example.
 
-A look is only a start. Replace its shapes, colours and words: a film that still looks like the starter isn't finished. For a square film, give `Film` a width and height of 1080.
+A look is only a start. Replace its shapes, colours and words: a film that still looks like the starter isn't finished. For a story with a character, take only `film.js` and an empty page. For a square film, give `Film` a width and height of 1080.
 
-Lay out each scene at its key moment, with the real words and pictures, and no movement yet. Declare the scenes, then make the page that shows them:
+Lay out each scene at its key moment, with the real words and pictures, and no movement yet. If the drawing is already a function of time, such as a character made of poses, build that directly: `--board` photographs it. Declare the scenes, then make the page that shows them:
 
 ```js
 film.scene('The last table', 9.4, 12.2, { look: 11.7, note: 'One table left in the sun. A click keeps it.' })
@@ -82,7 +82,7 @@ Open `index.html` in a browser to watch it, without sound. Space pauses it, and 
 - The camera moves for a reason: to come closer, to show everything, to follow, to go somewhere else. Otherwise it stays.
 - One thing moves at a time, or several as one group. The eye can't follow two stories.
 - Something is always happening, then something stops. Keep one short rest before the strongest moment, and a second event for the last third.
-- An object that goes from one scene to the next is worth more than any transition.
+- Each thing happens because of the one before. An object that goes from one scene to the next, or a set that something pushes away, is worth more than any transition. For a set that moves, a curtain, a chain reaction or a living character, read [Scenes](references/scenes.md).
 - No more than three flashes in a second, anywhere in the picture. They can cause seizures.
 
 Use the user's real screens, pictures and logo before drawing anything: [Pictures and facts](references/pictures.md). Keep credits. Label invented figures and screens "Example data" in the picture.
@@ -126,9 +126,9 @@ node <skill folder>/scripts/record.mjs my-loop --out my-loop/loop.webp --size 54
 
 It says so if the end does not meet the start, or if the file is heavy. Put a sentence in `alt` that tells what happens. On a web page, offer a still to people who ask for less motion: `<picture><source media="(prefers-reduced-motion: reduce)" srcset="still.png"><img src="loop.webp" alt="…"></picture>`.
 
-`--size` is the short side. Add `--playwright <folder>` if the project doesn't have Playwright.
+`--size` is the short side. Temporary files go to the system's folder; if it can't be written to, set `TMPDIR`. Add `--playwright <folder>` if the project doesn't have Playwright.
 
-Beside the film, `film.parts` keeps one piece per second, which is what makes a small correction quick. If a change touches the whole film, such as a colour or a font, record it all again with `--force`: the other pieces would keep the old one. Delete the folder when the film is accepted.
+Beside the film, `film.parts` keeps one piece per second, which is what makes a small correction quick. If a change touches the whole film, such as a colour or a font, record it all again with `--force`: the other pieces would keep the old one. Record outside the folder you will hand over, or delete this one when the film is accepted.
 
 ## 7. Review it
 

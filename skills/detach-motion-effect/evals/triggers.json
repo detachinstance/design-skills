@@ -5,5 +5,14 @@
   {"query": "The accordion gets stuck if I click fast", "should_trigger": true},
   {"query": "Génère une vidéo de notre produit", "should_trigger": false},
   {"query": "Aligne ces deux cartes", "should_trigger": false},
-  {"query": "Edit my holiday film", "should_trigger": false}
+  {"query": "Edit my holiday film", "should_trigger": false},
+  {"query": "the spinner is boring, make me a loader with dominoes or something", "should_trigger": true},
+  {"query": "Je voudrais que l’icône enregistrer bouge un peu quand on clique", "should_trigger": true},
+  {"query": "before / after photos with a handle to drag, for our renovation page", "should_trigger": true},
+  {"query": "Le curseur du volume ne donne pas envie, tu peux l’améliorer ?", "should_trigger": true},
+  {"query": "the cards at the edge of the row should fade out when you scroll sideways", "should_trigger": true},
+  {"query": "Dessine-moi une icône de marque-page", "should_trigger": false},
+  {"query": "a curtain that opens between two scenes of my promo mp4", "should_trigger": false},
+  {"query": "Quelle largeur pour cette rangée de cartes ?", "should_trigger": false},
+  {"query": "retouch the before photo, it is too dark", "should_trigger": false}
 ]
