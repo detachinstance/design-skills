@@ -24,7 +24,7 @@ Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au sk
 
 #### Créer un skill
 
-<img src="../../assets/exemples/detach-skill-creator-1.webp" alt="La même demande, répétée trois fois, devient un skill." width="480">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-skill-creator-1.jpg"><img src="../../assets/exemples/detach-skill-creator-1.webp" alt="Trois demandes presque identiques, envoyées trois mois de suite, deviennent une seule commande. Elle range les factures par mois et fait les totaux." width="480"></picture>
 
 - Déterminer si un skill est utile, ou si une consigne suffit<br><em>« Est-ce que cette tâche mérite un skill ? »</em>
 - Transformer une tâche répétée ou la conversation en cours en skill<br><em>« Fais un skill de ce qu’on vient de faire. »</em>
@@ -127,7 +127,7 @@ Then talk to your agent as usual. It picks up the skill when your request calls 
 
 #### Create a skill
 
-<img src="../../assets/exemples/detach-skill-creator-1-en.webp" alt="The same request, repeated three times, becomes a skill." width="480">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-skill-creator-1-en.jpg"><img src="../../assets/exemples/detach-skill-creator-1-en.webp" alt="Three almost identical requests, sent three months in a row, become a single command. It sorts the invoices by month and works out the totals." width="480"></picture>
 
 - Work out whether you need a skill or just a short instruction<br><em>“Is this task worth a skill?”</em>
 - Turn a repeated task or the current conversation into a skill<br><em>“Turn what we just did into a skill.”</em>
