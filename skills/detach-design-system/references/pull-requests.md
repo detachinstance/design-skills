@@ -57,4 +57,4 @@ Without a reason, it is not accepted. The complete report lists them all, so tha
 
 ## Limits
 
-It reads text, not screens. It sees a new hand-written colour, an undefined name, a pale declared pair, a removed focus outline, an undescribed component, or an example with an option that does not exist. It does not see a broken layout or a keyboard trap. Keep the visual and accessibility tests the project already has.
+It reads text, not screens. It sees a new hand-written colour when that colour already has a name, comes very close to a named one, or is written at least three times without a name. It also sees an undefined name, a pale declared pair, a removed focus outline, an undescribed component, or an example with an option that does not exist. It does not see a broken layout or a keyboard trap. Keep the visual and accessibility tests the project already has.
