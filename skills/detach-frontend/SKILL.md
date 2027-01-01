@@ -3,7 +3,7 @@ name: detach-frontend
 description: "Fix or build the interface of a website or app in code, then check the result on screen. Use for: a button, form or page that misbehaves; overflow or a layout broken on phones; missing errors; data shown too early or out of date; slow pages; content that jumps while loading; trying a screen with difficult data (long names, zero, missing images) before release; components, styles, state, tests, menus, dialogs, animation; interface code review; French prices, dates, plurals and accents. Not for inventing a visual identity, or for work limited to servers, hosting or dependencies. — FR : Réparer ou construire l’interface d’un site ou d’une application, puis vérifier le résultat à l’écran : bouton, formulaire, page, menu ou animation qui marche mal, texte qui déborde, affichage cassé sur téléphone, page lente ou qui bouge toute seule, essai avec des données difficiles, relecture de code, prix, dates, pluriels et accents."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # Detach-frontend
@@ -69,12 +69,13 @@ After a visible change, if Node.js and Playwright are available, run the check f
 node <skill folder>/scripts/check.mjs http://localhost:3000/page --long-text --screenshots <temporary folder>
 ```
 
-At three sizes, from 320 px, it looks for overflow, cut or overlapping text, covered or unnamed controls and missing images. `✗` is a problem to look at; a note, such as two edges 3 px apart, is open to discussion. Open the screenshots: it does not judge looks.
+At three sizes, from 320 px, it looks for overflow, cut or overlapping text, covered or unnamed controls, missing images and neighbours that jump on hover. `✗` is a problem to look at; a note, such as two edges 3 px apart or a line of 120 characters, is open to discussion. Open the screenshots: it does not judge looks.
 
 - Before a release, or when the layout itself changed, add `--edges` (both sides of each breakpoint) and `--spacing` (wider text spacing). [Layout](references/layout.md) explains them.
 - If Playwright is outside the project, give its folder with `--playwright`. Do not install it without agreement.
 - If the data arrives late, add `--pause 2000`.
 - If it cannot run, say so and check another way.
+- To run it by itself after each change, if the user agrees: [A check after each edit](references/after-edit.md).
 
 For content that moves, `scripts/jumps.mjs` measures the page on a slow network. [A page that jumps](references/jumps.md) explains it.
 

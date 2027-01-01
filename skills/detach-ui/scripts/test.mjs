@@ -78,11 +78,24 @@ try {
   const same = shoot('site.html', '--sizes', 'desktop'), ref = join(same.folder, 'site-desktop.png')
   r = shoot('site.html', '--sizes', 'desktop', '--against', ref)
   check('same image, no difference', Object.values(r.report[0]?.against ?? {})[0]?.flat().every((n) => n === 0), r.report)
+  const three = (h) => page(`<div style="height:100px">Top</div><div style="height:${h}px;background:teal"></div><div style="height:900px">Bottom</div>`, 'body{padding:0}')
+  put('part.html', three(50)); const was = shoot('part.html', '--sizes', 'desktop:full'); put('part.html', three(80))
+  r = shoot('part.html', '--sizes', 'desktop:full', '--against', join(was.folder, was.report[0].images[0])); const ends = Object.values(r.report[0]?.against ?? {})
+  check('only one part changed, and it grew', ends[2] === 150 && ends[3] >= 900, ends)
   mkdirSync(join(dir, 'old')); put('old/keep.png', 'mine')
   r = run('shoot.mjs', 'site.html', '--sizes', 'phone', '--thumb', '--out', 'old', ...extra)
   check('never writes over earlier images', r.code === 0 && existsSync(join(dir, 'old-2', 'site-phone.png')) && readdirSync(join(dir, 'old')).length === 1, r.text)
   put('.secret', 'x'); put('peek.html', page('<script>fetch("/.secret").then(r=>{document.body.append(r.status)})</script><p>Hi</p>'))
   r = shoot('peek.html', '--sizes', 'phone'); check('hidden files are not served', /404/.test(types(r, 'faults') + JSON.stringify(r.report)), r.report)
+
+  // Hover, long lines, titles, and the check after an edit
+  put('closer.html', page(`<div class="row"><a href="#a">One</a><a href="#b">Two</a></div><p>${'The hall opens at nine and the workshop starts later. '.repeat(8)}</p><h2>Opening hours</h2><p>From nine to six, every day.</p>`, '.row{display:flex;gap:8px}.row a:hover{font-weight:800;padding:0 4px}h2{margin:10px 0 60px}'))
+  r = shoot('closer.html', '--sizes', 'desktop'); check('hover that pushes its neighbours', types(r, 'faults') === 'neighbours jump on hover', r.report)
+  check('long lines, title far from its text', /lines too long/.test(types(r, 'habits')) && /title far from its text/.test(types(r, 'habits')), r.report)
+  const hook = (event) => spawnSync(process.execPath, [join(here, 'after-edit.mjs'), 'edit.html', '--sizes', 'desktop', ...extra], { cwd: dir, encoding: 'utf8', env: { ...process.env, TMPDIR: dir, TEMP: dir, TMP: dir }, input: JSON.stringify({ hook_event_name: event, session_id: 'a', tool_input: { file_path: join(dir, 'edit.html') } }) })
+  put('edit.html', page('<p style="font-size:9px">Old fault</p>')); const calm = hook('PreToolUse')
+  put('edit.html', page('<p style="font-size:9px">Old fault</p><p style="color:#ccc">New fault</p>')); const loud = hook('PostToolUse')
+  check('after an edit: only the new fault', calm.status === 0 && !calm.stdout && loud.status === 2 && /weak contrast/.test(loud.stderr) && !/tiny/.test(loud.stderr), [calm, loud])
 
   // Comparison page
   mkdirSync(join(dir, 'd')); put('d/a.html', page('<h1>One</h1>').replace('Test', 'The drawer')); put('d/b.html', page('<h1>Two</h1>').replace('Test', '</script>'.replaceAll('<', '&lt;')))
@@ -125,6 +138,7 @@ try {
   r = run('image.mjs', 'measure', 'two.png', '--colour', 'left=10,10,50,50', '--colour', 'right=500,10,50,50', '--box', 'half=400,0,400,400', '--css-width', '1600', '--cut', 'edge=350,0,100,100', '--clear', '#ff0000', ...extra)
   made = JSON.parse(r.out || '[]')[0]; check('measure: colours, boxes, cut', made?.colours.map((c) => c.colour).join() === '#ff0000,#0000ff' && made.boxes[0]['page pixels'].join() === '800,0,800,800' && existsSync(made.cut[0].file), r.text)
   r = run('image.mjs', 'join', 'two.png', 'two.png', '--label', 'Before', '--label', 'After', '--shared', '400,200', '--zone', '0,0,300,200', ...extra)
+  mkdirSync(join(dir, 'into')); run('image.mjs', 'join', 'two.png', 'two.png', '--out', 'into', ...extra); check('join: into a folder', existsSync(join(dir, 'into', 'joined.png')))
   r = run('measure-style.mjs', '--test', ...extra); check('measure-style: its own test', r.code === 0, r.text.split('\n').filter((l) => l.startsWith('✗')))
   check('join: same scale, same zone', r.code === 0 && size(join(dir, 'joined.png')).join() === '672,304', [r.text, existsSync(join(dir, 'joined.png')) && size(join(dir, 'joined.png'))])
 } finally { rmSync(dir, { recursive: true, force: true }) }

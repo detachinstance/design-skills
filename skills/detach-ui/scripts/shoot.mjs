@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import vm from 'node:vm'
 import { dataUrl, drawSheet, freshFolder, openBrowser, serve, stop } from './browser.mjs'
+import { closer } from './closer.mjs'
 import { look } from './look.mjs'
 
 const HELP = `Usage: node shoot.mjs <page.html | folder | address> [more pages] [options]
@@ -276,6 +277,10 @@ async function main() {
         if (!o.thumb) {
           const seen = await page.evaluate(look, { ignore: o.ignore })
           entry.faults.push(...seen.faults); entry.habits.push(...seen.habits); entry.unjudged = seen.unjudged
+          for (const { level, type, ...place } of await page.evaluate(closer, { ignore: o.ignore })) {
+            const list = level === 'fault' ? entry.faults : entry.habits, f = list.find((x) => x.type === type) ?? list[list.push({ type, count: 0, places: [] }) - 1]
+            if (++f.count <= 5) f.places.push(place)
+          }
         }
         const stops = o.scroll ? o.scroll.split(',').map((s) => s.trim()) : ['']
         for (const stopAt of stops) {
@@ -330,10 +335,20 @@ async function main() {
                 heat.data.set([255, 255 - Math.min(255, d * 3), 255 - Math.min(255, d * 3), 255], i)
               }
               g.putImageData(heat, w + gap, h + gap)
-              return { png: sheet.toDataURL('image/png').split(',')[1], zones: zones.map((z) => Math.round(z / (w * h / 9) * 100)), gap: Math.round(now.height - ref.height * w / ref.width) }
+              // Rows that are the same, counted from each end: a longer section only pushes down what follows.
+              let same = null
+              if (ref.width === now.width) {
+                const rows = [ref, now].map((i) => { const k = Object.assign(document.createElement('canvas'), { width: w, height: i.height }), x = k.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0); return x.getImageData(0, 0, w, i.height).data })
+                const alike = (y, z) => { for (let x = 0; x < w * 4; x += 4) for (let c = 0; c < 3; c++) if (Math.abs(rows[0][y * w * 4 + x + c] - rows[1][z * w * 4 + x + c]) > 8) return false; return true }
+                const least = Math.min(ref.height, now.height); let top = 0, end = 0
+                while (top < least && alike(top, top)) top++
+                while (end < least - top && alike(ref.height - 1 - end, now.height - 1 - end)) end++
+                same = { top, end }
+              }
+              return { same, png: sheet.toDataURL('image/png').split(',')[1], zones: zones.map((z) => Math.round(z / (w * h / 9) * 100)), gap: Math.round(now.height - ref.height * w / ref.width) }
             }, [dataUrl(o.against), dataUrl(join(out, plain))])
             entry.images.push(save(`${base}-against.png`, Buffer.from(r.png, 'base64')))
-            entry.against = { 'different pixels, %, by ninth of the image': [r.zones.slice(0, 3), r.zones.slice(3, 6), r.zones.slice(6)], 'height difference, px': r.gap }
+            entry.against = { 'different pixels, %, by ninth of the image': [r.zones.slice(0, 3), r.zones.slice(3, 6), r.zones.slice(6)], 'height difference, px': r.gap, ...(r.same && { 'identical from the top, px': r.same.top, 'identical from the bottom, px': r.same.end }) }
           }
         }
         for (const e of errors) fault('script error', e)

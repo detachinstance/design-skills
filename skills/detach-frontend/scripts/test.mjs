@@ -151,10 +151,37 @@ const actions = async () => {
   verdict(again.status === 2 && /already exists/.test(again.stderr), 'image never overwritten', again.stderr)
 }
 
+const long = 'The hall opens at nine and the workshop starts half an hour later for everybody who booked. '.repeat(4)
+const closer = async () => {
+  const bad = join(dir, 'closer-bad.html'), good = join(dir, 'closer-good.html')
+  writeFileSync(bad, page(`<style>.row{display:flex;gap:8px}.row a{padding:8px;border:0 solid}.row a:hover{border-width:3px}.m{&:hover{margin-bottom:6px}}h2{margin:10px 0 60px}</style><div class="row"><a href="#a">One</a><a href="#b">Two</a></div><button class="m">Open</button><p>${long}</p><h2>Opening hours</h2><p>From nine to six, every day.</p>`))
+  writeFileSync(good, page(`<style>p{max-width:60ch}.row{display:flex;gap:8px}.row a{padding:8px;border:3px solid transparent}.row a:hover{border-color:teal;transform:translateY(-2px)}a.big{position:relative}a.big:hover::after{width:90px}@media print{.row a:hover{padding:30px}}h2{margin:60px 0 10px}</style><div class="row"><a href="#a">One</a><a class="big" href="#b">Two</a></div><p>${long}</p><small>Visit</small><h2 style="margin-top:4px">Opening hours</h2><p>From nine to six, every day.</p><img src="photo.svg" alt="Hall" width="300" height="200" style="display:block"><h2 style="margin:4px 0 30px">The hall</h2><p>Two floors and a garden outside.</p>`))
+  const [b, g] = (await Promise.all([bad, good].map((f) => run([f, '--json', '--sizes', '1440x900'])))).map((r) => JSON.parse(r.stdout).results[0])
+  const list = (k, r) => r[k].map((f) => f.type + ' ' + f.element.split(' "')[0]).sort().join('|')
+  verdict(list('problems', b) === 'neighbours jump on hover a|neighbours jump on hover button.m', 'hover that pushes its neighbours', list('problems', b))
+  verdict(/lines too long p/.test(list('notes', b)) && /title far from its text h2/.test(list('notes', b)), 'long lines, title far from its text', list('notes', b))
+  verdict(!/hover|too long|title far/.test(list('problems', g) + list('notes', g)), 'quiet on a sound page', list('problems', g) + list('notes', g))
+}
+const afterEdit = async () => {
+  const f = join(dir, 'edit.html'), put = (more) => writeFileSync(f, page(`<div style="width:900px">Already too wide</div>${more}`)), id = `test-${process.pid}`
+  const hook = (event, file = f, target = f) => new Promise((done) => {
+    const p = spawn(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), 'after-edit.mjs'), target, '--sizes', '360x640', ...process.argv.slice(2)], { env: { ...process.env, TMPDIR: dir, TEMP: dir, TMP: dir } }), r = { out: '', err: '' }
+    p.stdout.on('data', (d) => { r.out += d }); p.stderr.on('data', (d) => { r.err += d }); p.on('close', (code) => done({ ...r, code }))
+    p.stdin.end(JSON.stringify({ hook_event_name: event, session_id: id, tool_input: { file_path: file } }))
+  })
+  put(''); const start = await hook('PreToolUse')
+  put('<p>Fine</p>'); const fine = await hook('PostToolUse'), other = await hook('PostToolUse', join(dir, 'notes.md'))
+  put('<button></button>'); const broken = await hook('PostToolUse'), twice = await hook('PostToolUse')
+  verdict([start, fine, other, twice].every((r) => r.code === 0 && !r.err && !r.out), 'after an edit: silent about old faults, and says a new one once', JSON.stringify([start, fine, other, twice]))
+  verdict(broken.code === 2 && /1 new fault since this edit of edit\.html/.test(broken.err) && /control without a name/.test(broken.err) && !/wider/.test(broken.err), 'after an edit: the new fault', broken.err)
+  const gone = join(dir, 'nothing.html'), off = await hook('PreToolUse', f, gone), still = await hook('PostToolUse', f, gone)
+  verdict(off.code === 0 && /systemMessage/.test(off.out) && still.code === 0 && !still.out && !still.err, 'after an edit: an unreachable page is announced once and stops nothing', JSON.stringify([off, still]))
+}
+
 try {
   writeFileSync(join(dir, 'photo.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="300" height="200" fill="teal"/></svg>')
   writeFileSync(join(dir, 'heavy.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><!--${'x'.repeat(4e5)}--></svg>`)
-  const queue = [options, actions, ...[...jumps.entries()].map((c) => () => attemptJump(c)), ...[...cases.entries()].map((c) => () => attempt(c))] // the longest first
+  const queue = [options, actions, closer, afterEdit, ...[...jumps.entries()].map((c) => () => attemptJump(c)), ...[...cases.entries()].map((c) => () => attempt(c))] // the longest first
   await Promise.all(Array.from({ length: 10 }, async () => { while (queue.length) await queue.shift()() })) // ten at a time
 } finally { rmSync(dir, { recursive: true, force: true }) }
 console.log(failed ? `\n${failed} failed` : '\nAll good')

@@ -18,5 +18,7 @@
   {"query": "Extract the text of this poster", "should_trigger": false},
   {"query": "Fais-moi un design system à partir de mon CSS", "should_trigger": false},
   {"query": "Rewrite this paragraph in the style of our brand", "should_trigger": false},
-  {"query": "télécharge toutes les images de ce site", "should_trigger": false}
+  {"query": "télécharge toutes les images de ce site", "should_trigger": false},
+  {"query": "le bandeau du haut est mou, renforce-le mais touche pas au reste", "should_trigger": true},
+  {"query": "the pricing section is too loud, tone it down", "should_trigger": true}
 ]

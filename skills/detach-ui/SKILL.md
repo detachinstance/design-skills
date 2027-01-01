@@ -1,9 +1,9 @@
 ---
 name: detach-ui
-description: "Choose the look of a website, app or component and hold it from the first screen to the last. Use for: designing a new page or component, giving a dull interface some character, comparing visual directions side by side, trying several versions of one component in the real app, redesigning or tidying an existing screen, adapting it to phones, copying a design faithfully, studying a style they like and applying its spirit, reviewing a design from screenshots, bringing scattered screens back together. Not for deciding the steps of a journey, for a small change already described exactly, or for bugs. — FR : Choisir l’apparence d’un site, d’une application ou d’un composant et la tenir sur tous les écrans : nouvelle page, interface sans caractère, directions à comparer, versions d’un composant à essayer, refonte, version téléphone, reproduction d’une maquette, style aimé à étudier, avis sur un design, écrans à harmoniser."
+description: "Choose the look of a website, app or component and hold it from the first screen to the last. Use for: designing a new page or component, giving a dull interface some character, making one section bolder or calmer, comparing visual directions side by side, trying several versions of one component in the real app, redesigning or tidying an existing screen, adapting it to phones, copying a design faithfully, studying a style they like and applying its spirit, reviewing a design from screenshots, bringing scattered screens back together. Not for deciding the steps of a journey, for a small change already described exactly, or for bugs. — FR : Choisir l’apparence d’un site, d’une application ou d’un composant et la tenir sur tous les écrans : nouvelle page, interface sans caractère, section à renforcer ou à calmer, directions à comparer, versions d’un composant à essayer, refonte, version téléphone, reproduction d’une maquette, style aimé à étudier, avis sur un design, écrans à harmoniser."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Detach-ui
@@ -29,7 +29,7 @@ Settle this first. It decides the rest.
 - Something they like, "in that spirit": a site, a poster, a film. Measure it, keep a few principles, and prove them on their subject without copying: [Studying a style](references/study-style.md). It also covers "copy this brand's site for my shop".
 - A screenshot of their own design to copy: your taste is not requested. "Copy exactly" in [Layout and screens](references/layout.md), then build.
 - An approved prototype to turn into the product: it sets the look, not the code. Rebuild it with the project's components and variables. Do not embed it, paste its styles or add a second library for the same job.
-- A single word such as "simplify", "polish" or "phone", or only the name of this skill: [Short requests](references/goals.md).
+- A single word such as "simplify", "polish", "bolder", "calmer" or "phone", or only the name of this skill: [Short requests](references/goals.md).
 
 **Everything.** A new page, a new interface, a full redesign: follow the path below. For one component to make remarkable, follow it at that scale: one lead, one colour taken from it, the effort on the moment of the main action. If the user wants to compare, add [Directions](references/directions.md): their number, or three.
 
@@ -98,6 +98,8 @@ Correct the faults it lists, then open the images. For each:
 4. **Remove one thing** that helps neither to understand nor to recognise.
 
 Then use the page in a browser, from the entrance to the result it promises. For phones, keyboards and dialogs, see [Layout and screens](references/layout.md). For other uses of the scripts, see [Tools](references/tools.md).
+
+If the user wants the page watched while you work, and not only at the end, offer [A check after each edit](references/after-edit.md).
 
 ### 5. Get a second opinion
 

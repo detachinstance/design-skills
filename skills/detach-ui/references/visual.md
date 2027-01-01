@@ -30,7 +30,7 @@ On a page that convinces, titles are 3.5 to 5 times the size of the text. A dens
 
 ## "It feels crowded", or "it feels scattered"
 
-The space around a group is larger than the space inside it, and the same relation always has the same spacing. The parent sets the distance between components, and each component only its inside: a gap added in two places cannot be adjusted.
+A title sits nearer to its own text than to the text above it. The space around a group is larger than the space inside it, and the same relation always has the same spacing. The parent sets the distance between components, and each component only its inside: a gap added in two places cannot be adjusted.
 
 Separate with space, then with a slightly different surface, and only then with a line. Thin lines suit dense tables and a strict grid that wants them. A strong image does not need a box. Before using cards, ask whether the content is a set of comparable objects. A page that lives by large images and continuous text is not cut into cards.
 
@@ -89,7 +89,7 @@ Choose one finish. Fine tolerances and paper grain rarely live together.
 
 Buttons, fields, labels, switches and empty states speak one language: corners, surfaces, weight, movement when pressed, way of showing the selected item. A component library gives structure and access. Its sizes, spaces and density still have to be designed. Changing its main colour is not a design.
 
-Try each control: does it look pressable, and only if it is? Are default, focused, pressed, selected, disabled and working all different? Does it stay in place and keep its size when it changes? Can a finger and a keyboard reach what appears on hover? Does a button inside a clickable card leave the card alone?
+Try each control: does it look pressable, and only if it is? Are default, focused, pressed, selected, disabled and working all different? Does it stay in place and keep its size when it changes? A border or a bold that appears on hover pushes the neighbours: reserve the room with a transparent border, or change the colour instead. Can a finger and a keyboard reach what appears on hover? Does a button inside a clickable card leave the card alone?
 
 Use the project's icon set first. For a new one, choose it as you choose a typeface, by its line. Fine lines (Phosphor Light, Iconoir, 1 to 1.5 px) go with thin type and editorial pages. Square, strict ones (Carbon, Radix Icons for compact screens, Material Symbols Sharp) suit technical tools. Round or solid ones (Phosphor Fill, MingCute) are friendly and stand beside heavy type. Remix Icon and IconPark cover many business notions, Pixelarticons suits games, and Simple Icons holds brand logos. No icon at all is also a choice: an editorial page can use → or §. The usual outlined 24 px set is not wrong, only everywhere.
 

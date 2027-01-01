@@ -56,6 +56,7 @@ Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au sk
 - Remplir un écran de données difficiles : noms longs, liste vide, photos manquantes<br><em>« Essaie cet écran avec des noms très longs, des photos manquantes et une liste vide. »</em>
 - Vérifier qu’ouvrir puis enregistrer une fiche ne modifie pas son contenu
 - Contrôler une page sur téléphone, tablette et ordinateur, captures à l’appui
+- Contrôler la page après chaque modification et signaler seulement les nouveaux défauts<br><em>« Contrôle la page après chaque modification. »</em>
 - Tester une page avec des textes plus longs, plus grands ou plus espacés
 - Tester les largeurs où la mise en page change et un zoom de 400 %
 - Mesurer ce qui se décale avec une connexion lente, images à l’appui
@@ -76,6 +77,8 @@ Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au sk
 - Blocs et textes qui débordent, sont coupés ou se chevauchent
 - Boutons, liens et champs recouverts, trop petits ou sans nom
 - Images manquantes et erreurs JavaScript
+- Boutons et liens qui déplacent leurs voisins au passage de la souris
+- Lignes trop longues (plus de 90 caractères), titres plus proches du texte précédent que du leur
 - Espaces insécables oubliées dans les textes en français
 - Éléments presque alignés, écarts irréguliers, groupes trop proches, arrondis mal assortis
 - Graisses absentes de la police, textes qui ignorent la taille choisie par l’utilisateur
@@ -94,7 +97,7 @@ Les données difficiles restent réalistes : un montant négatif, ou un prénom
 
 #### Contrôler une page vous-même
 
-Le skill comprend deux scripts, que vous pouvez aussi lancer vous-même. Leurs messages sont en anglais. Avec Claude Code, lancez cette commande depuis votre projet :
+Vous pouvez aussi lancer deux des scripts vous-même. Leurs messages sont en anglais. Avec Claude Code, lancez cette commande depuis votre projet :
 
 ```sh
 node .claude/skills/detach-frontend/scripts/check.mjs https://exemple.fr
@@ -127,6 +130,7 @@ Le dossier `avant` reçoit des images de la page avant et après les plus grands
 Il vous faut [Node.js 20](https://nodejs.org) et [Playwright](https://playwright.dev), l’outil qui pilote le navigateur, pour les contrôles automatiques.
 
 - Ce skill ne crée pas d’identité visuelle et ne configure pas de serveur. Pour définir un style, utilisez [Detach-ui](../detach-ui/README.md#français).
+- Le contrôle après chaque modification est facultatif. Il ajoute quelques lignes aux réglages du projet, avec votre accord, et prend quelques secondes à chaque fois. Il surveille une page à la fois.
 - Les scripts ne modifient pas vos fichiers, ne se connectent à aucun compte et n’envoient aucun formulaire.
 - Les contrôles s’exécutent dans Chrome ou Chromium : un défaut propre à Safari ou à Firefox peut leur échapper. Ces deux navigateurs ne signalent d’ailleurs pas les décalages.
 - Les scripts ne jugent pas l’esthétique et peuvent manquer un défaut : regardez toujours la page.
@@ -187,6 +191,7 @@ Then talk to your agent as usual. It picks up the skill when your request calls 
 - Fill a screen with difficult data: long names, empty lists, missing photos<br><em>“Try this screen with very long names, missing photos and an empty list.”</em>
 - Check that opening and saving a record doesn’t change its content
 - Check a page on phone, tablet and desktop, with screenshots
+- Check the page after every change and report only new faults<br><em>“Check the page after every change.”</em>
 - Test a page with longer, larger or more widely spaced text
 - Test the widths where the layout changes, and 400% zoom
 - Measure what moves on a slow connection, with before and after pictures
@@ -207,6 +212,8 @@ Then talk to your agent as usual. It picks up the skill when your request calls 
 - Blocks and text that overflow, are cut off or overlap
 - Buttons, links and fields that are covered, too small or unnamed
 - Missing images and JavaScript errors
+- Buttons and links that push their neighbours when you hover over them
+- Lines that are too long (over 90 characters), titles closer to the text above than to their own
 - Missing non-breaking spaces in French text
 - Near-miss alignment, uneven gaps, groups too close together, mismatched corners
 - Font weights that don’t exist, text that ignores the user’s size setting
@@ -225,7 +232,7 @@ The difficult data stays realistic: a negative amount, or a name in Arabic or Ch
 
 #### Check a page yourself
 
-The skill comes with two scripts that you can also run yourself. Their messages are in English. In Claude Code, run this from your project:
+You can also run two of the scripts yourself. Their messages are in English. In Claude Code, run this from your project:
 
 ```sh
 node .claude/skills/detach-frontend/scripts/check.mjs https://example.com
@@ -258,6 +265,7 @@ The `before` folder gets pictures of the page before and after the biggest jumps
 You’ll need [Node.js 20](https://nodejs.org) and [Playwright](https://playwright.dev), which controls the browser, for the automatic checks.
 
 - This skill doesn’t create a visual identity or set up a server. To define a style, use [Detach-ui](../detach-ui/README.md#english).
+- The check after every change is optional. It adds a few lines to the project’s settings, with your approval, and takes a few seconds each time. It watches one page at a time.
 - The scripts never change your files, sign in to an account or submit a form.
 - The checks run in Chrome or Chromium, so a problem specific to Safari or Firefox can slip through. Those two browsers don’t report layout jumps at all.
 - The scripts don’t judge looks and can miss things, so always look at the page too.

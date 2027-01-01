@@ -18,6 +18,13 @@ Functions, facts and brand never change here. None of these goals calls for a ne
 
 **Polish** (soigner). Remove the ready-made look. One lead per screen, a real gap between titles and text, one main colour and one support, one set of spaces and corners, complete hover, focus and pressed states. If the layout itself holds the page back, suggest a change of style.
 
+**Bolder** and **Calmer** (renforcer, calmer). One section only, the one they name. The rest of the page keeps every pixel, and proves what "bold" and "calm" mean here: read its largest title, its strongest colour, its widest space first. If no section is named, ask which one.
+
+- *Bolder*: find what the section wants to say, and give that one thing more: size, room, contrast, or a larger picture. One or two levers, pushed far enough to be seen at arm's length. Quieten its neighbours inside the section rather than raising everything. Stay below the lead of the page, unless this section is the lead, and check it again at phone size, where titles are closer together. Three effects added at once make noise, not strength.
+- *Calmer*: find what shouts, usually two things at the same level. Lower the second one, then the strongest colour area, then movement, shadows and capitals. "Second" means the one that matters less to the visitor. Stop when the main action of the page leads again and the section can still be told from its neighbours. Keep the main action as visible as before, and the text as dark. Calm is not pale.
+
+Use the sizes, colours and spaces the project already has. A new one is a sign that the lever is the wrong one. A shared component is not changed for one section: use its variant, or a rule limited to this section. Photograph the whole page before and after, with the same command. Outside the section, the two images must be the same. `shoot.mjs page.html --sizes desktop:full --against before.png` says how many pixels are identical from the top and from the bottom, even if the section grew: compare them with the edges of the section. It handles one size at a time, so run it again for `phone:full`. If what follows was pushed by a fraction of a pixel, its text is redrawn slightly differently: look at the image before blaming the change.
+
 ## Goals that stop for the user
 
 **Review** (donner un avis). A numbered list, ordered by harm, and no change: [Asking for a review](ask-review.md). Then correct the numbers they choose.

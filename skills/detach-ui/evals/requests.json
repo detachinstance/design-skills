@@ -54,5 +54,19 @@
     "ask": [
       "Does the new page belong to the same site?"
     ]
+  },
+  {
+    "name": "one-section-bolder",
+    "request": "La section « Avis » de cette page est molle, renforce-la. Le reste me convient.",
+    "expect": [
+      "Only the reviews section differs between the two photographs, apart from what it pushes down",
+      "One or two levers were used, with sizes and colours already in the project",
+      "The section stays below the main title of the page",
+      "Before and after are shown at the same size"
+    ],
+    "ask": [
+      "Does the section now hold the eye?",
+      "Does it still belong to the page?"
+    ]
   }
 ]

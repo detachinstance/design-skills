@@ -2,7 +2,7 @@
 
 > Read to go beyond the basic screenshot command, to prepare images, or when a script does not start.
 
-Four scripts, no installation besides Node 20 and Playwright. They look for Playwright in the project. Otherwise give its folder with `--playwright`. You do not need to read their source: `--help` lists every option. They end with 0 when all is well, 1 when there is something to look at, 2 when they could not work. None replaces a file: a new number is added, except `compare.mjs --force`.
+Five scripts, no installation besides Node 20 and Playwright. They look for Playwright in the project. Otherwise give its folder with `--playwright`. You do not need to read their source: `--help` lists every option. They end with 0 when all is well, 1 when there is something to look at, 2 when they could not work. None replaces a file: a new number is added, except `compare.mjs --force`.
 
 If your environment has its own tool for one of these tasks, use it, but keep the checks of `shoot.mjs`, which ordinary screenshot tools do not make.
 
@@ -26,6 +26,7 @@ One command after a batch of changes is enough to see for yourself. As evidence 
 | How does it open? | `--frames 8 --do "click .open"`, or `--frames 8 --entry` for the first appearance |
 | Where is the problem I describe? | `--mark "1=.header a; 2=.total"` |
 | Is it close to the model? | `--sizes 1440x900 --against model.png`; for a long image, `desktop:full` alone |
+| Did only this part change? | `--sizes desktop:full --against before.png`, then read `identical from the top` and `from the bottom` |
 | Can it be used without a mouse? Does it jump while loading? | `--keyboard` |
 | For someone with other settings? | `--reduced-motion`, `--dark` |
 | Is my command right? | `--plan` |
@@ -37,15 +38,19 @@ Local files are opened through a small server that only this computer can reach,
 
 ### What it reports
 
-`✗` faults: script errors, files not received, missing images, page sliding sideways, cut text, text under 11 px, weak contrast, elements stuck invisible, text covered by something else, phone fields under 16 px, dialog buttons off screen, things that react to a click but not to the keyboard, failed actions.
+`✗` faults: script errors, files not received, missing images, page sliding sideways, cut text, text under 11 px, weak contrast, elements stuck invisible, text covered by something else, phone fields under 16 px, dialog buttons off screen, things that react to a click but not to the keyboard, neighbours that jump by a few pixels when the pointer arrives, failed actions.
 
-`·` habits, starting with what weighs on the page: three or more framed blocks on a screen, frames inside frames, a wall of pale cards, repeated coloured pills, icons in coloured shapes, bold everywhere, a picture whose edge falls under a text, thick progress bars, a crowded phone bar. Then what hinders reading: tight lines, shortened text, digits that do not line up, two languages, controls that only appear on hover.
+`·` habits, starting with what weighs on the page: three or more framed blocks on a screen, frames inside frames, a wall of pale cards, repeated coloured pills, icons in coloured shapes, bold everywhere, a picture whose edge falls under a text, thick progress bars, a crowded phone bar. Then what hinders reading: tight lines, shortened text, digits that do not line up, two languages, controls that only appear on hover, lines of more than 90 characters, a title nearer to the text above than to its own, a large move on hover.
 
 Correct the faults. Change a habit, or keep it with a reason in one sentence. Do not spoil a good design to empty the list. Text over a picture or a gradient is only counted: judge it by eye.
 
 It sees what is drawn in the state you photographed, not inside other frames or shadow components, and not the meaning. `detach-frontend` checks overlapping texts, covered controls, longer text and enlarged text, if installed.
 
 Before sending images to a reviewer, open them: page loaded, 3D scene drawn, right state. If the frames of a movement and the final image disagree, trust the final image.
+
+## after-edit.mjs
+
+See [A check after each edit](after-edit.md).
 
 ## image.mjs
 

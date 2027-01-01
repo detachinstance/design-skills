@@ -5,6 +5,7 @@ import { existsSync, mkdirSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { closer } from './closer.mjs'
 import { inspect } from './inspect.mjs'
 
 const HELP = `Usage: node check.mjs <address or file.html> [options]
@@ -133,6 +134,7 @@ const visit = async ({ viewport, pass, prepare }, task) => {
   const screen = `${viewport.width}x${viewport.height}`
   if (o.screenshots) await page.screenshot({ path: join(o.screenshots, `${screen}${{ 'long text': '-long-text', 'text at 200%': '-large-text', 'text spacing': '-spacing' }[pass] ?? ''}.png`), fullPage: true })
   const r = await page.evaluate(inspect, { ignore: o.ignore, align: !prepare })
+  if (!prepare) for (const { level, ...f } of await page.evaluate(closer, { ignore: o.ignore })) (level === 'fault' ? r.problems : r.notes).push(f)
   for (const m of errors) r.problems.push({ type: 'JavaScript error', element: 'page', detail: m })
   const result = { screen, pass, ...r, blocked: [...blocked] }
   await ctx.close()

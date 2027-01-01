@@ -63,12 +63,14 @@ Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au sk
 
 - Simplifier un écran en gardant toutes ses fonctions<br><em>« Simplifie la page des réglages en gardant tous les boutons. »</em>
 - Corriger les trois à cinq défauts visuels les plus gênants<br><em>« Améliore cette page sans changer son style. »</em>
+- Renforcer une section trop discrète, ou calmer une section trop chargée, sans toucher au reste de la page<br><em>« La section des avis manque de présence, renforce-la. »</em>
 - Adapter une page au téléphone sans modifier la version ordinateur<br><em>« Cette page est illisible sur téléphone. »</em>
 - Harmoniser des pages dont les couleurs, les boutons ou les espaces diffèrent<br><em>« Nos boutons changent d’une page à l’autre, harmonise-les. »</em>
 - Relever les règles de design de vos écrans et signaler leurs contradictions
 - Donner un avis sur un écran, défauts classés par gravité, sans rien modifier<br><em>« Que penses-tu de cet écran ? Ne modifie rien. »</em>
 - Demander l’avis d’un agent qui n’a pas participé au travail
 - Réunir l’avant et l’après sur une même image
+- Surveiller la page pendant le travail et signaler chaque nouveau défaut dès qu’il apparaît<br><em>« Contrôle la page après chaque modification. »</em>
 
 ### Ce qu’il contrôle
 
@@ -78,6 +80,8 @@ Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au sk
 - Champs qui agrandissent la page sur téléphone, boutons de fenêtre hors de l’écran
 - Éléments utilisables à la souris mais pas au clavier, repère de sélection invisible
 - Décalages pendant un chargement lent, si l’option est demandée
+- Boutons et liens qui déplacent leurs voisins au passage de la souris
+- Lignes trop longues (plus de 90 caractères), titres plus proches du texte précédent que du leur
 - Habitudes à questionner : cadres partout, trop de gras, pastilles colorées répétées
 - Écarts entre la page et une image de référence
 - Couleurs, polices, espacements et animations relevés sur une page ou une image
@@ -103,6 +107,7 @@ Lorsqu’il construit plusieurs versions d’un menu ou d’un formulaire, vous 
 Il vous faut [Node.js 20](https://nodejs.org), [Playwright](https://playwright.dev) et un navigateur comme Chrome pour les captures, les contrôles et la préparation des images. [ffmpeg](https://ffmpeg.org) sert uniquement à enregistrer des vidéos, et un outil de création d’images à en générer : les deux sont facultatifs.
 
 - Votre agent peut vous aider à installer ces outils. Sans navigateur, il peut construire la page, mais il vous prévient qu’il n’a pas pu contrôler le rendu.
+- Le contrôle après chaque modification est facultatif. Il ajoute quelques lignes aux réglages du projet, avec votre accord, et prend quelques secondes à chaque fois. Il surveille une page à la fois.
 - Votre agent ne génère aucune image payante sans votre accord : il vous indique d’abord leur nombre, ainsi que leur prix s’il le connaît.
 - Votre agent s’inspire d’un style sans en copier le logo, les textes ni les images.
 - Ce skill ne définit pas les étapes d’un parcours et ne corrige pas les bugs. Pour cela, utilisez [Detach-ux](../detach-ux/README.md#français) et [Detach-frontend](../detach-frontend/README.md#français).
@@ -170,12 +175,14 @@ Then talk to your agent as usual. It picks up the skill when your request calls 
 
 - Simplify a screen and keep everything it does<br><em>“Simplify the settings page, but keep every button.”</em>
 - Fix the three to five visual flaws that hurt most<br><em>“Improve this page without changing its style.”</em>
+- Make a flat section bolder, or a busy one calmer, without touching the rest of the page<br><em>“The reviews section is flat. Make it bolder.”</em>
 - Adapt a page for phones and leave the desktop version alone<br><em>“This page is unreadable on a phone.”</em>
 - Bring pages with different colours, buttons or spacing back into line<br><em>“Our buttons look different on every page. Make them match.”</em>
 - Extract the design rules from your screens and point out contradictions
 - Give an opinion on a screen, worst problems first, without changing anything<br><em>“What do you think of this screen? Don’t change anything.”</em>
 - Get a second opinion from an agent that wasn’t involved
 - Put before and after together in one image
+- Watch the page during the work and report each new fault as soon as it appears<br><em>“Check the page after every change.”</em>
 
 ### What it checks
 
@@ -185,6 +192,8 @@ Then talk to your agent as usual. It picks up the skill when your request calls 
 - Fields that make the page zoom on phones, dialog buttons off screen
 - Items that work with a mouse but not a keyboard, or show no focus
 - Jumps during a slow load, when the option is on
+- Buttons and links that push their neighbours when you hover over them
+- Lines that are too long (over 90 characters), titles closer to the text above than to their own
 - Habits to question: frames everywhere, too much bold, repeated coloured pills
 - Differences between the page and a reference image
 - Colours, fonts, spacing and movement measured on a page or an image
@@ -210,6 +219,7 @@ When it builds several versions of a menu or a form, you switch between them wit
 You’ll need [Node.js 20](https://nodejs.org), [Playwright](https://playwright.dev) and a browser such as Chrome for screenshots, checks and image preparation. [ffmpeg](https://ffmpeg.org) is only for recording videos, and an image tool only for generating pictures: both are optional.
 
 - Your agent can help you install these tools. Without a browser, it can still build the page, but it will tell you it hasn’t seen it.
+- The check after every change is optional. It adds a few lines to the project’s settings, with your approval, and takes a few seconds each time. It watches one page at a time.
 - Your agent never generates paid images without your approval: it first tells you how many, and the price if it knows it.
 - Your agent takes inspiration from a style without copying its logo, text or images.
 - This skill doesn’t work out the steps of a flow or fix bugs. For that, use [Detach-ux](../detach-ux/README.md#english) and [Detach-frontend](../detach-frontend/README.md#english).

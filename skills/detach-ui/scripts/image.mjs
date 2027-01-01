@@ -46,7 +46,7 @@ const numbers = (text, count, what) => {
 }
 const zones = (list, what) => list.map((z) => { const m = z.match(/^([\w-]+)=(.+)$/) ?? stop(`Write --${what} like header=0,0,400,80`); return { name: m[1], area: numbers(m[2], 4, '--' + what) } })
 files = files.flatMap((f) => !existsSync(f) ? stop(`Not found: ${f}`) : statSync(f).isDirectory() ? readdirSync(f).filter((n) => /\.(png|jpe?g|webp)$/i.test(n)).sort().map((n) => join(f, n)) : [f])
-const free = (file) => { const e = extname(file), stem = file.slice(0, -e.length); for (let n = 2; existsSync(file); n++) file = `${stem}-${n}${e}`; return file }
+const free = (file) => { const e = extname(file), stem = file.slice(0, file.length - e.length); for (let n = 2; existsSync(file); n++) file = `${stem}-${n}${e}`; return file }
 const hex = (c) => /^#[\da-f]{6}$/i.test(c) ? [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) : stop(`Write the colour like #ffffff, not "${c}"`)
 
 // Everything is checked before a browser starts.
@@ -129,7 +129,7 @@ try {
       return c.toDataURL().split(',')[1]
     }, { srcs: files.map(dataUrl), labels: o.label, shared, zone })
     if (!data) throw new Error('--zone leaves at least one of the images')
-    const file = free(resolve(o.out ?? 'joined.png')); mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, Buffer.from(data, 'base64')); results.push({ file })
+    const to = resolve(o.out ?? 'joined.png'), file = free(extname(to) ? to : join(to, 'joined.png')); mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, Buffer.from(data, 'base64')); results.push({ file })
   }
 } catch (e) { await browser.close(); stop(`Could not finish: ${e.message.split('\n')[0]}`) }
 await browser.close()
