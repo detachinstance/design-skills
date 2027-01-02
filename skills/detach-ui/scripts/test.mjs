@@ -129,7 +129,10 @@ try {
   mkdirSync(join(dir, 'src')); put('src/a.css', '@import url("https://fonts.googleapis.com/css2?family=Lato");:root{--ink:#111;--gap:1rem;--ground:#FFF}.dark{--ground:#000}p{color:#e5004f}a{color:#e5004f}b{color:rgb(229 0 79);font-family:"Lato",serif}')
   put('D1.md', '| `--ink` | #111111 |\n| `--gap` | 16px |\nGround `--ground` #000. Accent #e5004f. Font: Lato.'); put('D2.md', '`--ink`: #222\n`--gone`: 4px\nAccent #00ff00')
   r = run('drift.mjs', 'D1.md', 'src'); check('document: agrees', r.code === 0, r.text)
-  r = run('drift.mjs', 'D2.md', 'src', '--json'); check('document: contradictions and absences', r.code === 1 && JSON.parse(r.out).findings.map((f) => f.subject).join() === '--ink,--gone,#00ff00,#e5004f,Lato', r.text)
+  r = run('drift.mjs', 'D2.md', 'src', '--json'); check('document: contradictions and absences', r.code === 1 && JSON.parse(r.out).findings.map((f) => f.subject).join() === '--ink,--gone,#00ff00,#e5004f,rare colours,Lato', r.text)
+
+  mkdirSync(join(dir, 'src3')); put('src3/a.html', '<style>body{font:400 15px/1.5 "Work Sans",Arial} .b{font:inherit;background:#2f80ed}</style>'); put('D4.md', 'Text #1d2622. Font: Avenir Next.')
+  r = run('drift.mjs', 'D4.md', 'src3', '--json'); check('document: short font form, colour used once', JSON.parse(r.out).findings.map((f) => f.subject).join() === '#1d2622,rare colours,Work Sans,Work Sans', r.text)
 
   mkdirSync(join(dir, 'src2')); put('src2/a.css', '@font-face{font-family:"Lora";src:url(l.woff2)} body{font-family:"Lora"} label{font-family:"Karla"} p{font-family:Georgia} .a{border-radius:12px;box-shadow:0 2px 9px #0003} .b{border-radius:6px} .c{border-radius:999px}')
   put('D3.md', 'Lora, Karla, Georgia.\nCorners: 6px.\nNever a shadow.'); r = run('drift.mjs', 'D3.md', 'src2', '--json'); check('document: font never loaded, corners, shadow', JSON.parse(r.out).findings.map((f) => f.subject).join() === 'Karla,corners,shadow', r.text)

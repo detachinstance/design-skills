@@ -32,7 +32,7 @@ const plain = (v) => { const c = colours(v); return c.length ? c[0] : v.trim().t
 const names = new Map() // variable -> its values in the code. Several are normal: light, dark, small screens
 for (const [f, t] of code) for (const m of t.matchAll(/(--[\w-]+)\s*:\s*([^;}\n]+)/g)) (names.get(m[1]) ?? names.set(m[1], []).get(m[1])).push({ value: plain(m[2]), file: f })
 const used = new Map(); for (const [f, t] of code) for (const c of colours(t)) { const u = used.get(c) ?? used.set(c, { times: 0, file: f }).get(c); u.times++ }
-const fonts = new Map(); for (const [f, t] of code) for (const m of t.matchAll(/font-?family["']?\s*:\s*["'`]?([^;}\n]+)/gi)) { const name = m[1].split(',')[0].replace(/["'`\\]/g, '').trim(); if (name && !/^(var\(|inherit|initial|unset|\$|\{|system-ui|sans-serif|serif|monospace|ui-|-apple-system)/i.test(name)) fonts.set(name, f) }
+const fonts = new Map(); for (const [f, t] of code) for (const m of [...t.matchAll(/font-?family["']?\s*:\s*["'`]?([^;}\n]+)/gi), ...t.matchAll(/(?<![\w-])font\s*:\s*[^;}\n]*?\d(?:px|r?em|%|pt|vw|\))(?:\s*\/\s*[\d.]+(?:px|r?em|%)?)?\s+([^;}\n\d]+)/gi)]) { const name = m[1].split(',')[0].replace(/["'`\\]/g, '').trim(); if (name && !/^(var\(|inherit|initial|unset|\$|\{|system-ui|sans-serif|serif|monospace|ui-|-apple-system)/i.test(name)) fonts.set(name, f) }
 
 const out = [], say = (level, subject, detail, line) => out.push({ level, subject, detail, ...(line && { line }) })
 const told = new Set(), wrong = new Set()
@@ -48,6 +48,8 @@ text.split('\n').forEach((l, i) => {
 const written = new Set(colours(text))
 for (const c of written) if (!used.has(c) && !wrong.has(c)) say('remark', c, 'in the document, never used in the code', text.split('\n').findIndex((l) => colours(l).includes(c)) + 1)
 if (written.size) for (const [c, u] of [...used].sort((a, b) => b[1].times - a[1].times)) if (u.times >= 3 && !written.has(c) && !/^#(000000|ffffff)$/.test(c)) say('remark', c, `${u.times} times in the code, absent from the document, first in ${relative(process.cwd(), u.file)}`)
+const rare = written.size ? [...used].filter(([c, u]) => u.times < 3 && !written.has(c) && !/^#(000000|ffffff)$/.test(c)) : []
+if (rare.length) say('remark', 'rare colours', `once or twice in the code, absent from the document: ${rare.slice(0, 8).map(([c, u]) => `${c} in ${relative(process.cwd(), u.file)}`).join(', ')}${rare.length > 8 ? `, and ${rare.length - 8} more` : ''}`)
 for (const [name, f] of fonts) if (!text.toLowerCase().includes(name.toLowerCase())) say('remark', name, `font of the code, absent from the document, in ${relative(process.cwd(), f)}`)
 
 // Fonts that no file loads: visitors get the next one in the list. Those that come with a computer are left out.
