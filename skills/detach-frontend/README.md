@@ -62,6 +62,21 @@ Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au sk
 - Mesurer ce qui se décale avec une connexion lente, images à l’appui
 - Relire du code et classer les problèmes par gravité, sans rien modifier<br><em>« Relis ce code et dis-moi ce qui risque de poser problème, sans rien modifier. »</em>
 
+#### Ne rien perdre dans une refonte
+
+<img src="../../assets/exemples/detach-frontend-5.webp" alt="La page avant et après sa refonte. Le lien « Accès » et le champ « Téléphone » ont disparu." width="480">
+
+- Relever les liens, les boutons et les champs avant la refonte, puis signaler ceux qui ont disparu<br><em>« Refais cette page sans perdre un lien ni un champ. »</em>
+- Comparer l’ancienne et la nouvelle version quand la refonte est déjà faite<br><em>« Qu’est-ce qui a disparu dans la nouvelle version ? »</em>
+
+#### Faire le bilan avant de publier
+
+<img src="../../assets/exemples/detach-frontend-6.webp" alt="Cinq notes sur 4 : accessibilité 1, vitesse 3, mode sombre 2, téléphone 2, mise en ligne 1. Trois corrections suivent, dans l’ordre." width="480">
+
+- Noter une page sur cinq points : accessibilité, vitesse, mode sombre, écrans, mise en ligne<br><em>« Fais-moi un bilan de cette page avant de la publier. »</em>
+- Repérer les liens morts, les adresses d’essai et les textes provisoires oubliés
+- Classer les corrections, de la plus urgente à la moins gênante
+
 #### Adapter une interface au français
 
 <img src="../../assets/exemples/detach-frontend-4.webp" alt="Trois corrections : « 1234.5€ » devient « 1 234,50 € », « 1 mars » devient « 1er mars », « 0 places » devient « 0 place »." width="480">
@@ -132,6 +147,7 @@ Il vous faut [Node.js 20](https://nodejs.org) et [Playwright](https://playwright
 - Ce skill ne crée pas d’identité visuelle et ne configure pas de serveur. Pour définir un style, utilisez [Detach-ui](../detach-ui/README.md#français).
 - Le contrôle après chaque modification est facultatif. Il ajoute quelques lignes aux réglages du projet, avec votre accord, et prend quelques secondes à chaque fois. Il surveille une page à la fois.
 - Les scripts ne modifient pas vos fichiers, ne se connectent à aucun compte et n’envoient aucun formulaire.
+- Le bilan porte sur une page à la fois. La note 4 en accessibilité ne garantit pas que la page est accessible : essayez-la aussi au clavier et avec un lecteur d’écran.
 - Les contrôles s’exécutent dans Chrome ou Chromium : un défaut propre à Safari ou à Firefox peut leur échapper. Ces deux navigateurs ne signalent d’ailleurs pas les décalages.
 - Les scripts ne jugent pas l’esthétique et peuvent manquer un défaut : regardez toujours la page.
 
@@ -196,6 +212,21 @@ Then talk to your agent as usual. It picks up the skill when your request calls 
 - Test the widths where the layout changes, and 400% zoom
 - Measure what moves on a slow connection, with before and after pictures
 - Review code and rank the problems by severity, without changing anything<br><em>“Review this code and tell me what could break. Don’t change anything.”</em>
+
+#### Lose nothing in a redesign
+
+<img src="../../assets/exemples/detach-frontend-5-en.webp" alt="The page before and after its redesign. The Directions link and the Phone field are gone." width="480">
+
+- Record links, buttons and fields before the redesign, then report the ones that are gone<br><em>“Redesign this page without losing a single link or field.”</em>
+- Compare the old and new versions when the redesign is already done<br><em>“What’s missing from the new version?”</em>
+
+#### Get one report before publishing
+
+<img src="../../assets/exemples/detach-frontend-6-en.webp" alt="Five marks out of 4: accessibility 1, speed 3, dark mode 2, phone 2, launch 1. Three fixes follow, in order." width="480">
+
+- Mark a page on five points: accessibility, speed, dark mode, screens, launch<br><em>“Give me a report on this page before we publish it.”</em>
+- Find dead links, test addresses and placeholder text left behind
+- Put the fixes in order, from most urgent to least
 
 #### Get French right
 
@@ -267,6 +298,7 @@ You’ll need [Node.js 20](https://nodejs.org) and [Playwright](https://playwrig
 - This skill doesn’t create a visual identity or set up a server. To define a style, use [Detach-ui](../detach-ui/README.md#english).
 - The check after every change is optional. It adds a few lines to the project’s settings, with your approval, and takes a few seconds each time. It watches one page at a time.
 - The scripts never change your files, sign in to an account or submit a form.
+- The report covers one page at a time. A 4 for accessibility doesn’t mean the page is accessible: try it with a keyboard and a screen reader too.
 - The checks run in Chrome or Chromium, so a problem specific to Safari or Firefox can slip through. Those two browsers don’t report layout jumps at all.
 - The scripts don’t judge looks and can miss things, so always look at the page too.
 

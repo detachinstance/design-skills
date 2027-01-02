@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture or code</title>
+<style>
+  /* A neutral frame: nothing here should influence the choice. */
+  :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; --line: light-dark(#d4d4d4, #444); --quiet: light-dark(#595959, #b0b0b0); --back: light-dark(#fff, #181818); --ink: light-dark(#111, #f3f3f3); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--back); color: var(--ink); padding: 20px 20px 96px; }
+  h1 { font-size: 1.5rem; margin: 0; } h2 { font-size: 1.125rem; margin: 0; } p { margin: 2px 0 8px; max-width: 65ch; }
+  .lead, small { color: var(--quiet); font-size: .9375rem; }
+  main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 20px; }
+  .drawing { position: sticky; top: 20px; } .drawing > img { width: 100%; display: block; }
+  .drawing a { position: absolute; border: 2px solid #e5004f; } .drawing a.on { outline: 4px solid #2468d8; outline-offset: 2px; }
+  .drawing a b { position: absolute; left: -2px; top: -2px; background: #c70045; color: #fff; font-size: .875rem; line-height: 24px; min-width: 24px; text-align: center; }
+  section { border-top: 1px solid var(--line); padding: 20px 0; scroll-margin-top: 12px; }
+  .crop { max-width: 260px; margin: 8px 0; overflow: hidden; } .crop img { display: block; max-width: none; transform-origin: 0 0; }
+  fieldset { border: 0; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 4px 18px; } legend { font-weight: 600; padding: 0; }
+  label { display: inline-flex; gap: 8px; align-items: center; min-height: 32px; } input[type=radio] { width: 20px; height: 20px; margin: 0; accent-color: currentColor; }
+  .note { display: block; } .note input { display: block; width: 100%; max-width: 420px; min-height: 44px; font: inherit; padding: 0 10px; border: 1px solid var(--quiet); border-radius: 6px; background: none; color: inherit; }
+  footer { position: fixed; inset: auto 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 12px 20px; background: var(--back); border-top: 1px solid var(--line); }
+  button { font: inherit; min-height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--ink); color: var(--back); cursor: pointer; }
+  summary { padding: 16px 0; cursor: pointer; } #said { white-space: pre-wrap; max-height: 40vh; overflow: auto; } #said:empty { display: none; }
+  :focus-visible { outline: 3px solid #2468d8; outline-offset: 2px; }
+  @media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); } .drawing { position: relative; top: 0; } }
+</style>
+</head>
+<body>
+<header><h1></h1><p class="lead"></p></header>
+<main><div class="drawing"><img alt=""></div><form></form></main>
+<footer><button type="button"></button><span id="count"></span><div id="said" role="status"></div></footer>
+<!-- scripts/parts.mjs fills this block. -->
+<script type="application/json" id="data">
+{ "title": "", "language": "en", "drawing": "", "parts": [] }
+</script>
+<script>
+const data = JSON.parse(document.getElementById('data').textContent), fr = data.language === 'fr'
+const T = fr
+  ? { title: 'Image ou code', lead: 'Chaque partie du dessin est déjà proposée en image ou en code. Changez ce qui ne convient pas, puis copiez vos réponses.', whole: 'Le dessin complet, avec ses parties numérotées', how: 'Comment la faire', picture: 'Nouvelle image', code: 'Code', existing: 'Fichier existant', drop: 'À retirer', note: 'Remarque', copy: 'Copier mes réponses', done: 'Déjà accepté', advice: 'Conseil', images: (n) => `${n} nouvelle${n > 1 ? 's' : ''} image${n > 1 ? 's' : ''}`, copied: 'Copié. Collez ce texte dans la conversation\u00a0:', manual: 'À recopier dans la conversation\u00a0:', changed: 'modifié' }
+  : { title: 'Picture or code', lead: 'Each part of the drawing already has a suggestion. Change what does not suit you, then copy your answers.', whole: 'The whole drawing, with its numbered parts', how: 'How to make it', picture: 'New picture', code: 'Code', existing: 'Existing file', drop: 'Leave it out', note: 'Remark', copy: 'Copy my answers', done: 'Already agreed', advice: 'Suggested', images: (n) => `${n} new picture${n === 1 ? '' : 's'}`, copied: 'Copied. Paste this into the conversation:', manual: 'Copy this into the conversation:', changed: 'changed' }
+const $ = (q) => document.querySelector(q), make = (tag, text = '', cls = '') => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e }
+document.documentElement.lang = data.language; document.title = $('h1').textContent = (data.title ? data.title + (fr ? '\u00a0: ' : ': ') : '') + (data.title ? T.title.toLowerCase() : T.title)
+$('.lead').textContent = T.lead; $('footer button').textContent = T.copy
+const whole = $('.drawing > img'), form = $('form'), folded = make('details'); folded.append(make('summary', T.done))
+whole.alt = T.whole; whole.src = data.drawing
+// What is still open comes first; the numbers follow that order.
+const list = [...data.parts.filter((p) => !p.agreed), ...data.parts.filter((p) => p.agreed)]
+whole.decode().then(() => list.forEach((p, i) => {
+  const [x, y, w, h] = p.area, W = whole.naturalWidth, H = whole.naturalHeight, n = i + 1
+  const mark = make('a'); mark.href = '#part-' + n; mark.setAttribute('aria-label', `${n}. ${p.name}`); mark.append(make('b', n))
+  Object.assign(mark.style, { left: x / W * 100 + '%', top: y / H * 100 + '%', width: w / W * 100 + '%', height: h / H * 100 + '%', zIndex: Math.round(1e6 * (1 - w * h / (W * H))) }); $('.drawing').append(mark)
+  const box = make('section'); box.id = 'part-' + n
+  const crop = make('div', '', 'crop'), img = make('img'), k = Math.min(260 / w, 180 / h, 1); img.src = data.drawing; img.alt = ''
+  Object.assign(crop.style, { width: w * k + 'px', height: h * k + 'px' }); img.style.transform = `scale(${k}) translate(${-x}px, ${-y}px)`; crop.append(img)
+  const set = make('fieldset'); set.append(make('legend', T.how))
+  for (const m of ['picture', 'code', 'existing', 'drop']) { const l = make('label'), r = make('input'); r.type = 'radio'; r.name = 'p' + n; r.value = m; r.checked = m === p.make; r.onchange = count; l.append(r, T[m] + (m === p.make ? ` (${T.advice.toLowerCase()})` : '')); set.append(l) }
+  const note = make('label', T.note, 'note'), field = make('input'); field.name = 'n' + n; note.append(field)
+  box.append(make('h2', `${n}. ${p.name}`), crop, make('p', [p.why, p.cost, p.file].filter(Boolean).join('. ')), set, note)
+  box.onmouseenter = box.onfocusin = () => { document.querySelectorAll('.drawing a').forEach((a) => a.classList.toggle('on', a === mark)) }
+  ;(p.agreed ? folded : form).append(box)
+})).then(() => { if (list.some((p) => p.agreed)) form.append(folded); count() })
+const chosen = (i) => form.querySelector(`[name=p${i + 1}]:checked`).value
+function count() { $('#count').textContent = T.images(list.filter((_, i) => chosen(i) === 'picture').length) }
+form.onsubmit = (e) => e.preventDefault()
+$('footer button').onclick = async () => {
+  const text = list.map((p, i) => { const c = chosen(i), n = form.elements['n' + (i + 1)].value.trim(); return `${i + 1}. ${p.name}: ${T[c].toLowerCase()}${c !== p.make ? ` (${T.changed})` : ''}${n ? '. ' + n : ''}` }).join('\n')
+  $('#said').textContent = `${T.manual}\n${text}`
+  try { await navigator.clipboard.writeText(text); $('#said').textContent = `${T.copied}\n${text}` } catch { /* already told */ }
+}
+</script>
+</body>
+</html>

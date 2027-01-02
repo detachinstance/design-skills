@@ -1,6 +1,6 @@
 # Walk through a journey
 
-> Read to find what gets in people's way, or to check that a past problem is solved. Change nothing in the product.
+> Read to find what gets in people's way, or to check that a past problem is solved. Change nothing in the product. If the user wants every problem, a score or a comparison with an earlier review, read [Full critique](critique.md), which uses this page.
 
 ## Prepare
 

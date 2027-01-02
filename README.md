@@ -18,9 +18,9 @@ Pour préparer des entretiens, des spécifications ou une feuille de route, voye
 
 | Skill | Utilité |
 | --- | --- |
-| [Detach-frontend](skills/detach-frontend/README.md#français) | Créer ou corriger une page, un formulaire ou un menu<br><sub>Réparer ce qui ne marche pas · Construire ou modifier une interface · Contrôler avant la mise en ligne · Adapter une interface au français</sub> |
-| [Detach-ux](skills/detach-ux/README.md#français) | Repérer où les utilisateurs se perdent et simplifier leur parcours<br><sub>Concevoir un parcours · Trouver ce qui bloque · Prévoir les imprévus · S’inspirer d’autres produits</sub> |
-| [Detach-ui](skills/detach-ui/README.md#français) | Définir un style visuel et l’appliquer à toutes les pages<br><sub>Choisir un style · Concevoir et construire une page · Animer une page · Améliorer un écran existant</sub> |
+| [Detach-frontend](skills/detach-frontend/README.md#français) | Créer ou corriger une page, un formulaire ou un menu<br><sub>Réparer ce qui ne marche pas · Construire ou modifier une interface · Contrôler avant la mise en ligne · Ne rien perdre dans une refonte · Faire le bilan avant de publier · Adapter une interface au français</sub> |
+| [Detach-ux](skills/detach-ux/README.md#français) | Repérer où les utilisateurs se perdent et simplifier leur parcours<br><sub>Concevoir un parcours · Trouver ce qui bloque · Demander une critique complète · Refaire un parcours après un changement · Prévoir les imprévus · S’inspirer d’autres produits</sub> |
+| [Detach-ui](skills/detach-ui/README.md#français) | Définir un style visuel et l’appliquer à toutes les pages<br><sub>Choisir un style · Concevoir et construire une page · Comparer une page à sa maquette · Retrouver la police d’une image · Choisir entre image et code · Animer une page · Améliorer un écran existant · Montrer les changements sur la page · Vérifier votre document de design</sub> |
 | [Detach-design-system](skills/detach-design-system/README.md#français) | Noter un design system et le réparer<br><sub>Évaluer et réparer · Créer et documenter · Contrôler l’accessibilité · Comparer avec Figma et surveiller les écarts</sub> |
 | [Detach-icon](skills/detach-icon/README.md#français) | Créer une série d’icônes cohérente<br><sub>Choisir un style · Créer ou compléter une série · Découper et contrôler · Animer une icône</sub> |
 | [Detach-html](skills/detach-html/README.md#français) | Présenter une idée ou une offre sur une page facile à envoyer<br><sub>Présenter un sujet en une page · Montrer plutôt qu’expliquer · Envoyer un fichier qui s’ouvre partout</sub> |
@@ -49,7 +49,7 @@ Pour préparer des entretiens, des spécifications ou une feuille de route, voye
 | Skill | Utilité |
 | --- | --- |
 | [Detach-taste](skills/detach-taste/README.md#français) | Transformer vos corrections en règles durables<br><sub>Retrouver vos corrections · Choisir et enregistrer les règles · Faire le tri dans les règles</sub> |
-| [Detach-skill-creator](skills/detach-skill-creator/README.md#français) | Créer un skill et vérifier son utilité<br><sub>Créer un skill · Vérifier qu’il aide vraiment · Relire et réparer un skill · Publier ou vendre un skill</sub> |
+| [Detach-skill-creator](skills/detach-skill-creator/README.md#français) | Créer un skill et vérifier son utilité<br><sub>Créer un skill · Vérifier qu’il aide vraiment · Vérifier que le bon skill s’ouvre · Relire et réparer un skill · Publier ou vendre un skill</sub> |
 
 ### Exemples
 
@@ -119,9 +119,9 @@ For interviews, specs or a roadmap, see also [Detach-product-skills](https://git
 
 | Skill | What it's for |
 | --- | --- |
-| [Detach-frontend](skills/detach-frontend/README.md#english) | Build or fix a page, a form or a menu<br><sub>Fix what’s broken · Build or change an interface · Check before release · Get French right</sub> |
-| [Detach-ux](skills/detach-ux/README.md#english) | Find where users get lost, and simplify the flow<br><sub>Design a flow · Find what gets in the way · Plan for the unexpected · Learn from other products</sub> |
-| [Detach-ui](skills/detach-ui/README.md#english) | Set a visual style and carry it across every page<br><sub>Choose a style · Design and build a page · Bring a page to life · Improve an existing screen</sub> |
+| [Detach-frontend](skills/detach-frontend/README.md#english) | Build or fix a page, a form or a menu<br><sub>Fix what’s broken · Build or change an interface · Check before release · Lose nothing in a redesign · Get one report before publishing · Get French right</sub> |
+| [Detach-ux](skills/detach-ux/README.md#english) | Find where users get lost, and simplify the flow<br><sub>Design a flow · Find what gets in the way · Ask for a full critique · Repeat a flow after a change · Plan for the unexpected · Learn from other products</sub> |
+| [Detach-ui](skills/detach-ui/README.md#english) | Set a visual style and carry it across every page<br><sub>Choose a style · Design and build a page · Compare a page with its design · Find the typeface in a picture · Choose between picture and code · Bring a page to life · Improve an existing screen · Show what to change on the page · Check your design document</sub> |
 | [Detach-design-system](skills/detach-design-system/README.md#english) | Score a design system and repair it<br><sub>Score and repair · Create and document · Check accessibility · Compare with Figma and watch for drift</sub> |
 | [Detach-icon](skills/detach-icon/README.md#english) | Create a matching set of icons<br><sub>Choose a style · Create or extend a set · Cut out and check · Animate an icon</sub> |
 | [Detach-html](skills/detach-html/README.md#english) | Present an idea or an offer on a page you can send<br><sub>Present a subject on one page · Show rather than explain · Send a file that opens anywhere</sub> |
@@ -150,7 +150,7 @@ For interviews, specs or a roadmap, see also [Detach-product-skills](https://git
 | Skill | What it's for |
 | --- | --- |
 | [Detach-taste](skills/detach-taste/README.md#english) | Turn your corrections into lasting rules<br><sub>Find your corrections · Choose and save the rules · Tidy up the rules</sub> |
-| [Detach-skill-creator](skills/detach-skill-creator/README.md#english) | Create a skill and check that it helps<br><sub>Create a skill · Find out whether it really helps · Review and repair a skill · Publish or sell a skill</sub> |
+| [Detach-skill-creator](skills/detach-skill-creator/README.md#english) | Create a skill and check that it helps<br><sub>Create a skill · Find out whether it really helps · Check that the right skill opens · Review and repair a skill · Publish or sell a skill</sub> |
 
 ### Examples
 

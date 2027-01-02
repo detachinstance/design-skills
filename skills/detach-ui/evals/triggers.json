@@ -20,5 +20,11 @@
   {"query": "Rewrite this paragraph in the style of our brand", "should_trigger": false},
   {"query": "télécharge toutes les images de ce site", "should_trigger": false},
   {"query": "le bandeau du haut est mou, renforce-le mais touche pas au reste", "should_trigger": true},
-  {"query": "the pricing section is too loud, tone it down", "should_trigger": true}
+  {"query": "the pricing section is too loud, tone it down", "should_trigger": true},
+  {"query": "what font is this on the poster? find me a free one that looks like it", "should_trigger": true},
+  {"query": "I want to click on the page and tell you what to change", "should_trigger": true},
+  {"query": "does our DESIGN.md still match the code?", "should_trigger": true, "right": ["detach-ui", "detach-design-system"]},
+  {"query": "quelles parties de la maquette on fait en image et lesquelles en code ?", "should_trigger": true},
+  {"query": "our iPhone app crashes when I open it", "should_trigger": false},
+  {"query": "Installe cette police sur mon Mac", "should_trigger": false}
 ]

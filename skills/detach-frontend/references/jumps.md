@@ -25,6 +25,8 @@ It opens the page on a phone screen and a desktop screen, with an empty cache. T
 
 Each line names what moved, not what pushed it. The culprit is usually above or beside. "Just before" lists what arrived at that moment: a clue to check in the code. The images show the screen before and after, with the moved elements outlined.
 
+It also gives the moment when the main content appeared (LCP) and the weight received while loading. Compare them only with a run on the same `--network`.
+
 CLS is the largest burst of unexpected movement: shifts less than one second apart, over five seconds at most. A page is good up to 0.1 and poor above 0.25 ([definition and thresholds](https://web.dev/articles/cls)). Those thresholds apply to three visits out of four from real people, so one run here is only an indication. A button that slips away as you press it deserves a fix even at 0.02.
 
 ## Find the cause

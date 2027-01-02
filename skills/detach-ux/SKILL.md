@@ -1,9 +1,9 @@
 ---
 name: detach-ux
-description: "Find the simplest way for people to finish a task in a website or app, before the screens are built or when a journey goes wrong. Use for: designing a new flow, shortening a sign-up or a checkout, finding where people get stuck, mistaken actions, lost work, errors and interruptions, reviewing a prototype, studying how other products handle the same task, checking that a past problem is solved. Not for colours, layout or code fixes that are already decided. — FR : Trouver le chemin le plus simple pour accomplir une tâche sur un site ou dans une application : nouveau parcours, inscription ou commande à raccourcir, blocages, erreurs de manipulation, travail perdu, relecture d’une maquette, étude de ce que font d’autres produits."
+description: "Find the simplest way for people to finish a task in a website or app, before the screens are built or when a journey goes wrong. Use for: a new flow, a shorter sign-up or checkout, where people get stuck, errors and lost work, a full critique with a score, a journey to save and try again after a change, how other products do it. Not for colours, layout or code fixes that are already decided. — FR : Trouver le chemin le plus simple pour accomplir une tâche sur un site ou dans une application : nouveau parcours, inscription ou commande à raccourcir, blocages, erreurs, travail perdu, critique complète avec une note, parcours à enregistrer et à refaire après un changement, étude d’autres produits."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Detach-ux
@@ -18,7 +18,9 @@ This skill decides what happens and in which order. It does not draw the screens
 | --- | --- | --- |
 | A new feature or a simpler journey | [The last scene](#1-write-the-last-scene), then [today's path](#2-look-at-todays-path) | One recommended journey, ready to build |
 | "What's wrong with this?" | [Walk through it](references/walkthrough.md) from the real entrance | Up to three problems with evidence, nothing changed |
+| A critique, a full review, a score, "better than last time?" | [Full critique](references/critique.md), with two or three [visitors](references/visitors.md) | Every problem in order, a score, a page to tick when there are several, nothing changed |
 | "Is it fixed?" | [Walk through it](references/walkthrough.md) with the same start, data and actions | A verdict for each earlier problem |
+| "Save this journey", "try it again" | [Saved journeys](references/saved-journeys.md) | One result compared with the last try, and a stop before anything that commits |
 | "How do others do it?" | [See how others do it](references/study-others.md) | One answer for this product, with its sources |
 | Screens that work | Settle the journey first, with one of the rows above | A [hand-over](references/hand-over.md) to whoever builds |
 | One small decision | The part of this page it touches | The answer and its effect on the next step |
@@ -90,7 +92,7 @@ Then return to the last scene. Remove every step, button, sketch, branch or reco
 
 ## Deliver
 
-Give only what changes a decision. There are four kinds of answer.
+Give only what changes a decision. The answer takes one of these forms.
 
 **A journey**, in this order:
 
@@ -101,6 +103,8 @@ Give only what changes a decision. There are four kinds of answer.
 Write the exact words of a button or message when a wrong word would mislead. Compare several journeys only if the user asks, or if a real trade-off needs a decision. Give them all the same last scene, then compare what each one costs people and the situation where each fails most easily. Two versions that differ only in appearance are one journey.
 
 **A review**: the verdict, then three problems at most. See [Walk through a journey](references/walkthrough.md#report).
+
+**A full critique**: the verdict, the score, what to fix first, then the page with the board and the plan. See [Full critique](references/critique.md#report).
 
 **A verification**: one verdict for each earlier problem, with what you saw this time. See [Check a past problem](references/walkthrough.md#check-a-past-problem).
 

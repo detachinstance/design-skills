@@ -46,6 +46,14 @@ Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au sk
 - Tester si le skill s’ouvre au bon moment et améliorer sa description<br><em>« Pourquoi mon skill ne se déclenche-t-il jamais ? »</em>
 - Tester la vigilance d’un agent qui évalue, avec un résultat volontairement mauvais
 
+#### Vérifier que le bon skill s’ouvre
+
+<img src="../../assets/exemples/detach-skill-creator-5.webp" alt="Trois demandes et le skill ouvert pour chacune. Les deux premiers choix sont bons, le troisième est mauvais." width="480">
+
+- Mélanger les demandes destinées à tous vos skills et compter les bons choix<br><em>« Pourquoi est-ce toujours le mauvais skill qui s’ouvre ? »</em>
+- Montrer quels skills sont confondus, et dans quel sens
+- Repérer les descriptions qui se ressemblent trop
+
 #### Relire et réparer un skill
 
 <img src="../../assets/exemples/detach-skill-creator-3.webp" alt="Trois défauts d’un skill, classés de bloquant à mineur." width="480">
@@ -99,6 +107,7 @@ Il vous faut Node.js 20 pour les outils de contrôle, sans autre logiciel à ins
 - Si votre agent ne peut pas lancer d’autres agents, il livre le skill comme « non prouvé », avec deux demandes à essayer vous-même.
 - Une comparaison demande plus de temps et de crédits qu’une demande classique. Pour un nouveau skill, elle porte sur au moins trois demandes.
 - Pour mesurer si un skill s’ouvre au bon moment, il faut envoyer chaque demande plusieurs fois dans de nouvelles séances : les outils calculent seulement les scores.
+- Pour vérifier que le bon skill s’ouvre, un agent répond à toutes les demandes à la suite. Confirmez les cas importants dans de nouvelles séances.
 - Les outils ont été testés sur Mac, mais pas encore sur Windows ni sur Linux.
 - La recherche de clés d’accès ne couvre ni les images, ni les archives, ni les anciennes versions du dépôt.
 - Pour la vente, votre agent conseille et planifie : il ne fournit ni code de paiement ni avis juridique.
@@ -148,6 +157,14 @@ Then talk to your agent as usual. It picks up the skill when your request calls 
 - Compare a new version with the old one
 - Test whether the skill opens at the right time, and improve its description<br><em>“Why does my skill never trigger?”</em>
 - Test how alert a judging agent is by slipping in a flawed result
+
+#### Check that the right skill opens
+
+<img src="../../assets/exemples/detach-skill-creator-5-en.webp" alt="Three requests and the skill opened for each one. The first two choices are right, the third is wrong." width="480">
+
+- Mix the requests meant for all your skills and count the right choices<br><em>“Why does the wrong skill keep opening?”</em>
+- Show which skills get mixed up, and in which direction
+- Find descriptions that are too much alike
 
 #### Review and repair a skill
 
@@ -202,6 +219,7 @@ You’ll need Node.js 20 for the checking tools, with nothing else to install an
 - If your agent can’t start other agents, it delivers the skill as “not proven”, with two requests for you to try yourself.
 - A comparison takes more time and credits than an ordinary request. For a new skill, it covers at least three requests.
 - To measure whether a skill opens at the right time, each request has to be sent several times in new sessions. The tools only work out the scores.
+- To check that the right skill opens, an agent answers all the requests in a row. Confirm the cases that matter in new sessions.
 - The tools have been tested on Mac, but not yet on Windows or Linux.
 - The search for access keys doesn’t cover images, archives or the repository’s past versions.
 - For selling, your agent advises and plans. It provides no payment code and no legal advice.

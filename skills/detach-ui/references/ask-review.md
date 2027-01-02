@@ -34,4 +34,4 @@ Otherwise go down the list. Turn "too tight" into a spacing, a size, a weight or
 
 Judge the thing as it is, with its purpose, its devices and its limits. Do not complete a proposal before comparing it. Say what you could not see: a guess is not an observation.
 
-Deliver the findings by order of harm, each with its place, its evidence and a suggestion. For several proposals, say what each suits and what it costs, then which you would choose. Then stop: no correction, no new direction, no widening of the subject.
+Deliver the findings by order of harm, each with its place, its evidence and a suggestion. For several proposals, say what each suits and what it costs, then which you would choose. Answer first the question that was asked, then keep the findings about it ahead of the others, even if another seems more serious: say so in one sentence. Try the main action once: a choice that shows no sign of being chosen does not appear on a photograph. Then stop: no correction, no new direction, no widening of the subject.

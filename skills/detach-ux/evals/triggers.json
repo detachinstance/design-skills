@@ -8,5 +8,16 @@
   {"query": "Passe ce bouton en vert", "should_trigger": false},
   {"query": "The menu overflows on iPhone, fix it", "should_trigger": false},
   {"query": "Écris le texte de la page d’accueil", "should_trigger": false},
-  {"query": "s’abonner prend dix secondes, se désabonner c’est l’enfer. tu peux comparer les deux ?", "should_trigger": true}
+  {"query": "s’abonner prend dix secondes, se désabonner c’est l’enfer. tu peux comparer les deux ?", "should_trigger": true},
+  {"query": "fais une critique complète de ma page de réservation avec une note", "should_trigger": true},
+  {"query": "score this checkout against nielsen, and is it better than last month?", "should_trigger": true},
+  {"query": "garde ce parcours “emprunter une perceuse” et refais-le après chaque mise en ligne", "should_trigger": true},
+  {"query": "rerun our saved sign up journey, we changed the form", "should_trigger": true},
+  {"query": "new users land on an empty dashboard and dont know what to do", "should_trigger": true},
+  {"query": "faut-il une visite guidée pour notre appli ?", "should_trigger": true},
+  {"query": "Write Playwright tests for the login page", "should_trigger": false},
+  {"query": "quel texte mettre quand la recherche ne donne rien ?", "should_trigger": false},
+  {"query": "Check our contrast and tell me if we meet WCAG AA", "should_trigger": false},
+  {"query": "donne une note à la cohérence de notre design system", "should_trigger": false},
+  {"query": "Critique this logo", "should_trigger": false}
 ]

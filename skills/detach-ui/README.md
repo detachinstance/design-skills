@@ -46,6 +46,27 @@ Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au sk
 - Créer des photos, illustrations ou personnages avec votre outil d’images
 - Recadrer, alléger et préparer les images pour le site
 
+#### Comparer une page à sa maquette
+
+<img src="../../assets/exemples/detach-ui-5.webp" alt="La maquette et la page en ligne, côte à côte. Trois écarts sont relevés : titre plus petit, prix absent, bouton déplacé." width="480">
+
+- Comparer la page à sa maquette, zone par zone<br><em>« Qu’est-ce qui diffère de ma maquette ? »</em>
+- Signaler ce qui manque, ce qui a bougé et ce qui a changé
+
+#### Retrouver la police d’une image
+
+<img src="../../assets/exemples/detach-ui-6.webp" alt="Le titre d’une affiche est comparé à trois polices. Righteous est la plus proche." width="480">
+
+- Trouver la police la plus proche de celle d’une affiche ou d’un logo<br><em>« Quelle police ressemble à celle de cette affiche ? »</em>
+- Indiquer si vous pouvez l’utiliser sur votre site, et la plus proche parmi les gratuites
+
+#### Choisir entre image et code
+
+<img src="../../assets/exemples/detach-ui-7.webp" alt="Trois parties d’une maquette sont numérotées. Le titre et le bouton seront codés, la cassette sera une image." width="480">
+
+- Proposer, pour chaque partie d’un dessin : image, code ou fichier existant<br><em>« Avant de coder ce dessin, montre-moi ce qui sera une image. »</em>
+- Vous laisser modifier ces choix sur une page avant de commencer
+
 #### Animer une page
 
 <img src="../../assets/exemples/detach-ui-3.webp" alt="Au fil du défilement, un burger entier se sépare en couches : pain, salade, fromage, steak." width="480">
@@ -71,6 +92,20 @@ Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au sk
 - Demander l’avis d’un agent qui n’a pas participé au travail
 - Réunir l’avant et l’après sur une même image
 - Surveiller la page pendant le travail et signaler chaque nouveau défaut dès qu’il apparaît<br><em>« Contrôle la page après chaque modification. »</em>
+
+#### Montrer les changements sur la page
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-ui-8.jpg"><img src="../../assets/exemples/detach-ui-8.webp" alt="On clique sur le prix pour écrire « Plus grand », puis on remplace le titre directement sur la page. Les deux remarques sont copiées." width="480"></picture>
+
+- Cliquer sur un élément de la page pour écrire une remarque<br><em>« Je veux te montrer sur la page ce qu’il faut changer. »</em>
+- Corriger un texte à l’endroit où il s’affiche
+- Copier toutes vos remarques en une fois pour les donner à votre agent
+
+#### Vérifier votre document de design
+
+<img src="../../assets/exemples/detach-ui-9.webp" alt="Le document et le site comparés : la couleur et l’arrondi diffèrent, la couleur du texte est la même." width="480">
+
+- Signaler les couleurs, les polices et les arrondis qui ne correspondent plus au code<br><em>« Notre DESIGN.md est-il encore à jour ? »</em>
 
 ### Ce qu’il contrôle
 
@@ -110,6 +145,8 @@ Il vous faut [Node.js 20](https://nodejs.org), [Playwright](https://playwright.d
 - Le contrôle après chaque modification est facultatif. Il ajoute quelques lignes aux réglages du projet, avec votre accord, et prend quelques secondes à chaque fois. Il surveille une page à la fois.
 - Votre agent ne génère aucune image payante sans votre accord : il vous indique d’abord leur nombre, ainsi que leur prix s’il le connaît.
 - Votre agent s’inspire d’un style sans en copier le logo, les textes ni les images.
+- Pour chercher une police, votre agent demande les polices candidates à Google Fonts. Votre image et son texte restent sur votre ordinateur.
+- L’outil pour montrer les changements s’ajoute à la version de travail de votre site, jamais à celle que voient vos visiteurs. Rien n’est modifié tant que vous n’avez pas donné la liste à votre agent.
 - Ce skill ne définit pas les étapes d’un parcours et ne corrige pas les bugs. Pour cela, utilisez [Detach-ux](../detach-ux/README.md#français) et [Detach-frontend](../detach-frontend/README.md#français).
 
 ### Licence
@@ -158,6 +195,27 @@ Then talk to your agent as usual. It picks up the skill when your request calls 
 - Create photos, illustrations or characters with your own image tool
 - Crop, compress and prepare images for the site
 
+#### Compare a page with its design
+
+<img src="../../assets/exemples/detach-ui-5-en.webp" alt="The design and the live page, side by side. Three differences are marked: a smaller title, a missing price and a button that moved." width="480">
+
+- Compare the page with its design, area by area<br><em>“What’s different from my design?”</em>
+- Point out what is missing, what moved and what changed
+
+#### Find the typeface in a picture
+
+<img src="../../assets/exemples/detach-ui-6-en.webp" alt="The title of a poster is compared with three typefaces. Righteous is the closest." width="480">
+
+- Find the closest typeface to the one on a poster or a logo<br><em>“What typeface looks like the one on this poster?”</em>
+- Say whether you can use it on your site, and which free one comes closest
+
+#### Choose between picture and code
+
+<img src="../../assets/exemples/detach-ui-7-en.webp" alt="Three parts of a design are numbered. The title and the button will be built in code, and the cassette will be a picture." width="480">
+
+- Suggest how to make each part of a drawing: picture, code or a file you already have<br><em>“Before you build this drawing, show me what will be a picture.”</em>
+- Let you change those choices on a page before the work starts
+
 #### Bring a page to life
 
 <img src="../../assets/exemples/detach-ui-3-en.webp" alt="As the page scrolls, a whole burger comes apart in layers: bun, lettuce, cheese, patty." width="480">
@@ -183,6 +241,20 @@ Then talk to your agent as usual. It picks up the skill when your request calls 
 - Get a second opinion from an agent that wasn’t involved
 - Put before and after together in one image
 - Watch the page during the work and report each new fault as soon as it appears<br><em>“Check the page after every change.”</em>
+
+#### Show what to change on the page
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-ui-8-en.jpg"><img src="../../assets/exemples/detach-ui-8-en.webp" alt="Someone clicks the price and writes “Bigger”, then rewrites the title right on the page. Both remarks are copied." width="480"></picture>
+
+- Click anything on the page to leave a remark<br><em>“I want to show you on the page what needs to change.”</em>
+- Correct the words right where they appear
+- Copy all your remarks at once and paste them to your agent
+
+#### Check your design document
+
+<img src="../../assets/exemples/detach-ui-9-en.webp" alt="The document compared with the site: the colour and the corners differ, the text colour is the same." width="480">
+
+- Point out colours, fonts and corners that no longer match the code<br><em>“Is our DESIGN.md still up to date?”</em>
 
 ### What it checks
 
@@ -222,6 +294,8 @@ You’ll need [Node.js 20](https://nodejs.org), [Playwright](https://playwright.
 - The check after every change is optional. It adds a few lines to the project’s settings, with your approval, and takes a few seconds each time. It watches one page at a time.
 - Your agent never generates paid images without your approval: it first tells you how many, and the price if it knows it.
 - Your agent takes inspiration from a style without copying its logo, text or images.
+- To look for a typeface, your agent requests the candidate fonts from Google Fonts. Your picture and its words stay on your computer.
+- The tool for showing changes goes into the working version of your site, never the one visitors see. Nothing changes until you give the list to your agent.
 - This skill doesn’t work out the steps of a flow or fix bugs. For that, use [Detach-ux](../detach-ux/README.md#english) and [Detach-frontend](../detach-frontend/README.md#english).
 
 ### Licence

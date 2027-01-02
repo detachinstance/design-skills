@@ -1,9 +1,9 @@
 ---
 name: detach-frontend
-description: "Fix or build the interface of a website or app in code, then check the result on screen. Use for: a button, form or page that misbehaves; overflow or a layout broken on phones; missing errors; data shown too early or out of date; slow pages; content that jumps while loading; trying a screen with difficult data (long names, zero, missing images) before release; components, styles, state, tests, menus, dialogs, animation; interface code review; French prices, dates, plurals and accents. Not for inventing a visual identity, or for work limited to servers, hosting or dependencies. — FR : Réparer ou construire l’interface d’un site ou d’une application, puis vérifier le résultat à l’écran : bouton, formulaire, page, menu ou animation qui marche mal, texte qui déborde, affichage cassé sur téléphone, page lente ou qui bouge toute seule, essai avec des données difficiles, relecture de code, prix, dates, pluriels et accents."
+description: "Fix or build the interface of a website or app in code, then check it on screen. Use for: a button, form, page, menu or animation that misbehaves; overflow or a layout broken on phones; slow pages; content that jumps; difficult data; a redesign that must lose no link or field; one report before publishing; components, styles, state, tests; interface code review; French prices, dates and accents. Not for inventing a visual identity, or for work limited to servers, hosting or dependencies. — FR : Réparer ou construire l’interface d’un site ou d’une application, puis vérifier à l’écran : bouton, formulaire, menu ou animation qui marche mal, texte qui déborde, affichage cassé sur téléphone, page lente ou qui bouge, données difficiles, refonte sans perdre un lien ni un champ, bilan avant de publier, relecture de code, prix, dates et accents."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
 ---
 
 # Detach-frontend
@@ -48,8 +48,15 @@ Enter by problem or by topic, depending on the request. Open one page per sympto
 | Try a screen with the hardest real data before release | [Difficult data](references/difficult-data.md) |
 | Add or tune movement | [Animation](references/animation.md) |
 | Write, repair or remove a test | [Tests](references/tests.md) |
+| Rework a screen people already use, or say what a finished rework lost | [Nothing lost in a redesign](references/nothing-lost.md), before the first edit |
 | Replace code, review a change | [Changing existing code](references/change.md) |
 | Text, prices, dates, sorting or input in French | [Interfaces in French](references/french-ui.md) |
+
+**The site is about to go online**
+
+| Request | Read |
+| --- | --- |
+| A whole view of a page, with marks and a plan, when somebody asks for one | [One report before publishing](references/before-publishing.md) |
 
 Before announcing a visible result, read [Checking on screen](references/check-on-screen.md).
 
@@ -57,6 +64,7 @@ Before announcing a visible result, read [Checking on screen](references/check-o
 
 - Follow the project's habits: its components, names, colours and way of testing.
 - Change what the task asks for. Mention the rest without fixing it.
+- Before reworking a screen people already use, record what it is wired to with `scripts/wiring.mjs --save`, and compare at the end. Once the old page is gone, a lost link or field name shows nowhere.
 - Keep the user's unfinished changes in the same files.
 - For a review, give the problems and their evidence, without editing files.
 - Never send a trial to a real service: sign-up, payment, email. Use a fake response.
@@ -72,6 +80,7 @@ node <skill folder>/scripts/check.mjs http://localhost:3000/page --long-text --s
 At three sizes, from 320 px, it looks for overflow, cut or overlapping text, covered or unnamed controls, missing images and neighbours that jump on hover. `✗` is a problem to look at; a note, such as two edges 3 px apart or a line of 120 characters, is open to discussion. Open the screenshots: it does not judge looks.
 
 - Before a release, or when the layout itself changed, add `--edges` (both sides of each breakpoint) and `--spacing` (wider text spacing). [Layout](references/layout.md) explains them.
+- Add `--access` for contrast, images without a description and clicks a keyboard cannot make, and `--dark` if the page has a dark version.
 - If Playwright is outside the project, give its folder with `--playwright`. Do not install it without agreement.
 - If the data arrives late, add `--pause 2000`.
 - If it cannot run, say so and check another way.

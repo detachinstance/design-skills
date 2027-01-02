@@ -11,6 +11,7 @@ import vm from 'node:vm'
 import { dataUrl, drawSheet, freshFolder, openBrowser, serve, stop } from './browser.mjs'
 import { closer } from './closer.mjs'
 import { look } from './look.mjs'
+import { parts } from './pictures.mjs'
 
 const HELP = `Usage: node shoot.mjs <page.html | folder | address> [more pages] [options]
 
@@ -34,6 +35,8 @@ Extra images
   --light             a light WebP copy, 1600 px at most, for a reviewer
   --thumb             quick half-size image without the checks
   --against <image>   next to a reference, with a map of the differences (first size only)
+  --zones "title=x,y,w,h; photo=…"  with --against: say which of these parts of the reference
+                      is the same, moved, in other colours, different or missing
 
 Movement
   --frames <n>        2 to 60 moments of the actions, with their time, on one sheet
@@ -150,12 +153,12 @@ const walk = async (page) => {
 }
 
 async function main() {
-  let o, inputs, groups, sizes
+  let o, inputs, groups, sizes, zones
   try {
     const read = parseArgs({ allowPositionals: true, options: {
       sizes: { type: 'string', default: 'desktop,phone' }, element: { type: 'string' }, scroll: { type: 'string' }, do: { type: 'string', multiple: true, default: [] },
       query: { type: 'string', default: '' }, states: { type: 'string' }, 'reduced-motion': { type: 'boolean' }, dark: { type: 'boolean' }, density: { type: 'string', default: '1' },
-      'no-text': { type: 'boolean' }, mark: { type: 'string' }, sheet: { type: 'boolean' }, light: { type: 'boolean' }, thumb: { type: 'boolean' }, against: { type: 'string' },
+      'no-text': { type: 'boolean' }, mark: { type: 'string' }, sheet: { type: 'boolean' }, light: { type: 'boolean' }, thumb: { type: 'boolean' }, against: { type: 'string' }, zones: { type: 'string', default: '' },
       frames: { type: 'string' }, entry: { type: 'boolean' }, video: { type: 'boolean' }, hold: { type: 'string', default: '1200' }, keyboard: { type: 'boolean' }, 'code-only': { type: 'boolean' },
       out: { type: 'string', default: 'shots' }, root: { type: 'string' }, 'wait-for': { type: 'string' }, pause: { type: 'string', default: '0' }, ignore: { type: 'string' },
       'allow-writes': { type: 'boolean' }, plan: { type: 'boolean' }, playwright: { type: 'string' }, json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } } })
@@ -173,6 +176,8 @@ async function main() {
     if (o.states && !/^[^=]+=.+/.test(o.states)) throw new Error('Write --states like tab=orders,invoices')
     if (o.scroll && !o.scroll.split(',').every((p) => /^\s*\d+(\.\d+)?%?\s*$/.test(p))) throw new Error('Write --scroll like 0,50%,1200')
     if (o.against && !existsSync(o.against)) throw new Error(`Reference not found: ${o.against}`)
+    zones = o.zones.split(';').map((z) => z.trim()).filter(Boolean).map((z) => { const m = z.match(/^(.+?)\s*=\s*(\d+)\s*,\s*(\d+)\s*,\s*([1-9]\d*)\s*,\s*([1-9]\d*)$/); if (!m) throw new Error(`Cannot read the zone "${z}". Write title=40,60,500,120`); return { name: m[1], area: m.slice(2).map(Number) } })
+    if (zones.length && !o.against) throw new Error('--zones goes with --against')
     if (o.entry && !o.frames && !o.video) throw new Error('--entry goes with --frames or --video')
   } catch (e) { stop(`${e.message}\nSee --help.`) }
   if (!inputs.length) stop(HELP)
@@ -349,6 +354,10 @@ async function main() {
             }, [dataUrl(o.against), dataUrl(join(out, plain))])
             entry.images.push(save(`${base}-against.png`, Buffer.from(r.png, 'base64')))
             entry.against = { 'different pixels, %, by ninth of the image': [r.zones.slice(0, 3), r.zones.slice(3, 6), r.zones.slice(6)], 'height difference, px': r.gap, ...(r.same && { 'identical from the top, px': r.same.top, 'identical from the bottom, px': r.same.end }) }
+            if (zones.length) {
+              entry.zones = await lab.evaluate(parts, [dataUrl(o.against), dataUrl(join(out, plain)), zones])
+              for (const z of entry.zones) if (z.verdict.startsWith('missing')) fault(`part ${z.verdict}`, z.name)
+            }
           }
         }
         for (const e of errors) fault('script error', e)
@@ -387,6 +396,7 @@ async function main() {
         if (r.unjudged) console.log(`  · ${r.unjudged} text(s) on a picture or a gradient: judge the contrast by eye`)
         if (r.blocked.length) console.log(`  Requests blocked, the page may be incomplete: ${r.blocked.join(', ')}`)
         if (r.against) console.log(`  Difference map: ${JSON.stringify(r.against)}`)
+        for (const z of r.zones ?? []) console.log(`  ${z.name}: ${z.verdict}${z.by ? ` by ${z.by[0]} px across, ${z.by[1]} px down` : ''}${z.likeness === undefined ? '' : `, ${z.likeness} % alike in place`}`)
       }
       console.log(`\n${faults ? '✗ is a fault to correct. ' : 'No fault among the points checked. '}· is a habit to question. Now open the images: only eyes can judge the rest.`)
     }

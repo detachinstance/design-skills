@@ -12,6 +12,8 @@
 | "It moves when I try to click" | Layout shifts (CLS) |
 | "I click and nothing happens" | The response to interactions (INP) |
 
+`scripts/jumps.mjs` gives the first two on a slowed network, not the third.
+
 Measure before and after under the same conditions: production build, slowed network and processor, empty cache. Repeat, because a single measurement varies too much. A fast development machine hides almost everything.
 
 ## The main content

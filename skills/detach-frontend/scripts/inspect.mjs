@@ -112,10 +112,16 @@ export function inspect({ ignore = '', align = true } = {}) {
     report('problem', 'covered control', e, `by ${name(above)}`)
   }
 
-  // A grid or flex child that leaves its parent, even when it stays inside the page.
+  // A field on top of the next one: often width 100% plus its own padding.
+  const fields = controls.filter((e) => e.matches('input,select,textarea') && !pinned(e)).map((e) => [e, e.getBoundingClientRect()])
+  fields.forEach(([e, a], i) => {
+    for (const [f, b] of fields.slice(i + 1)) if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2) { report('problem', 'overlapping fields', e, `with ${name(f)}${f.name ? ` ${f.name}` : ''}, by ${Math.round(Math.min(a.right, b.right) - Math.max(a.left, b.left))} px. Look at box-sizing`); break }
+  })
+
+  // A grid or flex child, or a field, that leaves its parent, even when it stays inside the page.
   for (const e of all) {
     const p = e.parentElement, s = style(e)
-    if (!/grid|flex/.test(style(p).display) || !/static|relative/.test(s.position) || s.transform !== 'none' || parseFloat(s.marginRight) < 0 || parseFloat(s.marginLeft) < 0 || style(p).overflowX !== 'visible') continue
+    if (!(/grid|flex/.test(style(p).display) || (e.matches('input,select,textarea') && style(p).display === 'block')) || !/static|relative/.test(s.position) || s.transform !== 'none' || parseFloat(s.marginRight) < 0 || parseFloat(s.marginLeft) < 0 || style(p).overflowX !== 'visible') continue
     const extra = e.getBoundingClientRect().right - p.getBoundingClientRect().right
     if (extra > 4) report('note', 'leaves its container', e, `${Math.round(extra)} px to the right of ${shortName(p)}`)
   }

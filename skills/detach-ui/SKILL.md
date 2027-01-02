@@ -1,9 +1,9 @@
 ---
 name: detach-ui
-description: "Choose the look of a website, app or component and hold it from the first screen to the last. Use for: designing a new page or component, giving a dull interface some character, making one section bolder or calmer, comparing visual directions side by side, trying several versions of one component in the real app, redesigning or tidying an existing screen, adapting it to phones, copying a design faithfully, studying a style they like and applying its spirit, reviewing a design from screenshots, bringing scattered screens back together. Not for deciding the steps of a journey, for a small change already described exactly, or for bugs. — FR : Choisir l’apparence d’un site, d’une application ou d’un composant et la tenir sur tous les écrans : nouvelle page, interface sans caractère, section à renforcer ou à calmer, directions à comparer, versions d’un composant à essayer, refonte, version téléphone, reproduction d’une maquette, style aimé à étudier, avis sur un design, écrans à harmoniser."
+description: "Choose the look of a website, app or component and hold it from the first screen to the last. Use for: a new page or component, a dull interface, one section to make bolder or calmer, visual directions or versions of a component to compare, a redesign, a phone version, a design to copy faithfully, a style they like to study, a review from screenshots, the typeface of a picture, remarks made on a running page, scattered screens to bring together. Not for the steps of a journey, a small change already described exactly, or bugs. — FR : Choisir l’apparence d’un site, d’une application ou d’un composant et la tenir sur tous les écrans : nouvelle page, interface sans caractère, section à renforcer ou à calmer, directions ou versions à comparer, refonte, version téléphone, maquette à reproduire, style à étudier, avis sur un design, police d’une image à retrouver, remarques posées sur la page, écrans à harmoniser."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Detach-ui
@@ -18,7 +18,7 @@ A change to an existing screen rarely needs more than this page. A landing page 
 
 Settle this first. It decides the rest.
 
-**Nothing.** "What do you think of it?" is answered with findings: [Asking for a review](references/ask-review.md). "Our rules contradict each other" is answered with a list and a proposal: [The design document](references/design-document.md). No file moves.
+**Nothing.** "What do you think of it?" is answered with findings: [Asking for a review](references/ask-review.md). "What is missing compared with the design?" is answered part by part, with distances: [Compare](references/image-first.md#compare). "Our rules contradict each other" or "does our document still match the code?" is answered with a list and a proposal: [The design document](references/design-document.md). "Which typeface is this?" is answered with a name, how sure you are, and what can be used: [From the picture to the site](references/tools.md#from-the-picture-to-the-site). No file moves.
 
 **One thing, already described.** This label, that colour, this space. Change it and finish. If a colour, a space or a style moved, look at it and its neighbours first. "It feels off" describes nothing yet: treat it as a request to improve.
 
@@ -29,6 +29,7 @@ Settle this first. It decides the rest.
 - Something they like, "in that spirit": a site, a poster, a film. Measure it, keep a few principles, and prove them on their subject without copying: [Studying a style](references/study-style.md). It also covers "copy this brand's site for my shop".
 - A screenshot of their own design to copy: your taste is not requested. "Copy exactly" in [Layout and screens](references/layout.md), then build.
 - An approved prototype to turn into the product: it sets the look, not the code. Rebuild it with the project's components and variables. Do not embed it, paste its styles or add a second library for the same job.
+- Remarks on a running page, "this block here", or words they want to correct themselves: let them point at it, [Pointing at the page](references/point.md).
 - A single word such as "simplify", "polish", "bolder", "calmer" or "phone", or only the name of this skill: [Short requests](references/goals.md).
 
 **Everything.** A new page, a new interface, a full redesign: follow the path below. For one component to make remarkable, follow it at that scale: one lead, one colour taken from it, the effort on the moment of the main action. If the user wants to compare, add [Directions](references/directions.md): their number, or three.

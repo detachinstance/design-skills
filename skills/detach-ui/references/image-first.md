@@ -46,6 +46,22 @@ A landing page is a computer page seen from top to bottom. It is neither a phone
 
 Open each result at the size of the real screen. Check the content, the idea, the order of importance, the reading, and that it can be coded. For a new attempt, name one main problem, what must stay, and the one thing you change. Grain and glows do not repair a design.
 
+## Picture or code
+
+Before building a drawing with several pictures, let the user decide what each part becomes. It prevents two bad surprises: a painting imitated with shapes in code, and a picture that contains text nobody can translate.
+
+Suggest for each part: **code** for text, controls, charts, flat shapes and anything that changes; **picture** for light, texture, people, objects and painted matter; **existing** for a logo or photo they already have; **drop** for what the drawing invented. A frame and the view inside it are two parts if one of them moves or changes. Then:
+
+```sh
+node <skill>/scripts/parts.mjs parts.json
+```
+
+`--help` shows the file to write. The page numbers the parts on the drawing, puts the open questions first and gives a sentence to copy back. Each new picture says what it costs. Their answers also approve that number of pictures, not more. For a second round, mark what they accepted as `agreed` and keep their remarks apart from your new proposals.
+
+Skip this page when the drawing has one picture or none: one sentence is enough.
+
+If the lettering matters and its typeface is unknown, `typeface.mjs` finds a near one: [Tools](tools.md#typefacemjs).
+
 ## From image to page
 
 The image guides style, colours and proportions. It is not a plan to trace. Never put the whole image behind the page, and do not fix everything with absolute positions to reproduce its squeezed gaps and false letters.
@@ -74,7 +90,7 @@ False letters, wrong characters and invented slogans become real text in the pro
 node <skill>/scripts/shoot.mjs page.html --sizes 1536x1024 --against design.png --out shots
 ```
 
-Use the size the image represents, and look at both. What is usually lost:
+Use the size the image represents, and look at both. If you were only asked what differs, answer with a list and change nothing: what is missing, what moved and by how much, what has another colour or size. A spelling mistake in an approved design is not copied: write the right word and tell the user. Name the parts that must survive with `--zones`, to learn which one is missing or moved rather than how many pixels differ: [Parts of a drawing](tools.md#parts-of-a-drawing). Keep the approved image untouched: compare with that file, never with a version edited since. What is usually lost:
 
 - **The light.** A veil laid over a bright sky turns it grey. Make the menu readable with dark letters or a solid button. Light text needs a local, gentle darkening behind it, and a measured contrast.
 - **The edges.** A subject that left by the bottom now floats in the middle like a sticker, or `object-fit: cover` cuts it. Prepare the background in the ratio of its container.

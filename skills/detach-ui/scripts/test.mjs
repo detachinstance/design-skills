@@ -1,5 +1,6 @@
-// Tries the scripts on small pages with known faults. Usage: node test.mjs [--playwright <folder>]
-import { spawnSync } from 'node:child_process'
+// Tries the scripts on small pages with known faults. Usage: node test.mjs [--playwright <folder>] [--part <name>]
+// Without --part, the independent parts run at the same time.
+import { spawn, spawnSync } from 'node:child_process'
 import { createServer } from 'node:http'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -9,6 +10,12 @@ import { openBrowser } from './browser.mjs'
 import { readActions, scriptErrors } from './shoot.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url)), at = process.argv.indexOf('--playwright'), extra = at > 0 ? process.argv.slice(at, at + 2) : []
+const PARTS = ['sees-1', 'sees-2', 'sees-3', 'shoot', 'first', 'pages'], only = process.argv[process.argv.indexOf('--part') + 1 || 1e9]
+if (!only) {
+  const codes = await Promise.all(PARTS.map((p) => new Promise((ok) => { let text = ''; const c = spawn(process.execPath, [fileURLToPath(import.meta.url), '--part', p, ...extra]); for (const s of [c.stdout, c.stderr]) s.on('data', (d) => { text += d }); c.on('close', (code) => { console.log(`\n${p}\n${text.trim()}`); ok(code) }) })))
+  process.exit(codes.some(Boolean) ? 1 : 0)
+}
+if (!PARTS.includes(only)) { console.error(`Parts: ${PARTS.join(', ')}`); process.exit(2) }
 const dir = mkdtempSync(join(tmpdir(), 'detach-ui-test-'))
 let bad = 0
 const check = (name, ok, seen = '') => { if (!ok) bad++; console.log(`${ok ? '✓' : '✗'} ${name}${ok ? '' : '  → ' + JSON.stringify(seen).slice(0, 400)}`) }
@@ -20,12 +27,17 @@ const shoot = (file, ...args) => { const r = run('shoot.mjs', file, '--json', '-
 const types = (r, kind) => r.report.flatMap((e) => e[kind].map((f) => f.type)).sort().join(',')
 
 try {
+  let r
+  const size = (f) => { const b = readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)] }
+  if (only === 'shoot') {
   // Without a browser
   check('actions: name, quotes, several', JSON.stringify(readActions('menu open: click text="a; b"; fill "form .n" Ada L; key Escape')) === JSON.stringify({ label: 'menu open', steps: [{ verb: 'click', raw: 'click text="a; b"', target: 'text="a; b"' }, { verb: 'fill', raw: 'fill "form .n" Ada L', target: 'form .n', value: 'Ada L' }, { verb: 'key', raw: 'key Escape', target: 'Escape' }] }), readActions('menu open: click text="a; b"; fill "form .n" Ada L; key Escape'))
   for (const wrong of ['press .x', 'fill .x', 'wait soon', 'drag .x 4']) { let told = false; try { readActions(wrong) } catch { told = true } check(`actions: "${wrong}" refused`, told) }
   put('syntax.html', '<script>let a = 1</script>\n<script type="application/json">{"no": </script>\n<script>let b = = 2</script><script type="module">import x from "./x.js"; await x()</script>')
   check('scripts of a page read without a browser', scriptErrors(join(dir, 'syntax.html')).length === 1, scriptErrors(join(dir, 'syntax.html')))
   for (const [name, args] of [['unknown size', ['--sizes', 'giant']], ['missing page', ['none.html']], ['unknown option', ['--nope']]]) check(`shoot: ${name} stops with 2`, run('shoot.mjs', 'syntax.html', ...args).code === 2)
+
+  }
 
   // What the page inspector sees: [name, body, css, faults, habits, language]
   const card = '<div class="c"><p>Some words here</p></div>'
@@ -52,16 +64,16 @@ try {
     ['two languages', '<h2>Repair your lamp with the experts</h2>', '', '', 'two languages', 'fr'],
     ['only on hover', '<div class="c">Row <button>Delete</button></div>', '.c button{opacity:0}.c:hover button{opacity:1}', 'still invisible', 'only on hover'],
   ]
-  for (const [name, body, css, faults, habits, lang] of cases) {
+  if (only.startsWith('sees')) for (const [name, body, css, faults, habits, lang] of cases.filter((_, i) => i % 3 === only.at(-1) - 1)) {
     const r = shoot(put('case.html', page(body, css, lang)), '--sizes', 'phone')
     check(`sees: ${name}`, types(r, 'faults') === faults && types(r, 'habits') === habits && r.code === (faults ? 1 : 0), [r.code, types(r, 'faults'), types(r, 'habits'), r.report.length ? '' : r.text])
   }
 
+  if (only === 'shoot') {
   // What it photographs
   put('site.html', page('<h1>Lamps</h1><button>Open</button><p class="more" hidden>Opened</p><a href="#x" class="bare">Link</a><form method="post" action="/send"><button class="send">Send</button></form><div style="height:2000px"></div><p>End</p>', 'button{font:inherit;padding:12px}.bare:focus{outline:none}h1{transition:transform .5s}.go{transform:translateY(20px)}').replace('</body>', '<script>document.querySelector("button").onclick=()=>{document.querySelector(".more").hidden=false;document.querySelector("h1").className="go"}</script></body>'))
-  let r = shoot('site.html', '--sizes', 'desktop,phone:full', '--no-text', '--light', '--mark', '1=h1', '--sheet', '--scroll', '0,100%')
+  r = shoot('site.html', '--sizes', 'desktop,phone:full', '--no-text', '--light', '--mark', '1=h1', '--sheet', '--scroll', '0,100%')
   check('sizes, positions and extra images', r.code === 0 && ['site-desktop-at-0.png', 'site-desktop-at-100pc-no-text.png', 'site-phone-full-at-0-marked.png', 'site-desktop-at-0-light.webp', 'sheet.png', 'sheet-no-text.png'].every((f) => existsSync(join(r.folder, f))), r.report.length ? r.report.map((e) => e.images) : r.text)
-  const size = (f) => { const b = readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)] }
   check('full page is taller than the screen', size(join(r.folder, 'site-phone-full-at-0.png'))[1] > 2000)
   r = shoot('site.html', '--sizes', 'phone', '--do', 'opened: click text=Open; waitfor .more', '--do', 'click .absent', '--frames', '5')
   check('actions: one image each, a failed one is told', r.code === 1 && r.report.length === 2 && !r.report[0].faults.length && types(r, 'faults') === 'action failed', r.report.map((e) => e.faults))
@@ -97,6 +109,35 @@ try {
   put('edit.html', page('<p style="font-size:9px">Old fault</p><p style="color:#ccc">New fault</p>')); const loud = hook('PostToolUse')
   check('after an edit: only the new fault', calm.status === 0 && !calm.stdout && loud.status === 2 && /weak contrast/.test(loud.stderr) && !/tiny/.test(loud.stderr), [calm, loud])
 
+  }
+
+  if (only === 'first') {
+  // Parts of a drawing
+  const drawn = (title, photo, bar) => page(`<h1 style="position:absolute;left:${title}px;top:40px;margin:0;font-size:60px">Lamps</h1><div style="position:absolute;left:600px;top:200px;width:300px;height:300px;${photo}"></div><div style="position:absolute;left:100px;top:600px;width:300px;height:80px;font-size:50px;color:#fff;background:${bar}">Book</div>`)
+  const wood = 'background:repeating-linear-gradient(60deg,#a63 0 30px,#fd9 30px 70px)'; put('model.html', drawn(40, wood, '#060')); const model = shoot('model.html', '--sizes', 'desktop')
+  put('made.html', drawn(160, '', '#a00'))
+  const zoned = (f) => shoot(f, '--sizes', 'desktop', '--against', join(model.folder, 'model-desktop.png'), '--zones', 'title=40,40,200,70; photo=600,200,300,300; button=100,600,300,80')
+  r = zoned('model.html'); check('parts: the same', r.code === 0 && r.report[0].zones.every((z) => z.verdict === 'same'), r.report[0]?.zones ?? r.text)
+  r = zoned('made.html'); check('parts: moved, missing, other colours', r.code === 1 && r.report[0].zones.map((z) => z.verdict).join() === 'moved,missing,other colours' && Math.abs(r.report[0].zones[0].by[0] - 120) < 8, r.report[0]?.zones ?? r.text)
+
+  const over = (sticker, word) => page(`<div style="position:absolute;left:600px;top:100px;width:400px;height:400px;${wood}"></div>${sticker ? '<div style="position:absolute;left:520px;top:400px;width:180px;height:180px;border-radius:50%;background:#d22;color:#fff;font-size:30px;padding:60px 30px">Ready</div>' : ''}<p style="position:absolute;left:60px;top:800px;width:1230px;margin:0;border-top:2px solid;display:flex;justify-content:space-between"><span>Repairs ${word} 1987</span><span>12 Mill Street</span><span>Thursday to Saturday</span></p>`)
+  put('over.html', over(true, 'sinse')); const laid = shoot('over.html', '--sizes', 'desktop'); put('over.html', over(false, 'since'))
+  r = shoot('over.html', '--sizes', 'desktop', '--against', join(laid.folder, 'over-desktop.png'), '--zones', 'sticker=520,400,180,180; footer=60,800,1230,40; photo=720,100,280,290')
+  check('parts: gone from over a photo, one letter corrected', r.report[0]?.zones.map((z) => z.verdict).join() === 'missing or replaced,same,same', r.report[0]?.zones ?? r.text)
+
+  // A document and the code
+  mkdirSync(join(dir, 'src')); put('src/a.css', '@import url("https://fonts.googleapis.com/css2?family=Lato");:root{--ink:#111;--gap:1rem;--ground:#FFF}.dark{--ground:#000}p{color:#e5004f}a{color:#e5004f}b{color:rgb(229 0 79);font-family:"Lato",serif}')
+  put('D1.md', '| `--ink` | #111111 |\n| `--gap` | 16px |\nGround `--ground` #000. Accent #e5004f. Font: Lato.'); put('D2.md', '`--ink`: #222\n`--gone`: 4px\nAccent #00ff00')
+  r = run('drift.mjs', 'D1.md', 'src'); check('document: agrees', r.code === 0, r.text)
+  r = run('drift.mjs', 'D2.md', 'src', '--json'); check('document: contradictions and absences', r.code === 1 && JSON.parse(r.out).findings.map((f) => f.subject).join() === '--ink,--gone,#00ff00,#e5004f,Lato', r.text)
+
+  mkdirSync(join(dir, 'src2')); put('src2/a.css', '@font-face{font-family:"Lora";src:url(l.woff2)} body{font-family:"Lora"} label{font-family:"Karla"} p{font-family:Georgia} .a{border-radius:12px;box-shadow:0 2px 9px #0003} .b{border-radius:6px} .c{border-radius:999px}')
+  put('D3.md', 'Lora, Karla, Georgia.\nCorners: 6px.\nNever a shadow.'); r = run('drift.mjs', 'D3.md', 'src2', '--json'); check('document: font never loaded, corners, shadow', JSON.parse(r.out).findings.map((f) => f.subject).join() === 'Karla,corners,shadow', r.text)
+
+  }
+
+  if (only === 'pages') {
+  put('model.html', page('<h1>Lamps</h1>')); const model = shoot('model.html', '--sizes', 'desktop')
   // Comparison page
   mkdirSync(join(dir, 'd')); put('d/a.html', page('<h1>One</h1>').replace('Test', 'The drawer')); put('d/b.html', page('<h1>Two</h1>').replace('Test', '</script>'.replaceAll('<', '&lt;')))
   r = run('compare.mjs', 'd', '--title', 'Round 1', '--language', 'fr'); check('compare: a folder', r.code === 0 && existsSync(join(dir, 'd', 'compare.html')), r.text)
@@ -129,6 +170,32 @@ try {
       check('switcher: address, keys, replay, typing, fold, removal', first === 'Two' && second === 'One,?version=1' && typing === 'Two' && seen === 'Menu0,Panel0,Panel1,Menu0' && wide <= 360 && folded.join() === 'Versions' && left !== 'DIV', [first, second, typing, seen, wide, folded, left])
     } finally { server.close() }
 
+    // Pointing at the page
+    const pointed = createServer((q, a) => { const js = q.url.startsWith('/pointer.js'); a.setHeader('content-type', js ? 'text/javascript' : 'text/html'); a.end(js ? readFileSync(join(here, '../assets/pointer.js')) : page('<main><h1>Old title</h1><a id="go" href="/elsewhere">Book</a></main><script type="module">import { pointer } from "./pointer.js"; window.stop = pointer()</script>')) })
+    await new Promise((ok) => pointed.listen(0, '127.0.0.1', ok))
+    try {
+      const p4 = await browser.newPage({ viewport: { width: 360, height: 700 } }), home = `http://127.0.0.1:${pointed.address().port}/`
+      await p4.goto(home); await p4.evaluate(() => { window.node = document.querySelector('h1').firstChild })
+      await p4.getByRole('button', { name: 'Edit the words' }).click(); await p4.locator('h1').click(); await p4.keyboard.press('ControlOrMeta+A'); await p4.keyboard.type('New title'); await p4.keyboard.press('Enter')
+      const kept = await p4.evaluate(() => document.querySelector('h1').firstChild === window.node && !document.querySelector('h1').hasAttribute('contenteditable'))
+      await p4.getByRole('button', { name: 'Point' }).click(); await p4.locator('#go').click(); await p4.getByLabel('What should change here?').fill('Bigger'); await p4.getByRole('button', { name: 'Keep' }).click()
+      await p4.reload(); await p4.getByRole('button', { name: 'Copy (2)' }).click(); const told = await p4.getByRole('status').textContent()
+      await p4.evaluate(() => stop()); await p4.locator('#go').click(); await p4.waitForURL('**/elsewhere')
+      check('pointer: words, remark, kept after reload, no link followed, removal', kept && /1\. .*h1.*replace the words “Old title” with “New title”/.test(told) && /2\. #go “Book”, \d+ × \d+: Bigger/.test(told), [kept, told])
+    } finally { pointed.close() }
+
+    // Picture or code
+    writeFileSync(join(dir, 'parts.json'), JSON.stringify({ title: 'Home', drawing: join(model.folder, 'model-desktop.png'), parts: [{ name: 'Logo', area: [0, 0, 50, 50], make: 'existing', agreed: true }, { name: 'Photo', area: [600, 200, 300, 300], make: 'picture', cost: '1 image' }] }))
+    r = run('parts.mjs', 'parts.json'); const p5 = await browser.newPage({ viewport: { width: 360, height: 800 } }); await p5.goto('file://' + join(dir, 'parts.html'))
+    await p5.getByLabel('Code').first().check(); await p5.getByLabel('Remark').first().fill('CSS is enough'); await p5.getByRole('button', { name: 'Copy my answers' }).click()
+    const answers = await p5.locator('#said').textContent(); check('parts page: open ones first, choice and remark', /1\. Photo: code \(changed\)\. CSS is enough\n2\. Logo: existing file/.test(answers) && await p5.evaluate(() => document.documentElement.scrollWidth <= 360), [r.text, answers])
+    writeFileSync(join(dir, 'bad.json'), JSON.stringify({ drawing: 'no.png', parts: [{ name: 'A', make: 'magic' }] })); r = run('parts.mjs', 'bad.json', '--out', 'no.html'); check('parts page: all mistakes at once', r.code === 2 && (r.text.match(/✗/g) ?? []).length === 3, r.text)
+
+    // A typeface of this computer, recognised without the network
+    const p6 = await browser.newPage({ viewport: { width: 500, height: 100 } }); await p6.setContent('<body style="margin:0;font:700 50px Georgia;padding:10px;color:#fff;background:#135">Repaired</body>'); await p6.screenshot({ path: join(dir, 'word.png') })
+    const known = await p6.evaluate(() => { const g = document.createElement('canvas').getContext('2d'), w = (f) => { g.font = `50px ${f}`; return g.measureText('Repaired').width }; return w('Georgia, monospace') !== w('monospace') && w('Arial, monospace') !== w('monospace') })
+    if (known) { r = run('typeface.mjs', 'word.png', '--text', 'Repaired', '--installed', '--try', 'Arial:700, Courier New:700, Georgia:700, Nowhere', '--json', ...extra); let j = {}; try { j = JSON.parse(r.out) } catch { /* told */ } check('typeface: the right one first, the absent one told', j.closest?.[0].family === 'Georgia' && j.closest[0].likeness > 85 && j.absent.length === 2, r.text) } else console.log('- typeface: Georgia or Arial is not on this computer, not tried')
+
     // Images
     const p2 = await browser.newPage({ viewport: { width: 800, height: 400 } })
     await p2.setContent('<style>body{margin:0;background:linear-gradient(90deg,#ff0000 50%,#0000ff 50%)}</style>'); await p2.screenshot({ path: join(dir, 'two.png') })
@@ -141,6 +208,7 @@ try {
   mkdirSync(join(dir, 'into')); run('image.mjs', 'join', 'two.png', 'two.png', '--out', 'into', ...extra); check('join: into a folder', existsSync(join(dir, 'into', 'joined.png')))
   r = run('measure-style.mjs', '--test', ...extra); check('measure-style: its own test', r.code === 0, r.text.split('\n').filter((l) => l.startsWith('✗')))
   check('join: same scale, same zone', r.code === 0 && size(join(dir, 'joined.png')).join() === '672,304', [r.text, existsSync(join(dir, 'joined.png')) && size(join(dir, 'joined.png'))])
+  }
 } finally { rmSync(dir, { recursive: true, force: true }) }
 console.log(bad ? `\n${bad} to look at` : '\nAll good')
 process.exitCode = bad ? 1 : 0

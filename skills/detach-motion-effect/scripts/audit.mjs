@@ -3,7 +3,7 @@
 
 /** Runs in the page: lists the controls worth trying, always in the same order. */
 const controls = () => {
-  const shown = (e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && e.getClientRects().length > 0
+  const shown = (e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && e.getClientRects().length > 0 && !window.__sight.outside(e)
   const name = (e) => (e.ariaLabel || e.innerText || e.title || e.id || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 40)
   const opens = /menu|more|plus|open|ouvr|settings|réglage|options|filter|filtr|share|partag|search|recherch|preview|aperçu|details?|détails?|⋯|…/i
   const leaves = /log ?out|sign ?out|déconnex|quitter/i
@@ -30,7 +30,7 @@ const controls = () => {
 
 /** Runs in the page: remembers what is visible, then finds what has appeared. */
 const eye = () => {
-  const shown = (e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && e.offsetWidth > 8 && e.offsetHeight > 8
+  const shown = (e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && e.offsetWidth > 8 && e.offsetHeight > 8 && !e.closest('[inert]') && !window.__sight.outside(e)
   const all = () => [...document.body.querySelectorAll('*')]
   let before = new Set()
   const face = (e) => { if (!e.isConnected || !e.checkVisibility()) return 'gone'; const r = e.getBoundingClientRect(), s = getComputedStyle(e); return [r.x, r.y, r.width, r.height].map(Math.round) + s.opacity + s.clipPath }
@@ -61,6 +61,7 @@ const eye = () => {
         gap: Math.round(Math.hypot(Math.max(0, r.x - t.right, t.x - r.right), Math.max(0, r.y - t.bottom, t.y - r.bottom))), box: [r.x, r.y, r.width, r.height], faces: eyes.faces,
       }
     },
+    closer: () => [...eyes.panel.querySelectorAll('button, [role=button]')].find((b) => /close|fermer|dismiss|cancel|annuler|^[×✕x]$/i.test((b.ariaLabel || b.innerText || b.title).trim())),
     // After closing: does something unseen still catch the pointer or the Tab key?
     ghost([x, y, w, h]) {
       const p = eyes.panel; if (!p.isConnected || p.matches('details')) return null
@@ -113,11 +114,11 @@ export async function audit(t, { limit = 14, out } = {}) {
   const button = (page, i) => page.locator(`[data-film-try="${i}"]`)
   const press = async (page, i) => { await page.evaluate(() => window.__film.mark()); await button(page, i).click({ timeout: 3000 }) }
   const at = (page, i) => page.evaluate((i) => window.__eye.state(document.querySelector(`[data-film-try="${i}"]`)), i)
-  const exits = async (page, i, way) => way === 'Escape' ? page.keyboard.press('Escape') : way === 'button' ? button(page, i).click({ timeout: 1500 }) : page.mouse.click(4, 4)
+  const exits = async (page, i, way) => way === 'Escape' ? page.keyboard.press('Escape') : way === 'button' ? button(page, i).click({ timeout: 1500 }) : way === 'inside' ? (await page.evaluateHandle(() => window.__eye.closer())).asElement()?.click({ timeout: 1500 }) : page.mouse.click(4, 4)
 
   // The page itself.
   let { ctx, page } = await ready(false)
-  const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  const rest = await t.list(page), errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
   const list = await page.evaluate(controls)
   const untried = [...list.filter((c) => c.kind === 'button').map((c) => `button "${c.name}"`), ...await page.evaluate(() => [...document.querySelectorAll('input[type=range], [role=slider]')].filter((e) => e.checkVisibility()).map((e) => `slider "${e.ariaLabel || e.labels?.[0]?.innerText || e.id || 'no name'}"`))]
   for (const s of await page.evaluate(sheets)) say('note', s, 'style sheet')
@@ -135,6 +136,9 @@ export async function audit(t, { limit = 14, out } = {}) {
     await page.mouse.move(1, 1); await page.mouse.up(); await page.waitForTimeout(60)
   }
   await ctx.close()
+  ;({ ctx, page } = await ready(true))
+  for (const e of await t.lost(page, rest)) say('problem', t.LOST, e)
+  await ctx.close()
 
   untried.push(...list.filter((c) => c.kind !== 'button').slice(limit).map((c) => `"${c.name}"`))
   for (const c of list.filter((c) => c.kind !== 'button').slice(0, limit)) {
@@ -147,14 +151,14 @@ export async function audit(t, { limit = 14, out } = {}) {
       if (quick) await page.evaluate(() => window.__eye.count())
       await t.quiet(page)
       const opening = await t.result(page)
-      for (const [level, type, where] of t.faults(opening.seen)) say(level, type, where)
+      for (const [level, type, where] of [...t.faults(opening.seen), ...t.past(opening)]) say(level, type, where)
       if (c.kind === 'tab') {
         tried.push(`tab "${c.name}"`)
         if (!opening.seen.length) say('note', 'changes with no transition', `tab "${c.name}"`)
         await ctx.close(); continue
       }
       if (!quick && !await page.evaluate((i) => !!window.__eye.find(document.querySelector(`[data-film-try="${i}"]`)), c.i)) { untried.push(`"${c.name}" (nothing opened)`); await ctx.close(); continue }
-      const open = await at(page, c.i), who = `${open.name} (${c.name})`
+      const open = await at(page, c.i), shows = await t.list(page), who = `${open.name} (${c.name})`
       if (!open.visible) { untried.push(`"${c.name}" (nothing opened)`); await ctx.close(); continue }
       tried.push(who)
       if (!opening.seen.length && open.faces < 3) say('note', 'opens with no transition', who)
@@ -165,13 +169,13 @@ export async function audit(t, { limit = 14, out } = {}) {
         if ((await at(page, c.i)).page !== open.page) say('note', 'the page behind still scrolls', who)
       }
       let way = null, close
-      for (const w of open.floats ? ['Escape', 'button', 'outside'] : ['button']) {
+      for (const w of open.floats ? ['Escape', 'button', 'outside', 'inside'] : ['button']) {
         await page.evaluate(() => { window.__film.mark(); window.__eye.count() })
         await exits(page, c.i, w).catch(() => {}); await t.quiet(page)
         if (!(close = await at(page, c.i)).visible) { way = w; break }
         if (w === 'Escape') say('note', 'does not close with Escape', who)
       }
-      if (!way) { say('note', 'was not closed by Escape, its button or a click outside', who); await ctx.close(); continue }
+      if (!way) { say('note', 'was not closed by Escape, its button, a click outside or a close button', who); await ctx.close(); continue }
       const closing = await t.result(page)
       if (!closing.seen.length && close.faces < 2) say('note', 'closes with no transition', who)
       if (opening.ms > 60 && closing.ms > opening.ms * 1.25) say('note', 'takes longer to leave than to come', who)
@@ -210,6 +214,7 @@ export async function audit(t, { limit = 14, out } = {}) {
       ;({ ctx, page } = await ready(true)); await page.evaluate(controls)
       await press(page, c.i); await t.quiet(page)
       const calm = (await t.result(page)).seen
+      for (const e of await t.lost(page, shows)) say('problem', t.LOST, e)
       await page.evaluate(() => window.__film.mark()); await exits(page, c.i, way).catch(() => {}); await t.quiet(page)
       for (const a of [...calm, ...(await t.result(page)).seen]) if ((a.ms === 'endless' || a.ms > 20) && a.props.some((p) => t.MOVES.test(p))) say('problem', 'still moves with reduced motion', a.element)
       await ctx.close()

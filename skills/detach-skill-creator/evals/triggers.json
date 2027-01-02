@@ -7,12 +7,15 @@
   {"query": "J’aimerais vendre mon skill, tu me conseilles quoi ?", "should_trigger": true},
   {"query": "i keep repeating the same rules to you for invoices, can we save that so any agent does it", "should_trigger": true},
   {"query": "répare ce skill il fait n’importe quoi depuis la dernière modif", "should_trigger": true},
-  {"query": "Which skills do I have installed?", "should_trigger": false},
-  {"query": "Écris un prompt pour une image de chat", "should_trigger": false},
-  {"query": "Use the pdf skill to merge these files", "should_trigger": false},
-  {"query": "Installe le skill detach-tone", "should_trigger": false},
-  {"query": "What skills should I put on my CV?", "should_trigger": false},
-  {"query": "Ajoute dans CLAUDE.md qu’on utilise pnpm", "should_trigger": false},
+  {"query": "Which skills do I have installed?", "should_trigger": false, "right": []},
+  {"query": "Écris un prompt pour une image de chat", "should_trigger": false, "right": []},
+  {"query": "Use the pdf skill to merge these files", "should_trigger": false, "right": []},
+  {"query": "Installe le skill detach-tone", "should_trigger": false, "right": []},
+  {"query": "What skills should I put on my CV?", "should_trigger": false, "right": []},
+  {"query": "Ajoute dans CLAUDE.md qu’on utilise pnpm", "should_trigger": false, "right": []},
   {"query": "review this pull request", "should_trigger": false},
-  {"query": "Publie mon paquet npm", "should_trigger": false}
+  {"query": "Publie mon paquet npm", "should_trigger": false, "right": []},
+  {"query": "j’ai 17 skills et c’est souvent le mauvais qui s’ouvre, tu peux voir lesquels se marchent dessus ?", "should_trigger": true},
+  {"query": "two of my skills keep stealing each other's requests", "should_trigger": true},
+  {"query": "which of my skills did you just use?", "should_trigger": false, "right": []}
 ]

@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 // Opens a page on a slow network and measures what moves by itself. Exit codes: 0 nothing, 1 something moved, 2 could not measure.
-import { createServer } from 'node:http'
-import { createRequire } from 'node:module'
-import { existsSync, mkdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
-import { basename, dirname, extname, join, resolve, sep } from 'node:path'
+import { existsSync, mkdirSync, statSync } from 'node:fs'
+import { join } from 'node:path'
 import { parseArgs } from 'node:util'
+import { findChromium, serve, stop } from './browser.mjs'
 
 const HELP = `Usage: node jumps.mjs <address or file.html> [options]
   --do "click <css>"  then do this and measure again. Repeat it for several actions, in order; "hover <css>" works too
@@ -16,7 +15,6 @@ const HELP = `Usage: node jumps.mjs <address or file.html> [options]
   --json              result for a program
 It scrolls once through the page. It never submits a form, and blocks requests other than GET.`
 const SCREENS = { phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, desktop: { viewport: { width: 1440, height: 900 } } }
-const stop = (m) => { console.error(m); process.exit(2) }
 
 let o, address
 try {
@@ -35,32 +33,7 @@ const actions = o.do.map((t) => { const m = t.match(/^(click|hover) +(\S.*)$/) ?
 const web = /^https?:/.test(address)
 if (!web && !(existsSync(address) && statSync(address).isFile())) stop(`Page not found: ${address}`)
 
-function load() {
-  if (o.playwright) { try { return createRequire(import.meta.url)(resolve(o.playwright)) } catch { stop(`Playwright not found in ${o.playwright}`) } }
-  for (const base of [join(process.cwd(), 'x.js'), import.meta.url]) for (const n of ['playwright', 'playwright-core', '@playwright/test']) {
-    try { return createRequire(base)(n) } catch { /* try the next one */ }
-  }
-  stop('Playwright is missing. Install it in the project, or give its folder with --playwright.')
-}
-const pw = load()
-const { chromium } = pw.default ?? pw
-
-// A file opened directly skips the network, so nothing would be slow: serve its folder to this computer only.
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.woff2': 'font/woff2', '.woff': 'font/woff' }
-let server
-async function serve(file) {
-  const root = realpathSync(dirname(resolve(file)))
-  server = createServer((q, a) => {
-    try {
-      const path = realpathSync(join(root, decodeURIComponent(new URL(q.url, 'http://x').pathname)))
-      if (!path.startsWith(root + sep) || path.slice(root.length).includes(sep + '.')) throw 0
-      const body = readFileSync(path)
-      a.writeHead(200, { 'content-type': TYPES[extname(path).toLowerCase()] ?? 'application/octet-stream' }).end(body)
-    } catch { a.writeHead(404).end() }
-  })
-  await new Promise((done, fail) => server.once('error', fail).listen(0, '127.0.0.1', done))
-  return `http://127.0.0.1:${server.address().port}/${encodeURIComponent(basename(file))}`
-}
+const chromium = findChromium(o.playwright)
 
 // Runs in the page before its own scripts.
 function watch() {
@@ -102,6 +75,8 @@ function watch() {
   }
   const observer = new PerformanceObserver((l) => read(l.getEntries()))
   observer.observe({ type: 'layout-shift', buffered: true })
+  window.__detachMain = 0 // when the largest text or image of the first screen appeared (LCP)
+  new PerformanceObserver((l) => { window.__detachMain = l.getEntries().at(-1).startTime }).observe({ type: 'largest-contentful-paint', buffered: true })
   window.__detachJumps = () => {
     read(observer.takeRecords())
     return shifts.splice(0).map((s) => { // a file is announced a little after it has moved the page
@@ -135,14 +110,14 @@ async function pictures(shifts, frames, screen, view) {
   await page.close()
 }
 
-let browser
+let browser, server
 const results = []
 try {
   if (o.images) {
     for (const s of sizes) for (const n of [1, 2, 3]) if (existsSync(join(o.images, `${s}-${n}.png`))) throw new Error(`${join(o.images, `${s}-${n}.png`)} already exists. Choose another folder.`)
     mkdirSync(o.images, { recursive: true })
   }
-  const url = web ? address : await serve(address)
+  const url = web ? address : (server = await serve(address)).url // opened as a file, nothing would be slow
   const real = { timeout: 30000, ignoreDefaultArgs: ['--hide-scrollbars'], args: ['--disable-features=OverlayScrollbar'] } // scrollbars that take room, as on Windows: one that comes and goes moves the page
   browser = await chromium.launch(real).catch(() => chromium.launch({ ...real, channel: 'chrome' }))
   for (const screen of sizes) {
@@ -167,6 +142,8 @@ try {
     await page.addInitScript(watch)
     const cdp = await ctx.newCDPSession(page)
     await cdp.send('Network.enable')
+    let received = 0
+    cdp.on('Network.loadingFinished', (f) => { received += f.encodedDataLength })
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true })
     await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: +delay, downloadThroughput: speed * 125, uploadThroughput: speed * 125 })
     if (o.images) {
@@ -186,6 +163,7 @@ try {
     opened = true
     if (!await page.evaluate(() => PerformanceObserver.supportedEntryTypes.includes('layout-shift'))) throw new Error('this browser does not report layout shifts.')
     await collect('loading')
+    const main = Math.round(await page.evaluate(() => window.__detachMain)), weight = Math.round(received / 1000)
     for (let n = 0; n < 60; n++) { // images further down load, and may jump, only when we get there
       const more = await page.evaluate(() => { const y = scrollY; scrollBy({ top: innerHeight * 0.7, behavior: 'instant' }); return scrollY > y })
       if (!more) break
@@ -201,13 +179,13 @@ try {
       await settle(); await collect(a.text, true)
     }
     if (o.images) { await cdp.send('Page.stopScreencast'); await pictures(shifts, frames, screen, SCREENS[screen].viewport) }
-    results.push({ screen, cls: cls(shifts), shifts: shifts.map(({ epoch, ...s }) => s), blocked: [...blocked] })
+    results.push({ screen, main, weight, cls: cls(shifts), shifts: shifts.map(({ epoch, ...s }) => s), blocked: [...blocked] })
     await ctx.close()
   }
 } catch (e) {
   process.exitCode = 2
   console.error(`Could not measure: ${e.message.split('\n')[0]}`)
-} finally { await browser?.close(); server?.closeAllConnections(); server?.close() }
+} finally { await browser?.close(); server?.close() }
 
 if (process.exitCode !== 2) {
   const jumps = results.flatMap((r) => r.shifts).filter((s) => !s.expected).length
@@ -222,6 +200,7 @@ if (process.exitCode !== 2) {
     for (const r of results) {
       const rating = r.cls <= 0.1 ? 'good' : r.cls <= 0.25 ? 'needs improvement' : 'poor'
       console.log(`\n${r.screen}: CLS ${r.cls.toFixed(3)} (${rating})`)
+      console.log(`  · main content after ${(r.main / 1000).toFixed(1)} s on this network, ${r.weight} kB received while loading`)
       for (const s of r.shifts) {
         console.log(`  ${s.expected ? '·' : '✗'} ${s.step}, ${s.at} ms, score ${s.score.toFixed(4)}${s.expected ? ', right after the action: is it what the person asked for?' : ''}`)
         for (const m of s.moved) console.log(`      ${m.element}: ${way(m)}`)

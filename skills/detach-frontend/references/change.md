@@ -10,6 +10,8 @@ If a shared component has to change, open the screens that use it first.
 
 ## Replace for good
 
+If the old version is a screen people use, record its links, fields and identifiers first: [Nothing lost in a redesign](nothing-lost.md).
+
 When a new version takes over from an old one, remove the old one: code, styles, text, images, settings. Search the whole project for its name to be sure.
 
 If both must live together for a while, write down what will allow the first to be removed.

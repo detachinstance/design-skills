@@ -11,6 +11,7 @@
 - [Is the judge awake?](#is-the-judge-awake)
 - [Traps in the comparison](#traps-in-the-comparison)
 - [Does it trigger?](#does-it-trigger)
+- [Does the right one open?](#does-the-right-one-open)
 - [Learning from a failure](#learning-from-a-failure)
 - [When to stop](#when-to-stop)
 - [Report](#report)
@@ -159,6 +160,42 @@ This report does not name the requests set aside. When the new description is fi
 Best of all, a separate agent runs the tests, keeps the "choose" report of the old version, and gives the author only the "tune" one. If you did everything yourself, say "the final requests were not independent".
 
 If you cannot run this, say that triggering was not tested.
+
+## Does the right one open?
+
+A skill tried alone can pass and still lose its requests to a neighbour. When several are installed together, examine the folder in one go. Each skill keeps its own `evals/triggers.json`, and the tool puts them together:
+
+```sh
+<tool> mix path/to/skills --to path/to/exam
+```
+
+It first reports what is wrong with the questions: a skill without requests, a request that two skills claim, a skill that refuses what another gives it. It also lists the descriptions that share their distinctive words. That is a clue about where to look, not a fault.
+
+Settle the questions with `right`, the list of skills that may open. It is optional:
+
+```json
+[
+  { "query": "note what I planted where", "should_trigger": true, "right": ["plant-diary", "garden-plan"] },
+  { "query": "I need more bean seeds", "should_trigger": false, "right": ["seed-order"] },
+  { "query": "book a table for tonight", "should_trigger": false, "right": [] }
+]
+```
+
+Two names: either is accepted. An empty list: none should open. Without `right`, a refused request only proves that this skill stayed closed. Write a few requests that should open none, or an agent that always opens something will look good. Do not add a name to silence a fault: ask the user whether both skills would really do the job.
+
+Then start a fresh agent and give it `for-the-agent/question.md`, nothing else. It holds the names, the descriptions and the requests in a mixed order. Keep `key.json` and the folder of the skills away from it. Save its JSON, repeat with two other fresh agents, and mark the three together:
+
+```sh
+<tool> mark path/to/exam --answers one.json --answers two.json --answers three.json --out marks.json
+```
+
+- **`diary → plan: 4, and 1 the other way`** means that four requests for the first opened the second. Nearly all in one direction: the second description takes too much, or the first lacks the words people type. In both directions: the limit between the two is not written.
+- **`→ none`** is a skill that was not recognised. **`none →`** is one that opens too easily.
+- ✗ marks a request missed in half of the tries or more, · one missed less often. The first lines count what was right. `--out` keeps every request with the expected skill and the ones opened.
+
+Correct one pair at a time, in both descriptions, and examine the whole folder again: words that win a request here may lose one elsewhere.
+
+This is an examination on paper. The agent reads all the requests in a row and knows that it must choose. In a real session it has work to do, other skills, and may open none or two. Confirm the pairs that matter in new sessions, as above. The report also shows the requests that `triggers` sets aside. If you rewrite a description from it, they are no longer independent: write new ones for the last comparison, or say so.
 
 ## Learning from a failure
 

@@ -15,6 +15,16 @@ Look for all of them, and compare them with what is on screen. Then sort:
 
 Do not satisfy two contradictory rules at once. The user's latest decision comes first. When you show the direction, say which source you follow. If there is no such moment, say it at delivery.
 
+## Does it still match?
+
+```sh
+node <skill>/scripts/drift.mjs DESIGN.md src
+```
+
+It compares the values written in the document with the code: a variable whose value differs or that no longer exists (`✗`), a colour or font that lives on one side only, a font that nothing loads, corners and shadows that go against a line of the document (`·`). The list is not complete: read the document line by line too, for the spaces, the sizes, and where each colour may be used. Run it before relying on a document you did not write, and after a redesign. It does not say who is right. Recent decisions are often in the code, and the document late: treat each line as a conflict below. Sentences about mood, space or tone are yours to compare with the screens.
+
+For the components and variables of a whole design system, `detach-design-system` goes further, if installed.
+
 ## Conflicts to settle
 
 When the user asks to tidy the rules, give a list and stop:

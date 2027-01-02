@@ -1,9 +1,9 @@
 ---
 name: detach-skill-creator
-description: "Create, review, repair, publish or sell a skill for coding agents, and find out whether it really helps. Use when someone wants to turn a repeated task into a skill, asks why a skill does not trigger or gives poor results, wants an existing skill reviewed, or prepares one for sharing or sale. Not for doing the task the skill is about, or for a one-off prompt. — FR : Créer, relire, réparer, publier ou vendre un skill pour agent de code, et vérifier qu’il aide vraiment : tâche répétée à transformer en skill, skill qui ne se déclenche pas, préparation au partage. Pas pour faire la tâche elle-même."
+description: "Create, review, repair, publish or sell a skill for coding agents, and find out whether it really helps. Use when someone wants to turn a repeated task into a skill, asks why a skill does not trigger or gives poor results, why the wrong one of several opens, wants an existing skill reviewed, or prepares one for sharing or sale. Not for doing the task the skill is about, or for a one-off prompt. — FR : Créer, relire, réparer, publier ou vendre un skill pour agent de code, et vérifier qu’il aide vraiment : tâche répétée à transformer en skill, skill qui ne se déclenche pas, mauvais skill qui s’ouvre parmi plusieurs, préparation au partage. Pas pour faire la tâche elle-même."
 license: Detach Instance Licence, see LICENSE
 metadata:
-  version: "0.2.2"
+  version: "0.3.0"
 ---
 
 # Detach-skill-creator
@@ -43,7 +43,7 @@ Create a skill when the task comes back, and the agent lacks something: a method
 
 Two lists, two uses:
 
-- `evals/triggers.json`: requests that should open the skill, in the words real users would type (short, vague, with a typing mistake, in the languages they use), and as many that look similar but belong elsewhere.
+- `evals/triggers.json`: requests that should open the skill, in the words real users would type (short, vague, with a typing mistake, in the languages they use), and as many that look similar but belong elsewhere. With several skills installed together, say where these belong: [Does the right one open?](references/testing.md#does-the-right-one-open)
 - `evals/requests.json`: at least three complete tasks, with what a good result must contain. An ordinary one, one with a trap, one at the edge.
 
 If the user always repeats the same corrections, those are the rules. Note each one with its reason. If two collide in a real case, choose the reading that loses least and tell the user.
@@ -107,6 +107,8 @@ Follow [Testing](references/testing.md): the same request, two separate agents, 
 If an agent judges, slip in one piece you know to be weak: a judge that misses it is not counted ([Is the judge awake?](references/testing.md#is-the-judge-awake)). Look at the results before reading the agents' explanations. If you cannot tell which is which, the skill does not help yet, however good its text.
 
 If you cannot start separate agents, say so, deliver the skill as "not proven", and give the user two requests to try in two new sessions, one with the skill and one without.
+
+If the skill lives among others, or the wrong one opens, examine the whole folder: `<tool> mix path/to/skills --to path/to/exam` writes one question for a separate agent, and `<tool> mark` says which pairs are confused and in which direction. The method is in [Does the right one open?](references/testing.md#does-the-right-one-open).
 
 Ask the agent that used the skill what was unclear or missing. Its answer is often the best list of corrections. Correct the rule behind the fault, not the single example.
 

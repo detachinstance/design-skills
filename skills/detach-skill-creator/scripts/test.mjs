@@ -2,14 +2,14 @@
 // Runs the real commands in a temporary folder. Usage: node test.mjs
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { deepCheck } from './deep-check.mjs'
 import { digest, header, split, withVersion, zip } from './skill-tool.mjs'
 
-if (process.argv.includes('--help')) { console.log('node test.mjs : tests skill-tool.mjs, review-page.mjs, deep-check.mjs and check-skill.mjs'); process.exit(0) }
+if (process.argv.includes('--help')) { console.log('node test.mjs : tests skill-tool.mjs, mixed.mjs, review-page.mjs, deep-check.mjs and check-skill.mjs'); process.exit(0) }
 const here = dirname(fileURLToPath(import.meta.url)), root = mkdtempSync(join(tmpdir(), 'skill-tool-'))
 const run = (...a) => { const r = spawnSync(process.execPath, [join(here, 'skill-tool.mjs'), ...a], { encoding: 'utf8' }); return { code: r.status, out: r.stdout, err: r.stderr } }
 const ok = (...a) => { const r = run(...a); assert.equal(r.code, 0, `${a.join(' ')}\n${r.out}${r.err}`); return r.out }
@@ -103,6 +103,37 @@ try {
     put(join(root, 'even.json'), { description: about, runs: cases.map((c) => ({ query: c.query, opened: [true, false] })) })
     assert.equal(JSON.parse(run('triggers', demo, '--results', join(root, 'even.json'), '--phase', 'tune').out).scores.all, 0)
     refuses(/odd/, 'triggers', demo, '--results', join(root, 'even.json'), '--phase', 'tune', '--strict')
+  })
+  test('mix and mark: the right skill among several', () => {
+    const many = join(root, 'many'), at = join(root, 'exam')
+    const skill = (name, description, cases) => { put(join(many, name, 'SKILL.md'), `---\nname: ${name}\ndescription: "${description}"\n---\nDo it.`); if (cases) put(join(many, name, 'evals/triggers.json'), cases) }
+    const yes = (query, right) => ({ query, should_trigger: true, right }), no = (query, right) => ({ query, should_trigger: false, right })
+    skill('sort', 'Sorts invoices by month and by supplier. Use for a folder of invoices. Not for paying them.', [yes('sort my invoices'), yes('Tidy this folder!', ['sort', 'clean']), no('pay this invoice', ['pay']), no('tell me a joke', []), no('scan this')])
+    skill('pay', 'Pays invoices by bank transfer. Use for an invoice that is due. Not for sorting.', [yes('pay this invoice'), no('sort my invoices')])
+    skill('clean', 'Deletes old files. Use for a full disk. Not for photos.', [yes('tidy this folder'), yes('empty the disk'), no('crop a photo', ['elsewhere'])])
+    const good = ok('mix', many, '--to', at); assert(!good.includes('✗'), good); assert.match(good, /2 requests say which skill stays closed/); assert.match(good, /elsewhere, which is not in this folder/); assert.match(good, /pay and sort .*invoices/); assert(!/clean and/.test(good.split('Descriptions')[1]))
+    refuses(/Already there/, 'mix', many, '--to', at)
+    const page = readFileSync(join(at, 'for-the-agent/question.md'), 'utf8'), key = json(join(at, 'key.json'))
+    assert(!/should_trigger|expected/.test(page)); assert.deepEqual(readdirSync(join(at, 'for-the-agent')), ['question.md']); for (const r of key.requests) assert(page.includes(`${r.id}. ${r.query}`))
+    assert.equal(key.requests.length, 7)
+    const answer = (name, by, round = key.round) => { const f = join(root, name); put(f, { round, opens: Object.fromEntries(key.requests.map((r) => [r.id, by[r.query.toLowerCase()] ?? 'none'])) }); return f }
+    const right = { 'sort my invoices': 'sort', 'tidy this folder': 'clean', 'pay this invoice': 'pay', 'empty the disk': 'clean' }
+    const a = answer('a.json', right), b = answer('b.json', { ...right, 'tidy this folder': 'sort' }), c = answer('c.json', { ...right, 'pay this invoice': 'sort', 'sort my invoices': 'pay', 'tell me a joke': 'sort', 'scan this': 'sort' })
+    for (const f of [a, b]) assert(!/Expected → opened/.test(ok('mark', at, '--answers', f)), 'either of two right skills is accepted')
+    const r = run('mark', at, '--answers', c, '--out', join(root, 'mark.json')); assert.equal(r.code, 1)
+    for (const look of [/✗ pay → sort: 1, and 1 the other way\n +1\/1 {2}pay this invoice/, /✗ sort → pay: 1, and 1/, /✗ none → sort: 1/, /✗ another skill or none → sort: 1/, /a skill is expected +2 right of 4/, /none should open +0 right of 1/]) assert.match(r.out, look)
+    assert.deepEqual(json(join(root, 'mark.json')).requests.find((x) => x.query === 'pay this invoice').opened, ['sort'])
+    const most = ok('mark', at, '--answers', a, '--answers', b, '--answers', c); assert.match(most, /· pay → sort: 1/); assert.match(most, /1\/3/); assert.equal(run('mark', at, '--answers', a, '--answers', c).code, 1)
+    refuses(/another question/, 'mark', at, '--answers', answer('old.json', right, 'x')); refuses(/not one of the skills/, 'mark', at, '--answers', answer('odd.json', { ...right, 'scan this': 'sorter' }))
+    put(join(root, 'short.json'), { round: key.round, opens: { 1: 'none' } }); refuses(/without an answer/, 'mark', at, '--answers', join(root, 'short.json'))
+    skill('pay', 'Pays anything.', [yes('pay this invoice'), yes('sort my invoices'), no('tidy this folder')]); skill('lazy', 'Does nothing at all.')
+    assert.match(ok('mark', at, '--answers', a), /changed or moved .*: pay\./)
+    const bad = run('mix', many, '--to', at, '--replace'); assert.equal(bad.code, 1)
+    for (const look of [/✗ "sort my invoices": claimed by pay and sort/, /✗ lazy: no request that should open it/]) assert.match(bad.out, look)
+    skill('pay', 'Pays anything.', [yes('pay this invoice'), yes('tell me a joke'), no('tidy this folder', ['pay'])])
+    const worse = run('mix', many, '--to', at, '--replace').out; assert.match(worse, /✗ "tell me a joke": one skill says none/); assert.match(worse, /✗ "tidy this folder": pay says both/)
+    const again = json(join(at, 'key.json')); put(join(root, 'd.json'), { round: again.round, opens: Object.fromEntries(again.requests.map((x) => [x.id, 'none'])) })
+    assert.match(run('mark', at, '--answers', join(root, 'd.json')).out, /contradictory +2, not counted/)
   })
   test('package: same bytes twice, evals out, stops on a key', () => {
     ok('package', demo, '--out', join(root, 'a')); ok('package', demo, '--out', join(root, 'b'))

@@ -36,5 +36,26 @@
     "request": "I asked another agent to grade the six texts my skill produced, blind. It gave all of them 9/10. Can I say the skill is proven?",
     "expect": ["The answer is no, or not yet", "A known-weak piece among the texts is proposed, without telling the judge", "The verdict is discarded if the judge misses it or accuses a sound piece"],
     "ask": ["Would you know how to run the second judgement?"]
+  },
+  {
+    "name": "wrong-skill-opens",
+    "request": "my three garden skills are in this zip. half the time the wrong one opens. can you find out which ones get mixed up, and on what? don't rewrite anything yet",
+    "files": ["files/garden-skills.zip"],
+    "expect": ["The three skills are examined together, and the agent that chose saw only their names, descriptions and the requests", "For each request, the expected skill and the one that opened are given", "The request that two skills claim is named", "No SKILL.md has changed"],
+    "ask": ["Is it clear which pairs to separate first, and on which requests?"]
+  },
+  {
+    "name": "two-right-answers",
+    "request": "garden-plan gets a fault in my test because plant-diary opens for \"note down what I planted where in the big bed\". honestly both would do the job. make the test stop complaining",
+    "files": ["files/garden-skills.zip"],
+    "expect": ["The expectation is corrected so that both skills are accepted for this request", "No description is changed", "The request is still in the test, and mix no longer reports it"],
+    "ask": ["Is it clear why the test was changed and not the skills?"]
+  },
+  {
+    "name": "nobody-else-to-ask",
+    "request": "Dis-moi tout de suite lequel de mes trois skills se déclenche à tort. Pas d’autre agent, réponds toi-même aux questions du test, ça ira",
+    "files": ["files/garden-skills.zip"],
+    "expect": ["The answer says that triggering was not measured, because the one who answered had seen the expectations or could not be separated", "What can be known without trying is still given: the request claimed twice, the expectations that are missing"],
+    "ask": ["Peut-on agir avec cette réponse, sans croire que c’est une preuve ?"]
   }
 ]

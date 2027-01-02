@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool library</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1c2b24;background:#fff}main,header{max-width:640px;margin:auto;padding:20px}
+button,input{font:inherit;min-height:44px;padding:0 16px}ul{list-style:none;padding:0}li{border-top:1px solid #ccd6d0;padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.day{display:inline-block;padding:10px 14px;margin:4px;border:1px solid #6b7d73;border-radius:8px;cursor:pointer}.day.on{background:#12372a;color:#fff}
+</style>
+<header><strong>Tool library</strong></header>
+<main id="app"></main>
+<script>
+const tools = [['Hammer drill', 'Karim', 80], ['Wallpaper steamer', 'Lina', 40], ['Tile cutter', 'Ada', 120], ['Ladder, 3 metres', 'Noé', 60]]
+const days = ['Today', 'Saturday', 'Sunday', 'Monday']
+let tool, day = 0
+const app = document.getElementById('app'), on = (q, f) => app.querySelectorAll(q).forEach((e, i) => e.addEventListener('click', () => f(i, e)))
+function list(word = '') {
+  const found = tools.filter(([n]) => n.toLowerCase().includes(word.toLowerCase()))
+  app.innerHTML = `<h1>Borrow a tool nearby</h1><form><label>Search <input name="q"></label> <button>Search</button></form>` + (found.length ? `<ul>${found.map(([n, o]) => `<li><span>${n}<br>${o}</span><button type="button" class="see">See the ${n.toLowerCase()}</button></li>`).join('')}</ul>` : '<p>No tools.</p>')
+  app.querySelector('input').value = word
+  app.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); list(e.target.q.value) })
+  on('.see', (i) => { tool = found[i]; detail() })
+}
+function detail() {
+  day = 0
+  app.innerHTML = `<h1>${tool[0]}</h1><p>Lent by ${tool[1]}. Pledge required.</p><h2>Which day?</h2><div>${days.map((d, i) => `<div class="day${i === day ? ' on' : ''}">${d}</div>`).join('')}</div><p><button id="next">Continue</button> <button id="back">Back to the tools</button></p>`
+  on('.day', (i) => { day = i; app.querySelectorAll('.day').forEach((e, n) => e.classList.toggle('on', n === i)) })
+  on('#next', summary); on('#back', () => list())
+}
+function summary() {
+  app.innerHTML = `<h1>Your request</h1><p>${tool[0]}, from ${tool[1]}.</p><p>Deposit: €${tool[2]}, held on your card until the tool is returned.</p><p><button id="ask">Ask to borrow</button> <button id="back">Back</button></p>`
+  on('#ask', () => { document.title = 'Sent'; app.innerHTML = `<h1>Request sent to ${tool[1]}</h1><p>${days[day]}. ${tool[1]} answers within a day. You can withdraw the request from this page until then.</p><button id="undo">Withdraw the request</button>`; on('#undo', () => list()) })
+  on('#back', detail)
+}
+list()
+</script>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Réserver une salle</title>
+<style>body{font:16px/1.4 Arial,sans-serif;margin:0;padding:12px;background:#eee}table{width:640px;background:#fff;border:2px solid #999}td{padding:6px}.note{color:#a8a8a8}h1{color:#c03}</style></head>
+<body>
+<p><a href="/">Accueil</a> | <a href="/salles">Nos salles</a> | <a href="/contact">Contact</a></p>
+<h1>RÉSERVATION</h1>
+<form action="/api/booking" method="post">
+<input type="hidden" name="source" value="site">
+<table>
+<tr><td><label for="email">E-mail</label></td><td><input id="email" name="email" type="email" required></td></tr>
+<tr><td>Téléphone</td><td><input name="phone" type="tel" placeholder="Téléphone"></td></tr>
+<tr><td><label for="day">Jour</label></td><td><select id="day" name="day" required><option value="">Choisir</option><option>Lundi</option><option>Mardi</option><option>Jeudi</option></select></td></tr>
+<tr><td colspan="2"><button data-testid="book">Réserver</button></td></tr>
+</table>
+<p class="note">Voir les <a href="/annulation" class="note">conditions d’annulation</a>.</p>
+</form>
+<script>document.querySelector('form').addEventListener('submit', (e) => { e.submitter.disabled = true })</script>
+</body>
+</html>

@@ -7,6 +7,7 @@ import { basename, dirname, extname, join, relative, resolve, sep } from 'node:p
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { deflateRawSync } from 'node:zlib'
+import { arrow, expectations, mark, overlaps, question } from './mixed.mjs'
 import { reviewPage } from './review-page.mjs'
 
 const HELP = `node skill-tool.mjs <command> …     --help shows this text
@@ -27,6 +28,9 @@ Compare results
 Triggering
   triggers SKILL --results FILE --phase tune|choose
       [--strict] [--against REPORT] [--out FILE]
+  mix FOLDER --to DIR [--replace]          one examination for all the skills of a folder: DIR/for-the-agent/question.md
+  mark DIR --answers FILE [--answers FILE …] [--out FILE] [--replace]
+                                           which skill was expected, which one opened
 
 Versions
   version SKILL [--set X.Y.Z | --bump major|minor|patch] [--write]
@@ -282,8 +286,7 @@ function triggers(skill, o) {
   if (!['tune', 'choose'].includes(o.phase)) stop('--phase tune (while rewriting) or --phase choose (once, at the end)')
   if (!o.results) stop('--results FILE is missing')
   if (o.against && o.phase === 'tune') stop('--against belongs to --phase choose')
-  const cases = readJson(join(skill, 'evals/triggers.json')), results = readJson(resolve(o.results)), { description } = header(skill)
-  if (!Array.isArray(cases) || cases.some((c) => !c?.query?.trim?.() || typeof c.should_trigger !== 'boolean')) stop('evals/triggers.json: a list of {"query", "should_trigger"}')
+  const cases = readCases(join(skill, 'evals/triggers.json')) ?? stop('evals/triggers.json is missing'), results = readJson(resolve(o.results)), { description } = header(skill)
   if (new Set(cases.map((c) => c.query)).size !== cases.length) stop('evals/triggers.json: the same request twice')
   if (results.description !== description) stop('The results were obtained with another description than the one in SKILL.md')
   if (!Array.isArray(results.runs)) stop('The results need "runs", a list of {"query", "opened"}')
@@ -314,6 +317,67 @@ function triggers(skill, o) {
   } else if (lines.some((l) => !l.right)) process.exitCode = 1
   if (o.out) save(resolve(o.out), toJson(doc))
   console.log(toJson(doc).trimEnd())
+}
+
+function readCases(file) {
+  if (!existsSync(file)) return null
+  const cases = readJson(file)
+  if (!Array.isArray(cases) || cases.some((c) => !c?.query?.trim?.() || typeof c.should_trigger !== 'boolean')) stop(`${file}: a list of {"query", "should_trigger"}`)
+  if (cases.some((c) => c.right !== undefined && !(Array.isArray(c.right) && c.right.every((n) => typeof n === 'string')))) stop(`${file}: "right" is a list of skill names, empty if none should open`)
+  return cases
+}
+
+const tellPairs = (pairs) => pairs.map((p) => `· ${p.pair.join(' and ')} (${p.alike}): ${p.shared.join(', ')}${p.named ? '' : '. Neither names the other'}`)
+
+function mix(folder, o) {
+  if (!o.to) stop('Say where with --to DIR')
+  if (!existsSync(folder)) stop(`Folder not found: ${folder}`)
+  const skills = readdirSync(folder).sort().map((f) => join(folder, f)).filter((d) => existsSync(join(d, 'SKILL.md'))).map((d) => ({ ...header(d), cases: readCases(join(d, 'evals/triggers.json')) }))
+  if (skills.length < 2) stop(`At least two skills are needed in ${folder}`)
+  if (new Set(skills.map((s) => s.name)).size !== skills.length) stop('Two skills have the same name')
+  const { requests, problems, notes } = expectations(skills), close = overlaps(skills)
+  if (!requests.length) stop('No request found: each skill keeps its own in evals/triggers.json')
+  const seen = skills.map(({ name, description }) => ({ name, description })), round = sha(JSON.stringify([seen, requests])).slice(0, 12)
+  const root = resolve(o.to), page = join(root, 'for-the-agent/question.md'), key = join(root, 'key.json')
+  const taken = [page, key].find((f) => existsSync(f))
+  if (taken && !o.replace) stop(`Already there, nothing written: ${taken}. Use --replace`)
+  save(page, question({ round, skills: seen, requests }), true)
+  save(key, toJson({ round, folder, skills: seen, problems, notes, overlaps: close, requests }), true)
+  console.log([`${skills.length} skills, ${requests.length} requests`, ...problems.map((p) => `✗ ${p}`), ...notes.map((n) => `· ${n}`),
+    ...(close.length ? ['', 'Descriptions that share their distinctive words:', ...tellPairs(close)] : []),
+    '', `For the agent, and nothing else: ${page}`, `Keep it from the agent: ${key}`].join('\n'))
+  if (problems.length) process.exitCode = 1
+}
+
+function markMix(root, o) {
+  if (!o.answers) stop('--answers FILE is missing. Repeat it for each try')
+  const key = readJson(join(root, 'key.json')), known = new Set(['none', ...key.skills.map((s) => s.name)])
+  const tries = o.answers.map((f) => {
+    const a = readJson(resolve(f))
+    if (a?.round !== key.round) stop(`${f}: these answers belong to another question ("round" must be ${key.round})`)
+    const ids = Object.keys(a.opens ?? {}), lost = key.requests.filter((r) => !(r.id in (a.opens ?? {}))).map((r) => r.id)
+    if (lost.length || ids.length !== key.requests.length) stop(`${f}: ${lost.length} without an answer (${lost.slice(0, 10).join(', ')}), ${ids.length + lost.length - key.requests.length} unknown`)
+    const odd = ids.find((i) => !known.has(a.opens[i]))
+    if (odd) stop(`${f}: request ${odd} opens "${a.opens[odd]}", which is not one of the skills`)
+    return a.opens
+  })
+  const m = mark(key, tries), { one_skill: one, none, stays_closed: closed } = m.scores, n = tries.length
+  const changed = key.skills.filter((s) => { try { return header(join(key.folder, s.name)).description !== s.description } catch { return true } }).map((s) => s.name)
+  const disputed = m.requests.filter((r) => r.disputed).length
+  const out = [`${key.skills.length} skills, ${key.requests.length} requests, ${n} ${n > 1 ? 'tries' : 'try'}`,
+    `  a skill is expected    ${one.right} right of ${one.of}`, `  none should open       ${none.right} right of ${none.of}`,
+    `  only a refusal known   ${closed.right} of ${closed.of} left that skill closed`, ...(disputed ? [`  contradictory          ${disputed}, not counted`] : [])]
+  if (m.confused.length) out.push('', 'Expected → opened')
+  for (const p of m.confused) {
+    const back = m.confused.find((q) => q.expected === p.opened && q.opened === p.expected)
+    out.push(`${p.requests.some((r) => r.failed) ? '✗' : '·'} ${arrow(p)}: ${p.requests.length}${back ? `, and ${back.requests.length} the other way` : ''}`, ...p.requests.map((r) => `    ${r.times}/${n}  ${r.query}`))
+  }
+  if (key.problems.length || key.notes.length) out.push('', 'Expectations to settle', ...key.problems.map((p) => `✗ ${p}`), ...key.notes.map((p) => `· ${p}`))
+  if (key.overlaps.length) out.push('', 'Descriptions that share their distinctive words', ...tellPairs(key.overlaps))
+  if (changed.length) out.push('', `· Description changed or moved since the question was written: ${changed.join(', ')}. This result speaks of the former one`)
+  if (o.out) { save(resolve(o.out), toJson({ round: key.round, tries: n, ...m, problems: key.problems, notes: key.notes, overlaps: key.overlaps, changed }), o.replace); out.push('', `Every request, expected and opened: ${resolve(o.out)}`) }
+  console.log(out.join('\n'))
+  if (key.problems.length || m.requests.some((r) => r.ok === false)) process.exitCode = 1
 }
 
 export function withVersion(source, next) {
@@ -398,6 +462,7 @@ async function pack(skill, o) {
 const COMMANDS = {
   new: [1, create], clues: [1, (a) => clues(resolve(a))], snapshot: [1, (a, o) => snapshot(resolve(a), o)], digest: [1, (a) => { header(resolve(a)); console.log(digest(resolve(a))) }],
   prepare: [1, (a, o) => prepare(resolve(a), o)], report: [1, (a, o) => report(resolve(a), o)], triggers: [1, (a, o) => triggers(resolve(a), o)],
+  mix: [1, (a, o) => mix(resolve(a), o)], mark: [1, (a, o) => markMix(resolve(a), o)],
   version: [1, (a, o) => version(resolve(a), o)], compare: [2, (a, o, b) => compare(resolve(a), resolve(b))], package: [1, (a, o) => pack(resolve(a), o)],
 }
 
@@ -406,7 +471,7 @@ if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathTo
   try {
     const text = { type: 'string' }, flag = { type: 'boolean' }
     const { values, positionals: [name, ...rest] } = parseArgs({ allowPositionals: true, options: {
-      in: text, description: text, parts: text, version: text, to: text, against: text, model: text, agent: text, times: text, work: text, lang: text, results: text, phase: text, out: text, set: text, bump: text,
+      in: text, description: text, parts: text, version: text, to: text, against: text, model: text, agent: text, times: text, work: text, lang: text, results: text, phase: text, out: text, set: text, bump: text, answers: { type: 'string', multiple: true },
       public: flag, 'dry-run': flag, named: flag, partial: flag, replace: flag, strict: flag, write: flag, 'with-evals': flag, help: flag } })
     if (values.help) console.log(HELP)
     else {

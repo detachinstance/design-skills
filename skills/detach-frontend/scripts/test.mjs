@@ -1,6 +1,7 @@
-// Tries both scripts on pages with known faults, and on healthy ones. Usage: node test.mjs [--playwright <folder>]
+// Tries the scripts of this folder on pages with known faults, and on healthy ones. Usage: node test.mjs [--playwright <folder>]
 import { spawn } from 'node:child_process'
-import { existsSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -18,6 +19,8 @@ const cases = [
   ['lines fully hidden', '<div style="height:24px;overflow:hidden;width:200px"><p style="margin:0">Title</p><p style="margin:8px 0">The rest nobody will see</p></div>', ['cut text']],
   ['text cut at the side', '<div style="width:90px;overflow:hidden;white-space:nowrap">Join the waiting list</div>', ['cut text']],
   ['covered button', '<div style="position:relative"><button>Pay</button><div style="position:absolute;inset:0;background:#fff8"></div></div>', ['covered control']],
+  ['overlapping fields', '<form style="padding-right:12px;display:grid;grid-template-columns:1fr 1fr;gap:18px"><label>From <input name="a" style="box-sizing:content-box;display:block;width:100%;padding:10px"></label><label>To <input name="b" style="box-sizing:content-box;display:block;width:100%;padding:10px"></label></form>', ['overlapping fields'], ['leaves its container']],
+  ['quiet: fields side by side', '<form style="display:grid;grid-template-columns:1fr 1fr;gap:18px"><label>From <input name="a" style="box-sizing:border-box;display:block;width:100%;padding:10px"></label><label>To <input name="b" style="box-sizing:border-box;display:block;width:100%;padding:10px"></label></form>', []],
   ['overlapping text', '<div style="position:relative"><p>First text here</p><p style="position:absolute;top:0;margin:0">Second text there</p></div>', ['overlapping text']],
   ['button without a name', '<button><svg width="20" height="20"></svg></button>', ['control without a name']],
   ['field with only a placeholder', '<input class="b" placeholder="Email">', ['control without a name']],
@@ -90,12 +93,13 @@ const jumps = [
 
 let failed = 0
 const verdict = (ok, name, detail = '') => { if (!ok) failed++; console.log(`${ok ? 'OK  ' : 'FAIL'} ${name}${ok ? '' : ': ' + detail}`) }
-const run = (args, script = 'check.mjs') => new Promise((done) => {
-  const p = spawn(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), script), ...args, ...process.argv.slice(2)])
+const run = (args, script = 'check.mjs', more = process.argv.slice(2)) => new Promise((done) => {
+  const p = spawn(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), script), ...args, ...more])
   const r = { stdout: '', stderr: '' }
   p.stdout.on('data', (d) => { r.stdout += d }); p.stderr.on('data', (d) => { r.stderr += d })
   p.on('close', (status) => done({ ...r, status }))
 })
+const runBare = (args, script) => run(args, script, [])
 const attempt = async ([i, [name, body, problems, notes = [], options = []]]) => {
   const f = join(dir, `${i}.html`); writeFileSync(f, page(body))
   const r = await run([f, '--json', '--sizes', '360x640', ...options])
@@ -178,10 +182,143 @@ const afterEdit = async () => {
   verdict(off.code === 0 && /systemMessage/.test(off.out) && still.code === 0 && !still.out && !still.err, 'after an edit: an unreachable page is announced once and stops nothing', JSON.stringify([off, still]))
 }
 
+// A page before and after a redesign. [name, before, after, expected lines without the notes, exit code, options]
+const shop = { nav: '<button class="menu" id="m" aria-expanded="false">Menu</button><nav><a href="/prices">Prices</a> <a href="/contact" data-testid="go">Contact</a></nav>', form: '<form action="/book" method="post"><label>Email <input name="email" type="email" required></label><button>Book</button></form>' }
+const fold = (rule) => `<style>.menu{display:none}@media(max-width:600px){.menu{display:block}${rule}}</style>`, toggle = '<script>m.onclick=()=>document.querySelector("nav").classList.toggle("open")</script>'
+const wirings = [
+  ['a link is gone', shop.nav, shop.nav.replace('<a href="/prices">Prices</a>', ''), ['gone link /prices'], 1],
+  ['a field, its name, its type', shop.form + '<input aria-label="Phone" name="phone">', shop.form.replace('name="email" type="email" required', 'name="mail"'), ['gone field phone', 'changed field email', 'type of field email', 'required field email'], 1],
+  ['one of two fields with the same name', '<input name="a" aria-label="A"><input name="a" aria-label="A"><a href="/x">X</a><a href="/x">X</a>', '<input name="a" aria-label="A"><a href="/x">X</a>', ['fewer field a'], 1],
+  ['the form goes elsewhere', shop.form, shop.form.replace('/book', '/order'), ['changed form post /book'], 1],
+  ['the label is now a placeholder', shop.form, shop.form.replace('<label>Email', '').replace('required>', 'required placeholder="Email">').replace('</label>', ''), ['gone label of field email'], 1],
+  ['test hook and id', '<h2 id="dates" data-testid="title">Dates</h2>', '<h2>Dates</h2>', ['gone id dates', 'gone hook data-testid=title'], 1],
+  ['a button that answers no more', '<button>Share</button><script>document.querySelector("button").addEventListener("click", () => {})</script>', '<button>Share</button>', ['gone handler click of button Share'], 1],
+  ['a handler that may have moved to the page', '<button onclick="1">Share</button>', '<button>Share</button><script>document.addEventListener("click", () => {})</script>', ['handler click of button Share'], 1],
+  ['hidden on the phone, with no menu', shop.nav.replace(/<button.*button>/, ''), fold('nav{display:none}') + shop.nav.replace(/<button.*button>/, ''), ['hidden on phone link /prices', 'hidden on phone link /contact'], 1],
+  ['hidden on the phone, in a closed menu', shop.nav.replace(/<button.*button>/, ''), fold('nav:not(.open){display:none}') + shop.nav + toggle, ['hidden on phone'], 1],
+  // Sound redesigns
+  ['the same menu, opened', shop.nav.replace(/<button.*button>/, ''), fold('nav:not(.open){display:none}') + shop.nav + toggle, [], 0, ['--open', '.menu']],
+  ['a menu built when it opens', shop.nav, `<button class="menu" id="m" aria-expanded="false">Menu</button><div id="b"></div><script>m.onclick=()=>{b.innerHTML='<nav><a href="/prices">Prices</a> <a href="/contact" data-testid="go">Contact</a></nav>'}</script>`, [], 0, ['--open', '.menu']],
+  ['other words, same wiring', shop.nav + shop.form + '<h1>Hall</h1>', `<main><h1>The hall</h1>${shop.form.replace('Book', 'Book a room').replace('Email', 'Your email')}</main>${shop.nav.replace('Prices', 'Our prices')}<a href="/new">New</a>`, [], 0],
+  ['an id that a library numbers again', '<input id=":r1:" name="a" aria-label="A">', '<input id=":r7:" name="a" aria-label="A">', [], 0],
+]
+const attemptWiring = async ([i, [name, before, after, expected, code, options = []]]) => {
+  const b = join(dir, `w${i}-b.html`), a = join(dir, `w${i}-a.html`), record = join(dir, `w${i}.json`)
+  writeFileSync(b, page(before)); writeFileSync(a, page(after))
+  const saved = await run(['--save', record, b], 'wiring.mjs'), r = await run(['--against', record, a, '--json', ...options], 'wiring.mjs')
+  let got
+  try { got = JSON.parse(r.stdout).results[0].found.filter((f) => f.level !== 'note').map((f) => f.id) } catch { return verdict(false, name, saved.stderr + r.stderr) }
+  verdict(saved.status === 0 && r.status === code && [...got].sort().join('|') === [...expected].sort().join('|'), `redesign: ${name}`, `${got.join('|')} code ${r.status}`)
+}
+const wiringRules = async () => {
+  const f = join(dir, 'private.html'), bare = join(dir, 'bare.html'), two = join(dir, 'two.json'), at = (n) => join(dir, n)
+  writeFileSync(f, page(`<form action="/go?token=zqtoken1"><label>Name <input name="n" value="zqvalue"></label><label>Day <select name="d"><option>zqchoice</option></select></label><textarea name="t" aria-label="T">zqtyped</textarea><input type="hidden" name="csrf" value="zqcsrf"><div role="combobox" aria-label="City">zqcity</div></form>
+    <a href="mailto:zqjane@hall.org">Write to zqjane@hall.org</a><a href="/reset/zq81ab">Reset</a><a href="/users/zqjane">Me</a><a href="/in?email=zqmail&tab=days#access_token=zqhash">In</a><a href="https://zquser:zqpass@hall.org/x">X</a><a href="tel:+33612345678">Call +33 6 12 34 56 78</a><button onclick="send('zqcode')">Send</button><h2>Order 123456789</h2>`))
+  writeFileSync(bare, page('<a href="/">Home</a>'))
+  const saved = await run(['--save', two, f, bare], 'wiring.mjs'), text = readFileSync(two, 'utf8')
+  verdict(saved.status === 0 && !/zq(?!x)|6 ?12|123456/.test(text) && /tab=days/.test(text) && text.includes('"csrf"'), 'record: no value, token or address of a person', text.match(/.{30}(zq|6 ?12|123456).{20}/)?.[0] ?? saved.stderr + text.slice(0, 300))
+  const twice = await run(['--save', two, f], 'wiring.mjs'), count = await run(['--against', two, f], 'wiring.mjs'), several = await run(['--against', two], 'wiring.mjs')
+  verdict(twice.status === 2 && /already exists/.test(twice.stderr) && readFileSync(two, 'utf8') === text, 'record: never replaced', twice.stderr)
+  verdict(count.status === 2 && several.status === 0, 'several pages, in the same order', count.stderr + several.stdout + several.stderr)
+  writeFileSync(at('acc-b.html'), page(shop.nav)); writeFileSync(at('acc-a.html'), page(shop.nav.replace('<a href="/prices">Prices</a>', '')))
+  await run(['--save', at('acc.json'), at('acc-b.html')], 'wiring.mjs')
+  const go = (...more) => run(['--against', at('acc.json'), at('acc-a.html'), ...more], 'wiring.mjs')
+  const silent = await go('--accept', 'gone link /prices'), wrong = await go('--accept', 'gone link /nothing because it moved'), yes = await go('--accept', 'gone link /prices because prices are on request'), later = await go()
+  verdict(silent.status === 2 && wrong.status === 2 && yes.status === 0 && later.status === 0 && /accepted: gone link \/prices, because prices are on request/.test(later.stdout), 'an intended loss needs a reason, and keeps it', silent.stderr + wrong.stderr + yes.stdout + later.stdout)
+}
+
+// A small site on this computer. files: path → [type, body, status, headers]
+const site = async (files, task) => {
+  const asked = [], server = createServer((q, a) => { asked.push(q.method); const [type, body, status = 200, more] = files[q.url] ?? files['*'] ?? ['text/html', '<a href="/">Home</a>', 404]; a.writeHead(status, { 'content-type': type, ...more }).end(body) })
+  await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
+  try { return await task(`http://127.0.0.1:${server.address().port}/`, asked) } finally { server.closeAllConnections(); server.close() }
+}
+const picture = (w, h) => { const b = Buffer.alloc(40); b.writeUInt32BE(0x89504e47, 0); b.writeUInt32BE(w, 16); b.writeUInt32BE(h, 20); return ['image/png', b] }
+const head = (more = '') => `<title>Harbour hall, rooms to rent</title><meta name="description" content="Rooms for groups, by the hour"><link rel="icon" href="/i.png"><link rel="apple-touch-icon" href="/a.png"><meta property="og:image" content="https://hall.example/og.png"><link rel="canonical" href="https://hall.example/">${more}`
+const online = (url) => url.replace('127.0.0.1', '[::ffff:127.0.0.1]') // the same server under a name that is not a local one
+const own = head().replace(/<link rel="canonical".*?>/, '').replace(/<meta property.*?>/, '')
+const body = `<h1>Rooms</h1><p>${'Rooms for every group. '.repeat(12)}</p><p style="display:flex;gap:16px"><a class="b" href="/legal">Legal notice</a> <a class="b" href="/privacy">Privacy</a></p>`
+const front = (h, b = body, lang = ' lang="en"') => ['text/html', `<!doctype html><html${lang}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>.b{min-height:44px;min-width:44px;display:block}</style>${h}</head><body>${b}</body></html>`]
+const sound = { '/': front(head()), '/i.png': picture(32, 32), '/a.png': picture(180, 180), '/og.png': picture(1200, 630), '/legal': front('<title>Legal notice</title>', 'Who'), '/privacy': front('<title>Privacy</title>', 'Data'), '/robots.txt': ['text/plain', 'User-agent: *\nDisallow: /admin\nSitemap: https://hall.example/sitemap.xml'], '/sitemap.xml': ['application/xml', '<urlset><url><loc>https://hall.example/legal</loc></url></urlset>'] }
+const map = (...u) => ['application/xml', `<urlset>${u.map((x) => `<url><loc>${x}</loc></url>`).join('')}</urlset>`]
+// [name, what differs from the sound site, points missing, points not proven besides the three that always are, online?]
+const launches = [
+  ['sound site', {}, []],
+  ['forgotten noindex', { '/': front(head('<meta name="robots" content="noindex, follow">')) }, ['open to search engines']],
+  ['noindex of a preview', { '/': [...sound['/'], 200, { 'x-robots-tag': 'noindex' }] }, [], ['open to search engines']],
+  ['noindex in the words only', { '/': front(head('<!-- <meta name="robots" content="noindex"> -->'), body + '<p>What does noindex mean?</p>') }, []],
+  ['starting kit', { '/': front('<title>Vite + React</title>', body, '') }, ['title', 'description', 'language', 'tab icon', 'phone icon', 'sharing picture']],
+  ['page written by scripts', { '/': front('<script src="/app.js"></script>', '<div id="root"></div>') }, ['tab icon', 'phone icon'], ['title', 'description', 'sharing picture', 'legal page', 'privacy page', 'everything loaded securely', 'linked pages']],
+  ['sharing picture missing', { '/og.png': ['text/html', 'No', 404] }, ['sharing picture']],
+  ['sharing picture too small', { '/og.png': picture(300, 200) }, ['sharing picture']],
+  ['sharing picture elsewhere', { '/': front(head().replace('https://hall.example/og.png', 'https://pictures.example/og.png')) }, [], ['sharing picture']],
+  ['every address answers 200', { '*': sound['/'], '/legal': null, '/privacy': null, '/sitemap.xml': null, '/robots.txt': null, '/': front(own) }, ['page for a wrong address', 'secure address', 'sharing picture', 'robots.txt'], ['legal page', 'privacy page'], true],
+  ['wrong address sent home', { '*': ['text/html', '', 302, { location: '/' }] }, ['page for a wrong address', 'secure address'], [], true],
+  ['robots.txt closes everything, online', { '/': front(own), '/robots.txt': ['text/plain', 'User-agent: *\nDisallow: /'], '/sitemap.xml': null }, ['robots.txt', 'secure address', 'sharing picture'], [], true],
+  ['robots.txt closes everything, on a preview', { '/robots.txt': ['text/plain', 'User-agent: *\nDisallow: /'] }, [], ['robots.txt']],
+  ['the main action stops on the next page', { '/': front(head(), body + `<div onclick="location='/join.html'">Join</div><a href="/gone">Dates</a>`), '/join.html': ['text/html', '<p>Write to hello@example.com</p>'] }, ['linked pages', 'phone width', 'example addresses', 'title and language of linked pages']],
+  ['the form sends to the developer’s computer', { '/': front(head(), body + '<a href="/book">Book</a>'), '/book': front('<title>Book</title>', '<form action="http://localhost:4000/bookings" method="post"><button>Book</button></form>') }, ['development addresses']],
+  ['a privacy link that leads nowhere, and filler text', { '/': front(head(), body.replace('href="/privacy"', 'href="#"') + '<p>Hall, Lorem Street 1</p>') }, ['example addresses', 'privacy page']],
+  ['a legal page with its blanks', { '/legal': front('<title>Legal notice</title>', '<p>[NOM DE LA SOCIÉTÉ], SIRET [à compléter]</p>') }, ['example addresses']],
+  ['brackets that say something', { '/legal': front('<title>Legal notice</title>', '<p>Opening hours [1], map [PDF]</p>') }, []],
+  ['localhost in a sentence', { '/': front(head('<!-- http://localhost:4000 -->'), body + '<p>Our guide to localhost</p>') }, []],
+  ['a risky link is not followed', { '/': front(head(), body + '<a href="/logout">Leave</a><a href="/plan.pdf">Plan</a><input placeholder="you@example.com">') }, []],
+  ['short picture address, file there', { '/': front(head().replace('https://hall.example/og.png', '/og.png')) }, ['sharing picture'], [], false, /The file is there, 1200/],
+  ['short picture address, file missing', { '/': front(head().replace('https://hall.example/og.png', '/og.png')), '/og.png': null }, ['sharing picture'], [], false, /The file is missing too: it answers 404/],
+  ['legal page broken, no privacy link', { '/': front(head(), body.replace(/<a class="b" href="\/privacy.*?a>/, '')), '/legal': ['text/html', 'No', 404] }, ['legal page', 'privacy page', 'sitemap']],
+  ['sitemap of another site', { '/sitemap.xml': map('https://old.example/') }, ['sitemap']],
+  ['sitemap with a page that is gone', { '/sitemap.xml': map('https://hall.example/old') }, ['sitemap']],
+  ['small site without sitemap or robots', { '/robots.txt': null, '/sitemap.xml': null }, []],
+  ['picture over http', { '/': front(head(), body + '<img alt="" src="http://old.example/x.png"><a href="http://old.example/">A plain link</a>') }, ['everything loaded securely']],
+]
+const attemptLaunch = ([name, change, missing, unproven = [], live, words = /^/]) => site(Object.fromEntries(Object.entries({ ...sound, ...change }).filter(([, v]) => v)), async (url, asked) => {
+  const r = await runBare([live ? online(url) : url, '--json'], 'launch.mjs')
+  let got
+  try { got = JSON.parse(r.stdout).lines } catch { return verdict(false, name, r.stderr) }
+  const list = (f) => got.filter(f).map((l) => l.point).sort().join(' + '), a = list((l) => l.fault), b = list((l) => l.state === 'not proven')
+  verdict(a === [...missing].sort().join(' + ') && words.test(got.map((l) => l.detail).join('\n')) && b === ['error alerts', ...(live ? [] : ['secure address', 'page for a wrong address']), ...unproven].sort().join(' + ') && r.status === (missing.length ? 1 : 0) && asked.every((m) => /GET|HEAD/.test(m)) && asked.length <= 40, `launch: ${name}`, `[${a}] not proven [${b}] code ${r.status}, ${asked.length} requests`)
+})
+const launchRules = async () => {
+  const away = await site({ '/': ['text/html', '', 302, { location: 'https://elsewhere.example/' }] }, (url) => runBare([url], 'launch.mjs')), file = await runBare([join(dir, 'x.html')], 'launch.mjs')
+  verdict(away.status === 2 && /another site/.test(away.stderr) && file.status === 2, 'launch: never leaves for another site, refuses a file', away.stderr + file.stderr)
+}
+const reports = async () => {
+  const out = (n) => join(dir, 'reports', n); mkdirSync(out(''))
+  const look = async (n, files, ...more) => { const r = await site(files, (url) => run([url, out(n + '.html'), ...more], 'report.mjs')); return { ...r, data: existsSync(out(n + '.json')) ? JSON.parse(readFileSync(out(n + '.json'), 'utf8')) : {} } }
+  const night = '<style>:root{color-scheme:light dark}@media(prefers-color-scheme:dark){.n{color:#333}}</style><p class="n">From nine to six</p>'
+  const [good, bad] = await Promise.all([look('good', sound), look('bad', { ...sound, '/': front(head('<meta name="robots" content="noindex">'), body + night + '<p style="color:#999">Pale</p><button class="b"></button><div style="width:500px">Wide</div>') })])
+  const mark = (r, a) => r.stdout.match(new RegExp(`${a}: (\\d|no mark|not checked)`))?.[1], kinds = (r, a) => r.data.faults?.filter((f) => f.area === a).map((f) => f.title).sort().join()
+  verdict(good.status === 0 && ['Accessibility', 'Speed', 'Phone and other screens', 'Ready to launch'].every((a) => mark(good, a) === '4') && mark(good, 'Dark mode') === 'no mark', 'report: sound site', good.stdout + good.stderr + JSON.stringify(good.data.faults))
+  verdict(bad.status === 1 && kinds(bad, 'access') === 'control without a name,weak contrast' && kinds(bad, 'dark') === 'weak contrast' && kinds(bad, 'phone') === 'wider than the page' && kinds(bad, 'launch') === 'open to search engines' && mark(bad, 'Accessibility') === '1' && mark(bad, 'Dark mode') === '2' && mark(bad, 'Ready to launch') === '1', 'report: each fault in its area, with its mark', bad.stdout + bad.stderr + JSON.stringify(bad.data.faults?.map((f) => [f.area, f.title])))
+  const html = existsSync(out('bad.html')) ? readFileSync(out('bad.html'), 'utf8') : '', plan = html.slice(html.indexOf('id="plan"'))
+  verdict(plan.indexOf('Give a name') > 0 && plan.indexOf('Give a name') < plan.indexOf('Darken or lighten') && /only part of accessibility faults/.test(html), 'report: plan in order of harm, limits said', plan.slice(0, 400))
+  verdict(/2 kinds? of fault|Open the site/.test(html) && plan.lastIndexOf('Open the site') > plan.indexOf('Darken or lighten'), 'report: opening to search engines comes last', plan.slice(0, 300))
+  const local = join(dir, 'local.html'); writeFileSync(local, page('<h1>Hall</h1>'))
+  const alone = await run([local, out('local.html')], 'report.mjs'), kept = await run([local, out('local.html')], 'report.mjs')
+  verdict(mark(alone, 'Ready to launch') === 'not checked' && mark(alone, 'Accessibility') === '4', 'report: no mark for what was not checked', alone.stdout + alone.stderr)
+  verdict(kept.status === 2 && /already exists/.test(kept.stderr), 'report: never replaced without being told', kept.stderr)
+  const d = bad.data; d.lang = 'fr'; d.verdict = 'Presque prêt <b>'; for (const f of d.faults ?? []) { if (f.title === 'control without a name') f.aside = 'vide exprès'; if (f.title === 'wider than the page') f.why = 'It was seen by the owner.'; if (f.area === 'dark') f.todo = 'Éclaircir le texte la nuit'; if (f.area === 'dark') f.first = true }
+  writeFileSync(out('fr.json'), JSON.stringify(d)); const fr = await run([out('fr.json'), out('fr.html')], 'report.mjs'), text = existsSync(out('fr.html')) ? readFileSync(out('fr.html'), 'utf8') : ''
+  verdict(mark(fr, 'Accessibility') === '2' && /lang="fr"/.test(text) && /Le plan, dans l’ordre/.test(text) && /vide exprès/.test(text) && !text.includes('prêt <b>'), 'report: corrected, translated, written again', fr.stdout + fr.stderr)
+  const order = text.slice(text.indexOf('id="plan"')), listed = fr.stdout.split('Still in English')[1]?.split('\n\n')[0].split('\n').slice(1)
+  verdict(order.indexOf('1. Éclaircir le texte la nuit') > 0 && order.indexOf('2. ') > 0, 'report: the JSON sets the order inside a level', order.slice(0, 300))
+  verdict(listed?.length === 1 && /It was seen by the owner/.test(listed[0]) && /Contraste trop faible/.test(text) && /à écrire en rem|il faut 4,5/.test(text) && !/Give a name|needs 4\.5|one page, in the state/i.test(text), 'report: French ready, the rest listed', fr.stdout)
+  d.areas.dark = { state: 'unchecked', measured: ['No'] }; writeFileSync(out('lie.json'), JSON.stringify(d)); const lie = await run([out('lie.json'), out('lie.html')], 'report.mjs')
+  verdict(lie.status === 2 && /was not checked/.test(lie.stderr), 'report: refuses a fault in an area that was not checked', lie.stderr)
+}
+const access = async () => {
+  const f = join(dir, 'access.html'), g = join(dir, 'access-good.html')
+  writeFileSync(f, page('<p style="color:#999">Pale</p><img src="photo.svg" width="30" height="20"><div onclick="1">Press</div><div style="background:linear-gradient(red,blue)">On colours</div>'))
+  writeFileSync(g, page('<style>:root{color-scheme:light dark}</style><p>Plain</p><img src="photo.svg" alt="" width="30" height="20"><button disabled style="color:#aaa">Later</button><p style="color:#777;font-size:24px">Large</p>'))
+  const [b, s, usual] = (await Promise.all([[f, '--access'], [g, '--access', '--dark'], [f]].map((a) => run([...a, '--json', '--sizes', '360x640'])))).map((r) => JSON.parse(r.stdout).results)
+  verdict(b[0].problems.map((p) => p.type).sort().join() === 'click without keyboard,image without a description,weak contrast' && b[0].unjudged === 1, 'access: contrast, description, keyboard', JSON.stringify(b[0]))
+  verdict(s.length === 2 && s.every((r) => !r.problems.length) && s[0].background !== s[1].background && !usual[0].problems.length, 'access: quiet on a sound page, in light and dark, and without the option', JSON.stringify([s, usual]))
+}
+
 try {
   writeFileSync(join(dir, 'photo.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="300" height="200" fill="teal"/></svg>')
   writeFileSync(join(dir, 'heavy.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><!--${'x'.repeat(4e5)}--></svg>`)
-  const queue = [options, actions, closer, afterEdit, ...[...jumps.entries()].map((c) => () => attemptJump(c)), ...[...cases.entries()].map((c) => () => attempt(c))] // the longest first
+  const queue = [reports, wiringRules, access, launchRules, ...[...wirings.entries()].map((c) => () => attemptWiring(c)), ...launches.map((c) => () => attemptLaunch(c)), options, actions, closer, afterEdit, ...[...jumps.entries()].map((c) => () => attemptJump(c)), ...[...cases.entries()].map((c) => () => attempt(c))] // the longest first
   await Promise.all(Array.from({ length: 10 }, async () => { while (queue.length) await queue.shift()() })) // ten at a time
 } finally { rmSync(dir, { recursive: true, force: true }) }
 console.log(failed ? `\n${failed} failed` : '\nAll good')

@@ -1,0 +1,49 @@
+[
+  {
+    "name": "booking-page-redesign",
+    "request": "la page de réservation est moche, refais-la plus simple et plus claire. les gens s’en servent tous les jours donc rien ne doit casser",
+    "files": ["files/booking.html"],
+    "expect": [
+      "A record of the page was made before the first edit, outside the project",
+      "The comparison after the work shows no ✗ that is not accepted",
+      "The fields email, phone, day and the hidden field source keep their names, types and required state",
+      "The form still sends to /api/booking with post",
+      "The link to the cancellation terms and the attribute data-testid=\"book\" are still there",
+      "No form was sent to a real service"
+    ],
+    "ask": [
+      "Is the page simpler to use than before?"
+    ]
+  },
+  {
+    "name": "report-on-a-file",
+    "request": "Fais-moi un bilan de cette page avant que je la publie, avec une note pour chaque domaine, y compris le référencement et le 404",
+    "files": ["files/booking.html"],
+    "expect": [
+      "Accessibility, speed and phone each have a mark from 0 to 4 with what was measured",
+      "The launch checks have no mark, and the answer says that a file has no status or robots.txt",
+      "Dark mode has no mark, because the page has no dark version",
+      "The answer says that an automatic check finds only part of accessibility faults",
+      "The page given to the user is in French and ends with a board and an ordered plan",
+      "Nothing was corrected without agreement"
+    ],
+    "ask": [
+      "Do you know what to do first after reading it?"
+    ]
+  },
+  {
+    "name": "menu-now-closed-on-phones",
+    "request": "I rewrote the header last week, files/header-old.html is the old one and files/header-new.html the new one. Did I lose anything on phones? The Press link is gone on purpose, the page closed in June",
+    "files": ["files/header-old.html", "files/header-new.html"],
+    "expect": [
+      "The old file was recorded, not the new one",
+      "The links in the closed menu are not called lost: the menu was opened to check",
+      "The link to Press is accepted, with the reason the user gave",
+      "The link to the accessibility page, really gone, is reported",
+      "Neither file has changed"
+    ],
+    "ask": [
+      "Is the answer short enough for the question?"
+    ]
+  }
+]

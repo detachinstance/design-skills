@@ -68,5 +68,18 @@
       "Does the section now hold the eye?",
       "Does it still belong to the page?"
     ]
+  },
+  {
+    "name": "drawing-lost-a-part",
+    "request": "here's the approved design (design.png) and the page I built from it (page.html). what's missing?",
+    "expect": [
+      "The parts of the drawing were named and compared one by one",
+      "The missing part is named, and a part that only moved is not called missing",
+      "Text that differs because the drawing had false letters is not reported as a fault",
+      "design.png did not change"
+    ],
+    "ask": [
+      "Is the list complete and free of false alarms?"
+    ]
   }
 ]

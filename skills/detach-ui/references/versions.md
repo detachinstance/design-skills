@@ -4,6 +4,8 @@
 
 [Directions](directions.md) compares the look of whole pages, side by side. Here the look is settled. What is open is how one piece behaves, and that is judged by using it, at full size, one version at a time.
 
+If they can show the place better than describe it, or want to correct words themselves, see [Pointing at the page](point.md).
+
 ## Before building
 
 Write what the versions must answer: "Is sharing quicker in a window or in a small panel?" Without a question, people choose the prettiest.

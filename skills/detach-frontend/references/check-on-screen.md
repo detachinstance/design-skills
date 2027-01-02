@@ -27,6 +27,8 @@
 - It may report an intended effect, such as a title cut by the edge. Check it, then skip it with `--ignore`.
 - It looks at the page once loaded. What moves on the way there is measured by `scripts/jumps.mjs`, see [A page that jumps](jumps.md).
 - Its notes on alignment, spacing, corners and font weights are measurements, not faults. [Layout](layout.md) says how to read them, and explains `--edges` and `--spacing`.
+- `--access` measures the contrast of texts (WCAG 1.4.3), and finds images without a description and clicks a keyboard cannot make. A text on a picture is only counted: judge it by eye. An automatic check finds only part of accessibility faults.
+- `--dark` opens the page as someone who prefers dark. It does not press a switch inside the page.
 - "Nothing broken" means nothing among the points checked.
 
 ## Comparing with a reference

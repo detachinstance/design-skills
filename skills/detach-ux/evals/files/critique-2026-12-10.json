@@ -1,0 +1,11 @@
+{
+  "lang": "en", "name": "Tool library, asking for a loan", "page": "tool-library.html", "date": "2026-12-10",
+  "verdict": "A loan can be asked for with a mouse, and the cost comes late.",
+  "read": "Used and measured at 390 and 1280 pixels, by two reviewers.",
+  "problems": [
+    { "id": "deposit-late", "title": "The amount of the deposit appears on the last screen", "harm": "slowed", "principle": 1, "where": "Screen 3", "effect": "People start again with a cheaper tool.", "repair": "Show the amount on the page of the tool", "done": "The amount is read before the day is chosen", "work": "small" },
+    { "id": "no-way-to-withdraw", "title": "A request cannot be withdrawn", "harm": "misled", "principle": 3, "where": "After sending", "effect": "An owner prepares a tool that nobody will collect.", "repair": "Offer to withdraw the request", "done": "The button is on the last screen", "work": "medium" }
+  ],
+  "principles": { "1": "Price, sending", "2": "Words", "3": "Back, withdraw", "4": "Names", "5": "Defaults", "6": "Summary", "7": { "out": "unseen", "why": "The keyboard was not tried." }, "8": "The four screens", "9": "Empty search", "10": "Help" },
+  "accepted": [{ "id": "pledge-and-deposit", "title": "\"Pledge\" and \"deposit\" name the same sum", "reason": "The statutes of the association use \"pledge\", and the card company requires \"deposit\".", "date": "2026-12-12" }]
+}

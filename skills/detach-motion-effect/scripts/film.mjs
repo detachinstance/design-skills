@@ -23,6 +23,8 @@ const HELP = `Usage: node film.mjs <address or file.html> [options]
   --stutter <ms>       put a number on "it stutters": slow the processor, do the last action with a real
                        pointer or keyboard, count the dropped frames and long tasks for this long, three times
   --cpu 4              how many times slower the processor is, with --stutter
+  --reduced            film the version for people who asked for less movement, in film-reduced.png unless
+                       --out is given (not with --audit, which checks it already, nor --stutter)
   --json               print the result as JSON
   --size 1280x800      screen size
   --slow 8             how many times slower
@@ -41,6 +43,44 @@ function load(folder) {
   for (const base of [join(process.cwd(), 'x.js'), import.meta.url]) for (const n of ['playwright', 'playwright-core', '@playwright/test']) { try { return createRequire(base)(n) } catch { /* next */ } }
   stop('Playwright is missing. Install it in the project, or give its folder with --playwright.')
 }
+
+// Runs in the page from the start: what a person can see and read.
+const sight = () => {
+  // Moved off the screen on purpose. Content further down the page is not outside: it can be scrolled to.
+  const outside = (e) => {
+    let held = false, floats = false
+    for (let n = e; n && !held; n = n.parentElement) { const p = getComputedStyle(n).position; held = p === 'fixed'; floats ||= held || p === 'absolute' }
+    if (!floats) return false
+    const r = e.getBoundingClientRect()
+    return r.right <= 1 || r.left >= innerWidth - 1 || r.bottom + (held ? 0 : scrollY) <= 1 || (held && r.top >= innerHeight - 1)
+  }
+  const seen = (e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && e.getClientRects().length > 0 && !outside(e)
+  const says = (e) => { const own = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data).join(' ').trim().replace(/\s+/g, ' '); return own || e.getAttribute('alt') || e.ariaLabel || '' }
+  const path = (e) => { const p = []; for (let n = e; n !== document.body; n = n.parentElement) p.unshift(`${n.localName}:nth-child(${[...n.parentElement.children].indexOf(n) + 1})`); return ['body', ...p].join(' > ') }
+  const name = (e) => e.localName + (e.id ? '#' + e.id : e.classList[0] ? '.' + e.classList[0] : '')
+  const all = () => [...document.body.querySelectorAll('*')].filter((e) => !e.matches('script, style, template, option') && seen(e))
+  window.__sight = {
+    outside,
+    // Decoration may go, and so may the button that stops a movement.
+    list: () => all().filter((e) => !e.closest('[aria-hidden=true]') && /[\p{L}\p{N}]/u.test(says(e)) && !/^(pause|stop|play|lecture|arrêter)\b/i.test(says(e))).map((e) => ({ path: path(e), text: says(e), name: name(e) })),
+    // ponytail: a text that changes by itself can be caught at two different moments, and be named wrongly.
+    lost: (list) => {
+      const texts = new Set(all().map(says)), whole = document.body.innerText.replace(/\s+/g, ' ')
+      return [...new Set(list.flatMap(({ path, text, name: was }) => {
+        let e = document.querySelector(path)
+        if (e ? seen(e) || texts.has(text) : whole.includes(text)) return []
+        while (e && e.parentElement !== document.body && !seen(e.parentElement)) e = e.parentElement
+        return [e ? name(e) : was]
+      }))]
+    },
+  }
+}
+const LOST = 'is visible normally and missing with reduced motion'
+// What the normal version shows and this page does not, after leaving it time to arrive.
+const lost = async (page, list) => {
+  for (const end = Date.now() + 1500; ; await page.waitForTimeout(100)) { const left = await page.evaluate((l) => window.__sight.lost(l), list); if (!left.length || Date.now() > end) return left }
+}
+const list = (page) => page.evaluate(() => window.__sight.list())
 
 // Runs in the page from the start: notes every animation, image after image.
 const watch = () => {
@@ -65,7 +105,26 @@ const watch = () => {
     return { uneven, least: flies ? 1 : least, element: e ? e.tagName.toLowerCase() + (e.id ? '#' + e.id : c ? '.' + c : '') + (a.effect.pseudoElement ?? '') : '?', props, ms: t?.endTime === Infinity ? 'endless' : Math.round(t?.endTime ?? 0) }
   })
   const w = window.__film = { seen: {}, before: new Set(), start: 0, last: 0, waiting: false }
-  w.mark = () => { w.before = new Set(read().map((a) => a.element + a.props)); w.seen = {}; w.start = w.last = performance.now(); w.waiting = true }
+  // Distance between each side of a panel and the same edge of the screen: below zero it is outside, above zero the page shows.
+  const gaps = (e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, innerWidth - r.right, innerHeight - r.bottom] }
+  const follow = () => {
+    for (const a of document.getAnimations()) {
+      const e = a.effect?.target
+      if (a.playState !== 'running' || !(e instanceof HTMLElement) || a.effect.pseudoElement || Math.min(e.offsetWidth, e.offsetHeight) < 80) continue
+      if (!w.edges.has(e)) { let n = e; while (n && getComputedStyle(n).position !== 'fixed') n = n.parentElement; w.edges.set(e, n && [0, 1, 2, 3].map(() => ({ out: false, past: 0 }))) }
+      w.edges.get(e)?.forEach((side, i) => {
+        const g = gaps(e)[i], r = e.getBoundingClientRect()
+        if (g < -2) side.out = true
+        else if (side.out && g > side.past) { // a background that reaches further than the panel still covers the strip
+          const x = i === 0 ? g / 2 : i === 2 ? innerWidth - g / 2 : (Math.max(0, r.left) + Math.min(innerWidth, r.right)) / 2, y = i === 1 ? g / 2 : i === 3 ? innerHeight - g / 2 : (Math.max(0, r.top) + Math.min(innerHeight, r.bottom)) / 2
+          if (!e.contains(document.elementFromPoint(x, y))) side.past = g
+        }
+      })
+    }
+  }
+  w.edges = new Map()
+  w.over = () => [...w.edges].flatMap(([e, sides]) => { const px = Math.round(Math.max(0, ...(sides ?? []).map((s, i) => Math.abs(gaps(e)[i]) <= 1 ? s.past : 0))); return px > 2 ? [{ element: e.localName + (e.id ? '#' + e.id : e.classList[0] ? '.' + e.classList[0] : ''), px }] : [] })
+  w.mark = () => { w.edges.clear(); w.before = new Set(read().map((a) => a.element + a.props)); w.seen = {}; w.start = w.last = performance.now(); w.waiting = true }
   for (const type of ['pointerover', 'pointerdown', 'keydown', 'input']) addEventListener(type, () => { if (w.waiting) { w.waiting = false; w.start = w.last = performance.now() } }, true)
   const step = () => {
     for (const a of read()) {
@@ -73,7 +132,7 @@ const watch = () => {
       if (w.before.has(key)) continue
       w.seen[key] = a; if (a.ms !== 'endless') w.last = performance.now()
     }
-    if (!w.off) requestAnimationFrame(step)
+    if (!w.off) { follow(); requestAnimationFrame(step) }
   }
   requestAnimationFrame(step)
 }
@@ -82,7 +141,8 @@ const quiet = async (page, ms = 300) => {
   const from = await page.evaluate(() => performance.now())
   await page.waitForFunction(([ms, from]) => performance.now() - Math.max(window.__film.last, from) > ms, [ms, from], { timeout: 5000 }).catch(() => {})
 }
-const result = (page) => page.evaluate(() => ({ seen: Object.values(window.__film.seen), ms: window.__film.last - window.__film.start }))
+const result = (page) => page.evaluate(() => ({ seen: Object.values(window.__film.seen), ms: window.__film.last - window.__film.start, over: window.__film.over() }))
+const past = ({ over }) => over.map((o) => ['note', `goes ${o.px} px past its edge and uncovers the page behind`, o.element])
 
 // What the numbers of an animation already say, before looking at any image.
 const faults = (seen) => seen.flatMap((a) => [
@@ -112,10 +172,11 @@ async function sheet(browser, shots, out) {
   } finally { await page.close() }
 }
 
-const visitor = (browser, url, [width, height]) => ({
+const visitor = (browser, url, [width, height], calm = false) => ({
   open: async (reduced) => {
-    const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: reduced ? 'reduce' : 'no-preference' })
+    const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: reduced || calm ? 'reduce' : 'no-preference' })
     await ctx.route('**/*', (r) => /^(GET|HEAD|OPTIONS)$/.test(r.request().method()) ? r.fallback() : r.abort())
+    await ctx.addInitScript(sight)
     const page = await ctx.newPage()
     page.setDefaultTimeout(8000)
     return { ctx, page }
@@ -155,8 +216,8 @@ async function difference(browser, a, b) {
 }
 
 /** At normal speed, in real time: strips, carousels, anything a timer drives. */
-export async function timeline(browser, url, { actions = [], size = [1280, 800], ms, focus, frames = 12, out }) {
-  const v = visitor(browser, url, size), { ctx, page } = await v.open(false), shots = [], remarks = []
+export async function timeline(browser, url, { actions = [], size = [1280, 800], ms, focus, frames = 12, out, calm }) {
+  const v = visitor(browser, url, size, calm), { ctx, page } = await v.open(false), shots = [], remarks = []
   try {
     if (actions.length) await arrive(v, page, actions.slice(0, -1)); else await v.go(page)
     let clip
@@ -175,8 +236,8 @@ export async function timeline(browser, url, { actions = [], size = [1280, 800],
 }
 
 /** Advances a section by its scroll position, comes back to the middle, then arrives there directly. */
-export async function scrolled(browser, url, { size = [1280, 800], css, frames = 11, out }) {
-  const v = visitor(browser, url, size), shots = [], remarks = []
+export async function scrolled(browser, url, { size = [1280, 800], css, frames = 11, out, calm }) {
+  const v = visitor(browser, url, size, calm), shots = [], remarks = []
   const range = (page) => page.evaluate((css) => {
     const e = document.querySelector(css); if (!e) return null
     const r = e.getBoundingClientRect(), top = r.top + scrollY, end = document.documentElement.scrollHeight - innerHeight
@@ -215,8 +276,8 @@ export async function scrolled(browser, url, { size = [1280, 800], css, frames =
 }
 
 /** Five clicks, 70 ms apart: does a movement restart from its beginning? */
-export async function rapid(browser, url, { actions = [], size = [1280, 800], css, out }) {
-  const v = visitor(browser, url, size), { ctx, page } = await v.open(false), remarks = [], shots = []
+export async function rapid(browser, url, { actions = [], size = [1280, 800], css, out, calm }) {
+  const v = visitor(browser, url, size, calm), { ctx, page } = await v.open(false), remarks = [], shots = []
   try {
     await arrive(v, page, actions)
     await page.evaluate(() => {
@@ -302,26 +363,27 @@ async function pace(browser) {
 /** Tries every control of the page. */
 export const audited = (browser, url, { size = [1280, 800], out, limit } = {}) => {
   const v = visitor(browser, url, size)
-  return audit({ open: v.open, load: async (p) => { await p.addInitScript(watch); await v.go(p); await quiet(p) }, quiet, result, faults, MOVES, sheet: (shots, f) => sheet(browser, shots, f) }, { out, limit })
+  return audit({ open: v.open, load: async (p) => { await p.addInitScript(watch); await v.go(p); await quiet(p) }, quiet, result, faults, past, list, lost, LOST, MOVES, sheet: (shots, f) => sheet(browser, shots, f) }, { out, limit })
 }
 
-export async function film(browser, url, { actions = [], size = [1280, 800], slow = 8, frames = 12, out, crop } = {}) {
+export async function film(browser, url, { actions = [], size = [1280, 800], slow = 8, frames = 12, out, crop, calm } = {}) {
   const remarks = new Map()
   const remark = (level, type, where) => remarks.set(type + where, { level, type, where })
-  const { open, go } = visitor(browser, url, size)
+  const { open, go } = visitor(browser, url, size, calm)
   const prepare = async (page) => {
     await page.addInitScript(watch)
     if (!actions.length) return
     await go(page); await quiet(page)
     for (const a of actions.slice(0, -1)) { await page.evaluate(() => window.__film.mark()); await act(page, a); await quiet(page) }
     await page.evaluate(() => window.__film.mark())
+    return list(page)
   }
   const last = (page) => actions.length ? act(page, actions.at(-1)) : go(page)
 
   // 1. At normal speed: what moves, and for how long.
   let { ctx, page } = await open(false)
-  await prepare(page); await last(page); await quiet(page)
-  const { seen, ms } = await result(page)
+  const rest = await prepare(page); await last(page); await quiet(page)
+  const found = await result(page), { seen, ms } = found, after = await list(page)
   await ctx.close()
 
   // 2. Film at reduced speed: the browser's animations and the page's own clock.
@@ -348,7 +410,7 @@ export async function film(browser, url, { actions = [], size = [1280, 800], slo
   }
   await ctx.close()
 
-  for (const f of faults(seen)) remark(...f)
+  for (const f of [...faults(seen), ...past(found)]) remark(...f)
   for (const a of seen) {
     const heavy = a.props.filter((p) => LAYOUT.test(p))
     if (heavy.length) remark('note', `recalculates the page (${heavy.join(', ')})`, a.element)
@@ -358,8 +420,13 @@ export async function film(browser, url, { actions = [], size = [1280, 800], slo
 
   // 3. Same thing with reduced motion.
   ;({ ctx, page } = await open(true))
-  await prepare(page); await last(page); await quiet(page)
-  for (const a of (await result(page)).seen) if ((a.ms === 'endless' || a.ms > 20) && a.props.some((p) => MOVES.test(p))) remark('problem', 'still moves with reduced motion', a.element)
+  // The same actions have just worked twice: if one fails here, something is missing for these people.
+  let gone = []
+  const same = await prepare(page).then(async () => { if (rest) gone = await lost(page, rest); await last(page) }).then(() => true, () => false); await quiet(page)
+  if (same) gone.push(...await lost(page, after))
+  for (const e of new Set(gone)) remark('problem', LOST, e)
+  if (!same) remark('problem', 'cannot be done with reduced motion', actions.at(-1)?.join(' ') ?? 'the opening of the page')
+  else for (const a of (await result(page)).seen) if ((a.ms === 'endless' || a.ms > 20) && a.props.some((p) => MOVES.test(p))) remark('problem', 'still moves with reduced motion', a.element)
   await ctx.close()
 
   // 4. The sheet.
@@ -368,6 +435,12 @@ export async function film(browser, url, { actions = [], size = [1280, 800], slo
 }
 
 async function test(browser) {
+  // Six pages at a time: more would slow each other down and upset the timings.
+  let free = 6
+  const waiting = [], one = async (f, ...a) => {
+    if (free) free--; else await new Promise((go) => waiting.push(go))
+    try { return await f(browser, ...a) } finally { if (waiting.length) waiting.shift()(); else free++ }
+  }
   const dir = mkdtempSync(join(tmpdir(), 'detach-film-'))
   const page = (css, body = '<button id="b" onclick="x.classList.toggle(\'on\')">Go</button><div id="x">Box</div>') => `<!doctype html><meta charset="utf-8"><style>#x{width:100px;height:50px;background:#9c6}${css}</style>${body}`
   const calm = '@media (prefers-reduced-motion:reduce){#x{transition:opacity .15s}}'
@@ -384,37 +457,39 @@ async function test(browser) {
     ['grows from nothing', page('#x.on{animation:g .2s}@keyframes g{from{scale:0}}@media (prefers-reduced-motion:reduce){#x.on{animation:none}}'), 'grows from almost nothing'],
   ]
   let bad = 0
-  await Promise.all(cases.map(async ([name, html, expected], i) => {
+  const parts = cases.map(async ([name, html, expected], i) => {
     const f = join(dir, `${i}.html`); writeFileSync(f, html)
-    const r = await film(browser, pathToFileURL(f).href, { actions: [['click', '#b']], slow: 3, frames: 3, size: [400, 300], out: i ? undefined : join(dir, 'film.png') })
+    const r = await one(film, pathToFileURL(f).href, { actions: [['click', '#b']], slow: 3, frames: 3, size: [400, 300], out: i ? undefined : join(dir, 'film.png') })
     const got = r.remarks.map((x) => x.type).join(), ok = got === expected && (i || existsSync(join(dir, 'film.png')))
     if (!ok) bad++; console.log(ok ? 'OK  ' : 'FAIL', name, ok ? '' : got)
-  }))
+  })
+  const part = (f) => parts.push(f())
   const check = (name, got, expected) => { const ok = got === expected; if (!ok) bad++; console.log(ok ? 'OK  ' : 'FAIL', name, ok ? '' : `\n       got ${got}\n  expected ${expected}`) }
   const write = (name, html) => { const f = join(dir, name + '.html'); writeFileSync(f, html); return pathToFileURL(f).href }
   const small = { size: [500, 400] }
 
   // The page's timers are slowed with the animations: at one third of the film, a 100 ms timer has not ended a 300 ms wait.
-  {
+  part(async () => {
     const v = visitor(browser, write('clock', '<!doctype html><p>'), small.size), { ctx, page: p } = await v.open(false)
     await p.addInitScript(clock, 5); await v.go(p)
     const real = Date.now(), shown = await p.evaluate(() => new Promise((end) => { const t = performance.now(); setTimeout(() => end(performance.now() - t), 100) }))
     check('timers are slowed', `${Date.now() - real > 400} ${Math.abs(shown - 100) < 25}`, 'true true'); await ctx.close()
-  }
+  })
 
   const calmDialog = '@media (prefers-reduced-motion:reduce){dialog,#p{transition:opacity .1s;translate:none!important}}'
   const nice = `<!doctype html><meta charset="utf-8"><style>button:active{scale:.95}body{height:300px}dialog,dialog::backdrop{opacity:0;transition:opacity .12s,translate .12s,overlay .12s allow-discrete,display .12s allow-discrete}dialog{translate:0 10px}dialog:not([open]){pointer-events:none}dialog[open],dialog[open]::backdrop{opacity:1;translate:0 0;transition-duration:.2s}@starting-style{dialog[open],dialog[open]::backdrop{opacity:0}dialog[open]{translate:0 10px}}${calmDialog}</style><button id="o" aria-haspopup="dialog" onclick="d.showModal()">Open</button><dialog id="d"><button onclick="d.close()">Close it</button></dialog>`
   const poor = `<!doctype html><meta charset="utf-8"><style>#p{position:fixed;inset:100px 50px 50px;background:#cde;opacity:0;translate:0 20px;transition:opacity .2s,translate .2s;pointer-events:none}#p.on{opacity:1;translate:0;pointer-events:auto}</style><button id="o" aria-expanded="false" aria-controls="p" onclick="p.classList.toggle('on')">Menu</button><div id="p" role="dialog"><a href="#x">Link</a></div>`
   const timer = `<!doctype html><meta charset="utf-8"><style>button:active{opacity:.5}#p{position:fixed;inset:100px 50px 50px;background:#cde;opacity:0;transition:opacity .3s}#p.on{opacity:1}@media (prefers-reduced-motion:reduce){#p{color:red}}</style><button id="o" aria-haspopup="menu" aria-controls="p" onclick="toggle()">Menu</button><div id="p" role="menu" hidden>Items</div><script>let open=false;function toggle(){open=!open;if(open){p.hidden=false;p.offsetWidth;p.classList.add('on')}else{p.classList.remove('on');setTimeout(()=>{p.hidden=true},300)}}addEventListener('keydown',e=>{if(e.key==='Escape'&&open)toggle()})</script>`
   const flash = `<!doctype html><meta charset="utf-8"><style>p{height:300px;margin:0}.in{animation:f 1s}@keyframes f{from{opacity:0}}@media (prefers-reduced-motion:reduce){.in{animation:none}}</style><p>One<p>Two<p id="late">Three<p>Four<script>new IntersectionObserver(([e],o)=>{if(e.isIntersecting){late.className='in';o.disconnect()}}).observe(late)</script>`
-  const tried = async (name, html) => (await audited(browser, write(name, html), small)).remarks.filter((x) => x.level === 'problem' || /timer|press/.test(x.type)).map((x) => x.type).sort().join('; ')
+  const tried = async (name, html) => (await one(audited, write(name, html), small)).remarks.filter((x) => x.level === 'problem' || /timer|press/.test(x.type)).map((x) => x.type).sort().join('; ')
   const story = (script) => `<!doctype html><meta charset="utf-8"><style>body{margin:0}#s{height:1600px}#g{position:sticky;top:0;height:400px;overflow:clip}#b{width:200px;height:200px;background:#36c}</style><div id="s"><div id="g"><div id="b"></div></div></div><script>const P=()=>Math.min(1,scrollY/1200);${script}</script>`
-  const film50 = async (name, script) => (await scrolled(browser, write(name, story(script)), { ...small, css: '#s', frames: 5 })).remarks.map((x) => x.type).join()
-  const quick = async (name, html) => String((await rapid(browser, write(name, html), { ...small, css: '#b' })).remarks.length)
+  const film50 = async (name, script) => (await one(scrolled, write(name, story(script)), { ...small, css: '#s', frames: 5 })).remarks.map((x) => x.type).join()
+  const quick = async (name, html) => String((await one(rapid, write(name, html), { ...small, css: '#b' })).remarks.length)
   const lost = '<!doctype html><button id="b">Go</button><script>addEventListener("pointerdown",e=>e.stopImmediatePropagation(),true)</script>'
+  part(async () => {
   const [a, b, c, d, r1, r2, l] = await Promise.all([tried('nice', nice), tried('poor', poor), tried('timer', timer), tried('flash', flash),
     quick('r1', page('#x{transition:translate .3s}#x.on{translate:200px}')), quick('r2', page('', '<button id="b" onclick="x.getAnimations().forEach(a=>a.cancel());x.animate({translate:[\'0 0\',\'200px 0\']},400)">Go</button><div id="x">Box</div>')),
-    stutter(browser, write('lost', lost), { ...small, actions: [['click', '#b']], ms: 100, runs: 1 }).then(() => 'measured', (e) => e.message)])
+    one(stutter, write('lost', lost), { ...small, actions: [['click', '#b']], ms: 100, runs: 1 }).then(() => 'measured', (e) => e.message)])
   check('audit: a good dialog passes', a, '')
   check('audit: a poor panel', b, ['is closed but can be reached with Tab', 'shows nothing when pressed', 'still moves with reduced motion', 'the focus stays outside when it opens'].sort().join('; '))
   check('audit: an exit cut by a timer', c, 'a timer hides it before its exit has ended: on a slow device it vanishes; opened again during its exit, it ends closed')
@@ -422,18 +497,48 @@ async function test(browser) {
   check('rapid: a transition turns around', r1, '0')
   check('rapid: keyframes restart', r2, '1')
   check('stutter: an action that is not seen is said', l, 'the action never reached the page')
+  })
+  part(async () => {
   const [s1, s2, s3] = await Promise.all([film50('s1', "addEventListener('scroll',()=>{b.style.translate=P()*200+'px'})"), film50('s2', "let m=0;addEventListener('scroll',()=>{m=Math.max(m,P());b.style.translate=m*200+'px'})"), film50('s3', '')])
   check('scroll: reversible', s1, '')
   check('scroll: does not turn back', s2, 'is not the same picture at 50 % after scrolling back')
   check('scroll: nothing moves', s3, 'does not change with the scroll')
 
-  const line = await timeline(browser, write('t', page('', '<button id="b">Go</button><div id="x">Box</div><script>setInterval(()=>{x.style.marginLeft=Date.now()%200+"px"},50)</script>')), { ...small, ms: 500, focus: 'body', frames: 4, out: join(dir, 't.png') })
+  })
+  part(async () => {
+  const line = await one(timeline, write('t', page('', '<button id="b">Go</button><div id="x">Box</div><script>setInterval(()=>{x.style.marginLeft=Date.now()%200+"px"},50)</script>')), { ...small, ms: 500, focus: 'body', frames: 4, out: join(dir, 't.png') })
+  check('timeline', `${line.remarks.length} ${existsSync(join(dir, 't.png'))}`, '0 true')
   // The sheet has three rows here: a shorter image gives a shorter sheet.
-  const cropped = (name, crop) => film(browser, write(name, page('')), { ...small, actions: [['click', '#b']], slow: 1, frames: 11, crop, out: join(dir, `${name}.png`) }).then(() => readFileSync(join(dir, `${name}.png`)).readUInt32BE(20))
-  const [seen, whole, part] = await Promise.all([audited(browser, write('plain', page('', '<button id="b">Save</button><input type="range" aria-label="Cut"><div id="x">Box</div>')), small), cropped('whole'), cropped('crop', '#x')])
+  const cropped = (name, crop) => one(film, write(name, page('')), { ...small, actions: [['click', '#b']], slow: 1, frames: 11, crop, out: join(dir, `${name}.png`) }).then(() => readFileSync(join(dir, `${name}.png`)).readUInt32BE(20))
+  const [seen, whole, part] = await Promise.all([one(audited, write('plain', page('', '<button id="b">Save</button><input type="range" aria-label="Cut"><div id="x">Box</div>')), small), cropped('whole'), cropped('crop', '#x')])
   check('audit: names what it did not try', `${seen.tried.length} ${seen.untried.join()}`, '0 button "Save",slider "Cut"')
   check('one element only', String(part < whole), 'true')
-  check('timeline', `${line.remarks.length} ${existsSync(join(dir, 't.png'))}`, '0 true')
+  })
+  part(async () => {
+    const html = page('#x{transition:translate .2s}#x.on{translate:50px}@media (prefers-reduced-motion:reduce){#x{transition:opacity .15s}#x.on{translate:none;opacity:.5}}'), url = write('calm', html), click = { ...small, actions: [['click', '#b']] }
+    const props = async (calm) => (await one(film, url, { ...click, slow: 1, frames: 2, calm })).animations.flatMap((a) => a.props).join()
+    const gone = write('gone', page('#c{display:none}.on~#c{display:block}@media (prefers-reduced-motion:reduce){#c{display:none!important}}', '<button id="b" onclick="x.className=\'on\'">Go</button><div id="x">Box</div><button id="c">Close</button>'))
+    check('a step lost with reduced motion', (await one(film, gone, { ...small, actions: [['click', '#b'], ['click', '#c']], slow: 1, frames: 2 })).remarks.map((x) => x.type).join(), `${LOST},cannot be done with reduced motion`)
+    const still = write('still', page('@media (prefers-reduced-motion:no-preference){#x{animation:r 1s infinite}}@keyframes r{to{rotate:1turn}}'))
+    const changes = async (calm) => (await one(timeline, still, { ...click, ms: 300, frames: 3, calm })).remarks.length
+    check('--reduced films the other version', `${await props()} ${await props(true)} ${await changes()} ${await changes(true)}`, 'translate opacity 0 1')
+  })
+  part(async () => {
+  // A drawer kept outside the screen. The sound one goes past its edge too, but its background reaches further.
+  const drawer = ({ css = '', curve = '.2,.8,.2,1', closed = 'inert' }) => `<!doctype html><meta charset="utf-8"><style>body{margin:0}button:active{opacity:.5}#o{margin-left:380px}#p{position:fixed;inset:0 auto 0 0;width:300px;background:#cde;transform:translateX(-110%);transition:transform .3s cubic-bezier(${curve})}#p.on{transform:none}@media (prefers-reduced-motion:reduce){#p,#p.on{transition:none}#stop,#star{visibility:hidden}}${css}</style><button id="o" aria-expanded="false" onclick="show(true)">Basket <b id="n">0</b></button><button id="stop">Pause</button><i id="star" aria-hidden="true">x</i><aside id="p" ${closed}><h2>Yours</h2><p id="t">Empty</p><button id="c" onclick="show(false);o.focus()">Close</button></aside><script>const show=v=>{p.classList.toggle('on',v);p.inert=!v&&${closed === 'inert'};o.ariaExpanded=v}</script>`
+  const look = async (name, options) => { const r = await one(audited, write(name, drawer(options)), { size: [900, 400] }); return `${r.tried.length} ${r.remarks.map((x) => `${x.where.split(' ')[0]} ${x.type}`).filter((x) => !/Escape|px away/.test(x)).join('; ')}` }
+  const spring = '.3,1.8,.5,1', less = (css) => `@media (prefers-reduced-motion:reduce){${css}}`
+  const after = async (name, css) => (await one(film, write(name, drawer({ css: less(css) })), { ...small, actions: [['click', '#o']], slow: 1, frames: 2 })).remarks.map((x) => `${x.where} ${x.type}`).join()
+  const [sound, peek, tab, rest, opened, strip] = await Promise.all([look('sound', { curve: spring, css: '#p::before{content:"";position:absolute;inset:0 100% 0 -100px;background:#cde}' }), look('peek', { css: '#p{transform:translateX(-90%)}' }), look('tab', { closed: '', css: less('#t{display:none}') }),
+    one(audited, write('rest', page(less('#x{visibility:hidden}'))), small).then((r) => `${r.tried.length} ${r.remarks.filter((x) => x.level === 'problem').map((x) => `${x.where} ${x.type}`)}`), after('opened', '#t{display:none}'), look('strip', { curve: spring })])
+  check('a sound drawer, outside the screen while closed', sound, '1 ')
+  check('a drawer whose edge still shows, but inert while closed', peek, '1 ')
+  check('a drawer that Tab still reaches, and that loses a text', tab, `1 aside#p is closed but can be reached with Tab; p#t ${LOST}`)
+  check('reduced motion: lost at rest', rest, `0 div#x ${LOST}`)
+  check('reduced motion: lost after the action', opened, `p#t ${LOST}`)
+  check('a spring that uncovers the page', strip.replace(/\d\d px/, 'N px'), '1 aside#p goes N px past its edge and uncovers the page behind')
+  })
+  await Promise.all(parts)
 
   // Alone, at the end: other pages at work would drop images too. "blocked" waits a fixed time, "loaded" does a fixed amount of work.
   const busy = (work) => `<!doctype html><button id="b">Go</button><input id="i"><div id="x">Box</div><script>const go=()=>{const t0=performance.now();const f=()=>{const t=performance.now();let n=0;${work};x.style.translate=(t-t0)/10+(n?0:1)+'px';if(t-t0<500)requestAnimationFrame(f)};requestAnimationFrame(f)};b.onclick=go;i.onkeydown=go</script>`
@@ -452,8 +557,8 @@ async function test(browser) {
 if (process.argv[1]?.endsWith('film.mjs')) {
   let o, target, actions = []
   try {
-    const r = parseArgs({ allowPositionals: true, tokens: true, options: { audit: { type: 'boolean' }, rapid: { type: 'string' }, crop: { type: 'string' }, scroll: { type: 'string' }, timeline: { type: 'string' }, stutter: { type: 'string' }, cpu: { type: 'string', default: '4' }, json: { type: 'boolean' }, click: { type: 'string', multiple: true }, fill: { type: 'string', multiple: true }, press: { type: 'string', multiple: true }, hover: { type: 'string', multiple: true }, size: { type: 'string', default: '1280x800' }, slow: { type: 'string', default: '8' }, frames: { type: 'string', default: '12' }, out: { type: 'string', default: 'film.png' }, playwright: { type: 'string' }, test: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } } })
-    o = r.values; target = r.positionals[0]
+    const r = parseArgs({ allowPositionals: true, tokens: true, options: { audit: { type: 'boolean' }, reduced: { type: 'boolean' }, rapid: { type: 'string' }, crop: { type: 'string' }, scroll: { type: 'string' }, timeline: { type: 'string' }, stutter: { type: 'string' }, cpu: { type: 'string', default: '4' }, json: { type: 'boolean' }, click: { type: 'string', multiple: true }, fill: { type: 'string', multiple: true }, press: { type: 'string', multiple: true }, hover: { type: 'string', multiple: true }, size: { type: 'string', default: '1280x800' }, slow: { type: 'string', default: '8' }, frames: { type: 'string', default: '12' }, out: { type: 'string' }, playwright: { type: 'string' }, test: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } } })
+    o = r.values; o.out ??= o.reduced ? 'film-reduced.png' : 'film.png'; target = r.positionals[0]
     actions = r.tokens.filter((t) => t.kind === 'option' && /^(click|press|hover|fill)$/.test(t.name)).map((t) => [t.name, t.value])
   } catch (e) { stop(e.message + '\n\n' + HELP) }
   for (const [k, v] of actions) if (k === 'fill' && v.lastIndexOf('=') < 1) stop('Write --fill "#field=text".')
@@ -463,6 +568,7 @@ if (process.argv[1]?.endsWith('film.mjs')) {
   if (!/^\d{1,2}$/.test(o.slow) || +o.slow < 1 || !/^\d{1,2}$/.test(o.frames) || +o.frames < 2) stop('Give --slow from 1 to 99 and --frames from 2 to 99.')
   if (['audit', 'rapid', 'scroll', 'timeline', 'stutter'].filter((m) => o[m]).length > 1) stop('Use one of --audit, --rapid, --scroll, --timeline and --stutter at a time.')
   if (o.crop && ['audit', 'rapid', 'scroll', 'timeline', 'stutter'].some((m) => o[m])) stop('--crop goes with a film of one action. For --timeline, write "1500@.card".')
+  if (o.reduced && (o.audit || o.stutter)) stop('--reduced goes with a film, --rapid, --scroll or --timeline. --audit already tries reduced motion.')
   if ((o.audit || o.scroll) && actions.length) stop('--audit and --scroll start from the page as it opens: use them without --click, --press, --hover or --fill.')
   const [, span, focus] = o.timeline?.match(/^(\d{2,5})(?:@(.+))?$/) ?? []
   if (o.timeline && !(+span <= 20000)) stop('Write --timeline 1500 or --timeline "1500@.card", 20000 ms at most.')
@@ -477,7 +583,7 @@ if (process.argv[1]?.endsWith('film.mjs')) {
       const url = /^(https?|file):/.test(target) ? target : existsSync(target) ? pathToFileURL(resolve(target)).href : null
       if (!url) throw new Error(`page not found: ${target}`)
       mkdirSync(dirname(resolve(o.out)), { recursive: true })
-      const common = { actions, size, out: o.out }
+      const common = { actions, size, out: o.out, calm: o.reduced }
       const r = o.audit ? await audited(browser, url, common)
         : o.scroll ? await scrolled(browser, url, { ...common, css: o.scroll })
         : o.rapid ? await rapid(browser, url, { ...common, css: o.rapid })

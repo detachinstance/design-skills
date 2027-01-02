@@ -44,6 +44,23 @@ Formulez ensuite vos demandes comme d’habitude : votre agent fait appel au sk
 - Repérer les promesses non tenues, comme « enregistré » ou « e-mail envoyé »
 - Vérifier que les problèmes signalés la dernière fois sont résolus<br><em>« Vérifie que les trois problèmes de la dernière fois sont résolus. »</em>
 
+#### Demander une critique complète
+
+<img src="../../assets/exemples/detach-ux-5.webp" alt="Une réservation obtient 24 sur 40. Un parent prudent s’arrête en découvrant le prix de 125 €." width="480">
+
+- Noter un parcours sur 40, selon dix principes<br><em>« Fais une critique complète de notre réservation, avec une note. »</em>
+- Montrer où s’arrête chaque type de visiteur : hésitant, interrompu, au clavier
+- Vérifier qu’une page d’information répond aux questions de ses visiteurs<br><em>« Cette page dit-elle tout ce qu’il faut savoir avant de venir ? »</em>
+- Réunir les problèmes et les corrections proposées, dans l’ordre, sur une page
+
+#### Refaire un parcours après un changement
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-ux-6.jpg"><img src="../../assets/exemples/detach-ux-6.webp" alt="Un parcours enregistré est refait étape par étape. Après un retour en arrière, le niveau Dauphin n’est plus choisi : la dernière étape échoue." width="480"></picture>
+
+- Enregistrer un parcours important pour le refaire plus tard<br><em>« Enregistre ce parcours, on le refera après la mise à jour. »</em>
+- Le refaire et signaler ce qui ne marche plus ou demande plus d’efforts<br><em>« Refais le parcours de réservation. »</em>
+- Garder le résultat de chaque essai, avec sa date
+
 #### Prévoir les imprévus
 
 <img src="../../assets/exemples/detach-ux-3.webp" alt="Après une session expirée, l’utilisateur revient à l’étape 2 et retrouve ses réponses." width="480">
@@ -77,10 +94,11 @@ Si votre site est déjà en ligne, fournissez-lui un compte de test.
 
 ### À savoir avant de commencer
 
-Aucune installation supplémentaire n’est nécessaire. Pour essayer un parcours, votre agent doit pouvoir ouvrir votre produit dans un navigateur ; sinon, fournissez-lui des captures, une maquette ou le code.
+Il vous faut [Node.js 20](https://nodejs.org) pour les critiques complètes et les parcours enregistrés. Le reste ne demande aucune installation. Pour essayer un parcours, votre agent doit pouvoir ouvrir votre produit dans un navigateur ; sinon, fournissez-lui des captures, une maquette ou le code.
 
 - Ce skill ne dessine pas les écrans et n’écrit pas le code. Pour cela, utilisez [Detach-ui](../detach-ui/README.md#français) et [Detach-frontend](../detach-frontend/README.md#français).
 - Votre agent s’arrête avant de valider un paiement, un envoi ou une suppression, sauf si vous l’y autorisez clairement.
+- Un parcours enregistré ne doit contenir ni mot de passe ni coordonnées. Un contrôle repère les formes courantes, mais pas un nom ni une adresse postale.
 - Les conclusions de votre agent ne remplacent pas un test avec de vrais utilisateurs, et il n’annonce aucun gain qu’il n’a pas mesuré.
 
 ### Licence
@@ -127,6 +145,23 @@ Then talk to your agent as usual. It picks up the skill when your request calls 
 - Find promises the product doesn’t keep, such as “saved” or “email sent”
 - Check that the problems reported last time are fixed<br><em>“Check that the three problems from last time are fixed.”</em>
 
+#### Ask for a full critique
+
+<img src="../../assets/exemples/detach-ux-5-en.webp" alt="A booking scores 24 out of 40. A careful parent stops when they see the price of €125." width="480">
+
+- Score a flow out of 40, on ten principles<br><em>“Give me a full critique of our booking, with a score.”</em>
+- Show where each type of visitor stops: hesitant, interrupted, using a keyboard
+- Check that an information page answers its visitors’ questions<br><em>“Does this page tell people everything they need to know before they come?”</em>
+- Gather the problems and the suggested fixes, in order, on one page
+
+#### Repeat a flow after a change
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/exemples/detach-ux-6-en.jpg"><img src="../../assets/exemples/detach-ux-6-en.webp" alt="A saved flow is repeated step by step. After going back, the Dolphin level is no longer selected, so the last step fails." width="480"></picture>
+
+- Save an important flow so it can be repeated later<br><em>“Save this flow. We’ll run it again after the update.”</em>
+- Repeat it and report what broke or now takes more effort<br><em>“Run the booking flow again.”</em>
+- Keep the result of every try, with its date
+
 #### Plan for the unexpected
 
 <img src="../../assets/exemples/detach-ux-3-en.webp" alt="After a session expires, the user returns to step 2 and finds their answers still there." width="480">
@@ -160,10 +195,11 @@ If your site is already live, give it a test account.
 
 ### Before you start
 
-There is nothing else to install. To try a flow, your agent must be able to open your product in a browser; otherwise, give it screenshots, a mock-up or the code.
+You’ll need [Node.js 20](https://nodejs.org) for full critiques and saved flows. Nothing else has to be installed. To try a flow, your agent must be able to open your product in a browser; otherwise, give it screenshots, a mock-up or the code.
 
 - This skill doesn’t design screens or write code. For that, use [Detach-ui](../detach-ui/README.md#english) and [Detach-frontend](../detach-frontend/README.md#english).
 - Your agent stops before confirming a payment, sending a message or deleting anything, unless you clearly allow it.
+- A saved flow must never hold passwords or contact details. A check spots the common forms, but not a name or a street address.
 - Your agent’s findings don’t replace testing with real users, and it promises no gain it hasn’t measured.
 
 ### Licence

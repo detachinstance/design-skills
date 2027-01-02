@@ -1,18 +1,22 @@
 #!/usr/bin/env node
 // Opens a page at several sizes and looks for what breaks. Exit codes: 0 nothing, 1 problem found, 2 could not check.
-import { createRequire } from 'node:module'
 import { existsSync, mkdirSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { findChromium, stop } from './browser.mjs'
 import { closer } from './closer.mjs'
 import { inspect } from './inspect.mjs'
+import { legible } from './legible.mjs'
 
 const HELP = `Usage: node check.mjs <address or file.html> [options]
   --sizes 320x740,768x1024,1440x900   screens to try
   --long-text         try again with text 40% longer
   --large-text        try again with text at 200%
   --spacing           try again with the text spacing a reader may set (WCAG 1.4.12)
+  --access            also look at contrast, images without a description and
+                      clicks that a keyboard cannot make
+  --dark              try again as someone who prefers dark
   --edges             also try both sides of each width where the page's CSS
                       changes, a phone on its side and a window zoomed to 400%
   --wait-for <css>    wait for this element before checking
@@ -22,12 +26,11 @@ const HELP = `Usage: node check.mjs <address or file.html> [options]
   --allow-writes      let through requests other than GET
   --playwright <folder>   where to find Playwright
   --json              result for a program`
-const stop = (m) => { console.error(m); process.exit(2) }
 
 let o, address
 try {
   const read = parseArgs({ allowPositionals: true, options: {
-    sizes: { type: 'string', default: '320x740,768x1024,1440x900' }, 'long-text': { type: 'boolean' }, 'large-text': { type: 'boolean' }, spacing: { type: 'boolean' }, edges: { type: 'boolean' },
+    sizes: { type: 'string', default: '320x740,768x1024,1440x900' }, 'long-text': { type: 'boolean' }, 'large-text': { type: 'boolean' }, spacing: { type: 'boolean' }, access: { type: 'boolean' }, dark: { type: 'boolean' }, edges: { type: 'boolean' },
     'wait-for': { type: 'string' }, pause: { type: 'string', default: '0' }, ignore: { type: 'string' }, screenshots: { type: 'string' }, 'allow-writes': { type: 'boolean' },
     playwright: { type: 'string' }, json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } } })
   o = read.values; address = read.positionals[0]
@@ -41,15 +44,7 @@ const sizes = o.sizes.split(',').map((t) => {
   return { width: +m[1], height: +m[2] }
 })
 
-function load() {
-  if (o.playwright) { try { return createRequire(import.meta.url)(resolve(o.playwright)) } catch { stop(`Playwright not found in ${o.playwright}`) } }
-  for (const base of [join(process.cwd(), 'x.js'), import.meta.url]) for (const n of ['playwright', 'playwright-core', '@playwright/test']) {
-    try { return createRequire(base)(n) } catch { /* try the next one */ }
-  }
-  stop('Playwright is missing. Install it in the project, or give its folder with --playwright.')
-}
-const pw = load()
-const { chromium } = pw.default ?? pw
+const chromium = findChromium(o.playwright)
 
 function lengthen() {
   for (const e of document.querySelectorAll('h1,h2,h3,h4,p,li,a,button,label,td,th,span,summary')) {
@@ -105,12 +100,13 @@ const passes = [['', null]]
 if (o['long-text']) passes.push(['long text', lengthen])
 if (o['large-text']) passes.push(['text at 200%', enlarge])
 if (o.spacing) passes.push(['text spacing', space])
+if (o.dark) passes.push(['dark', null])
 
 let browser
 const results = []
 let edges = null
 const visit = async ({ viewport, pass, prepare }, task) => {
-  const ctx = await browser.newContext({ viewport, reducedMotion: 'reduce', serviceWorkers: 'block' })
+  const ctx = await browser.newContext({ viewport, reducedMotion: 'reduce', colorScheme: pass === 'dark' ? 'dark' : 'light', serviceWorkers: 'block' })
   const blocked = new Set()
   if (!o['allow-writes']) await ctx.route('**/*', (r) => {
     if (/^(GET|HEAD|OPTIONS)$/.test(r.request().method())) return r.fallback()
@@ -132,9 +128,10 @@ const visit = async ({ viewport, pass, prepare }, task) => {
   if (prepare) { await page.evaluate(prepare); await page.waitForTimeout(100) }
   if (task) { const found = await task(ctx, page); await ctx.close(); return found }
   const screen = `${viewport.width}x${viewport.height}`
-  if (o.screenshots) await page.screenshot({ path: join(o.screenshots, `${screen}${{ 'long text': '-long-text', 'text at 200%': '-large-text', 'text spacing': '-spacing' }[pass] ?? ''}.png`), fullPage: true })
+  if (o.screenshots) await page.screenshot({ path: join(o.screenshots, `${screen}${{ 'long text': '-long-text', 'text at 200%': '-large-text', 'text spacing': '-spacing', dark: '-dark' }[pass] ?? ''}.png`), fullPage: true })
   const r = await page.evaluate(inspect, { ignore: o.ignore, align: !prepare })
   if (!prepare) for (const { level, ...f } of await page.evaluate(closer, { ignore: o.ignore })) (level === 'fault' ? r.problems : r.notes).push(f)
+  if (o.access) { const { faults, ...seen } = await page.evaluate(legible, { ignore: o.ignore }); r.problems.push(...faults); Object.assign(r, seen) }
   for (const m of errors) r.problems.push({ type: 'JavaScript error', element: 'page', detail: m })
   const result = { screen, pass, ...r, blocked: [...blocked] }
   await ctx.close()
@@ -172,6 +169,7 @@ else {
     console.log(`\n${r.screen}${r.pass ? ', ' + r.pass : ''}: ${count(r.problems.length, 'problem')}, ${count(r.notes.length, 'note')}`)
     for (const x of r.problems.slice(0, 15)) show('✗', x)
     if (r.problems.length > 15) console.log(`  … and ${r.problems.length - 15} more, see --json`)
+    if (r.unjudged) console.log(`  · ${count(r.unjudged, 'text')} on a picture or a gradient: judge the contrast by eye`)
     if (r.blocked.length) console.log(`  Requests blocked, the page may be incomplete: ${r.blocked.join(', ')}`)
   }
   if (edges) {
